@@ -21,7 +21,7 @@ Before any Next.js work, find and read the relevant doc in `node_modules/next/di
 ## High-Value Working Rules for AI Agents
 
 - Keep changes **small, focused, and local** to the requested scope.
-- Changes under `archives/` or `apps/blog/src/posts/archives/` do not require review unless the user explicitly asks for one.
+- Changes under `apps/blog/src/posts/archives/` do not require review unless the user explicitly asks for one.
 - Refer to at least three similar existing code examples and patterns in the repository for guidance.
 - Follow the section-divider comment patterns in nearby files when organizing code and tests.
 - Prefer editing existing files/patterns instead of introducing new abstractions.
