@@ -88,27 +88,27 @@
     "lint:clangformat": "node scripts/clang-format.ts"
   },
   "allowScripts": {
-    "clang-format-node@4.0.5": true,
+    "clang-format-node@4.0.6": true,
     "sharp@0.35.3": true
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "^16.4.6",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "@typescript/native-preview": "^7.0.0-dev.20260707.2",
     "@vitest/coverage-v8": "^5.1.1",
-    "clang-format-node": "^4.0.5",
+    "clang-format-node": "^4.0.6",
     "cross-env": "^10.1.0",
     "editorconfig-checker": "^7.0.0",
-    "eslint": "^10.15.0",
-    "eslint-lumir": "^0.0.0-canary.4",
+    "eslint": "^10.16.0",
+    "eslint-lumir": "^0.0.0-canary.5",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.1",
+    "lint-staged": "^17.6.3",
     "npm-run-all2": "^9.1.0",
     "prettier": "^3.10.1",
     "stylelint": "^18.1.0",
-    "stylelint-config-recess-order": "^7.10.1",
+    "stylelint-config-recess-order": "^7.10.2",
     "stylelint-config-standard": "^41.1.0",
-    "stylelint-order": "^8.1.3",
+    "stylelint-order": "^9.0.0",
     "typescript": "^6.0.3",
     "vitest": "^5.1.1"
   }
