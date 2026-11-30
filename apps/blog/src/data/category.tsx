@@ -31,7 +31,7 @@ import {
   SiThealgorithms,
   TbBrandNextjs,
 } from '@lumir/react-kit/svgs';
-import type { Meta } from './meta';
+import type { MetaWithIcons } from './meta';
 
 // --------------------------------------------------------------------------------
 // Typedef
@@ -84,162 +84,162 @@ export const categoryMeta = {
   html: {
     name: {
       en: 'HTML',
-      ko: '하이퍼 텍스트 마크업 언어',
+      ko: 'HTML',
     },
-    reactIcons: <FaHtml5 />,
+    icons: <FaHtml5 />,
   },
   markdown: {
     name: {
       en: 'Markdown',
-      ko: '마크다운',
+      ko: 'Markdown',
     },
-    reactIcons: <FaMarkdown />,
+    icons: <FaMarkdown />,
   },
   css: {
     name: {
       en: 'CSS',
-      ko: '캐스케이딩 스타일 시트',
+      ko: 'CSS',
     },
-    reactIcons: <FaCss3Alt />,
+    icons: <FaCss3Alt />,
   },
   cpp: {
     name: {
       en: 'C/C++',
       ko: 'C/C++',
     },
-    reactIcons: <SiCplusplus />,
+    icons: <SiCplusplus />,
   },
   javascript: {
     name: {
       en: 'JavaScript',
-      ko: '자바스크립트',
+      ko: 'JavaScript',
     },
-    reactIcons: <RiJavascriptFill />,
+    icons: <RiJavascriptFill />,
   },
   nodejs: {
     name: {
       en: 'Node.js',
-      ko: '노드JS',
+      ko: 'Node.js',
     },
-    reactIcons: <FaNodeJs />,
+    icons: <FaNodeJs />,
   },
   npm: {
     name: {
-      en: 'NPM',
-      ko: '노드JS 패키지 매니저',
+      en: 'npm',
+      ko: 'npm',
     },
-    reactIcons: <FaNpm />,
+    icons: <FaNpm />,
   },
   react: {
     name: {
       en: 'React',
-      ko: '리액트',
+      ko: 'React',
     },
-    reactIcons: <FaReact />,
+    icons: <FaReact />,
   },
   nextjs: {
     name: {
       en: 'Next.js',
-      ko: '넥스트JS',
+      ko: 'Next.js',
     },
-    reactIcons: <TbBrandNextjs />,
+    icons: <TbBrandNextjs />,
   },
   linux: {
     name: {
       en: 'Linux',
-      ko: '리눅스',
+      ko: 'Linux',
     },
-    reactIcons: <FaLinux />,
+    icons: <FaLinux />,
   },
   data: {
     name: {
       en: 'Data Format',
-      ko: '데이터 포맷',
+      ko: '데이터 형식',
     },
-    reactIcons: <MdDataObject />,
+    icons: <MdDataObject />,
   },
   database: {
     name: {
       en: 'Database',
       ko: '데이터베이스',
     },
-    reactIcons: <FaDatabase />,
+    icons: <FaDatabase />,
   },
   git: {
     name: {
       en: 'Git/GitHub',
       ko: '깃/깃허브',
     },
-    reactIcons: <FaGithub />,
+    icons: <FaGithub />,
   },
   vscode: {
     name: {
-      en: 'VScode',
-      ko: '비주얼 스튜디오 코드',
+      en: 'VS Code',
+      ko: 'VS Code',
     },
-    reactIcons: <BiLogoVisualStudio />,
+    icons: <BiLogoVisualStudio />,
   },
   openai: {
     name: {
       en: 'OpenAI',
-      ko: '오픈AI',
+      ko: 'OpenAI',
     },
-    reactIcons: <SiOpenai />,
+    icons: <SiOpenai />,
   },
   baekjoon: {
     name: {
       en: 'Baekjoon',
       ko: '백준',
     },
-    reactIcons: <FaCode />,
+    icons: <FaCode />,
   },
   programmers: {
     name: {
       en: 'Programmers',
       ko: '프로그래머스',
     },
-    reactIcons: <GiHummingbird />,
+    icons: <GiHummingbird />,
   },
   algorithm: {
     name: {
       en: 'Algorithm',
       ko: '알고리즘',
     },
-    reactIcons: <SiThealgorithms />,
+    icons: <SiThealgorithms />,
   },
   network: {
     name: {
       en: 'Network',
       ko: '네트워크',
     },
-    reactIcons: <LuNetwork />,
+    icons: <LuNetwork />,
   },
   convention: {
     name: {
       en: 'Coding Convention',
       ko: '코딩 컨벤션',
     },
-    reactIcons: <FaScrewdriverWrench />,
+    icons: <FaScrewdriverWrench />,
   },
   cs: {
     name: {
       en: 'Computer Science',
       ko: '컴퓨터 과학',
     },
-    reactIcons: <FaLaptopCode />,
+    icons: <FaLaptopCode />,
   },
   synology: {
     name: {
-      en: 'Synology Nas',
-      ko: '시놀로지 나스',
+      en: 'Synology NAS',
+      ko: 'Synology NAS',
     },
-    reactIcons: <SiSynology />,
+    icons: <SiSynology />,
   },
   essay: {
     name: {
       en: 'Essay',
-      ko: '에세이',
+      ko: '수필',
     },
-    reactIcons: <FaBookOpen />,
+    icons: <FaBookOpen />,
   },
-} as const satisfies Record<CategoryKey, Meta>;
+} as const satisfies Record<CategoryKey, MetaWithIcons>;

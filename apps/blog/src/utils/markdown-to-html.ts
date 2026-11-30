@@ -31,12 +31,19 @@ import {
   rehypeCommentRemover,
   rehypeImageLazyLoading,
   rehypeImageUrlReplace,
+  rehypeLocalizeGitHubAlertTitle,
+  type RehypeLocalizeGitHubAlertTitleOptions,
 } from '@lumir/rehype-plugins';
 import {
+  remarkAppendReferences,
+  remarkBlockquoteFromDescription,
   remarkCustomHeadingId,
   remarkHeadingFromTitle,
+  type RemarkAppendReferencesOptions,
+  type RemarkBlockquoteFromDescriptionOptions,
   type RemarkHeadingFromTitleOptions,
 } from '@lumir/remark-plugins';
+import type { FootnoteBackLabelTemplate } from 'mdast-util-to-hast';
 import remarkGfm from 'remark-gfm';
 import remarkGitHub from 'remark-github';
 import remarkMath from 'remark-math';
@@ -52,13 +59,48 @@ import rehypeKatex from 'rehype-katex';
 import rehypeStarryNight from 'rehype-starry-night';
 import rehypeStringify from 'rehype-stringify';
 import { unified } from 'unified';
+import { frontmatterMeta } from '@/data/frontmatter';
+import type { LangRecord, PropsWithLang } from '@/data/lang';
 import { githubRepoFullName } from '@/data/site';
 
 // --------------------------------------------------------------------------------
 // Typedef
 // --------------------------------------------------------------------------------
 
-type MarkdownToHtmlOptions = RemarkHeadingFromTitleOptions;
+type MarkdownToHtmlOptions = PropsWithLang<
+  RemarkHeadingFromTitleOptions &
+    RemarkBlockquoteFromDescriptionOptions &
+    Pick<RemarkAppendReferencesOptions, 'references'>
+>;
+
+// --------------------------------------------------------------------------------
+// Helper
+// --------------------------------------------------------------------------------
+
+const dictionary = {
+  ko: {
+    alertTitles: {
+      note: '참고',
+      tip: '팁',
+      important: '중요',
+      warning: '경고',
+      caution: '주의',
+    },
+    footnoteLabel: '각주',
+    footnoteBackLabel: (referenceIndex, rereferenceIndex) =>
+      `각주 참조 ${referenceIndex + 1}${rereferenceIndex > 1 ? `-${rereferenceIndex}` : ''}로 돌아가기`,
+  },
+  en: {
+    alertTitles: {},
+    footnoteLabel: 'Footnotes',
+    footnoteBackLabel: (referenceIndex, rereferenceIndex) =>
+      `Back to reference ${referenceIndex + 1}${rereferenceIndex > 1 ? `-${rereferenceIndex}` : ''}`,
+  },
+} as const satisfies LangRecord<{
+  alertTitles: RehypeLocalizeGitHubAlertTitleOptions;
+  footnoteLabel: string;
+  footnoteBackLabel: FootnoteBackLabelTemplate;
+}>;
 
 // --------------------------------------------------------------------------------
 // Export
@@ -73,32 +115,49 @@ type MarkdownToHtmlOptions = RemarkHeadingFromTitleOptions;
  * import { markdownToHtml } from '@/utils/markdown-to-html';
  *
  * const markdown = 'Foo Bar Baz';
- * const html = await markdownToHtml(markdown, { title: 'Awesome Title' });
+ * const html = await markdownToHtml(markdown, {
+ *   lang: 'en',
+ *   title: 'Awesome Title',
+ *   description: 'A brief summary.',
+ * });
  *
  * console.log(html);
  * // Output:
  * // <h1 id="awesome-title"><a aria-hidden="true" tabindex="-1" href="#awesome-title"></a>Awesome Title</h1>
+ * // <blockquote>
+ * // <p>A brief summary.</p>
+ * // </blockquote>
  * // <p>Foo Bar Baz</p>
  * ```
  */
 export async function markdownToHtml(
   markdown: string,
-  options?: MarkdownToHtmlOptions,
+  { lang, title, description, references }: MarkdownToHtmlOptions,
 ): Promise<string> {
+  const { alertTitles, ...footnotes } = dictionary[lang];
   const file = await unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkMath)
-    .use(remarkHeadingFromTitle, { title: options?.title })
+    .use(remarkBlockquoteFromDescription, { description })
+    .use(remarkHeadingFromTitle, { title })
     .use(remarkCustomHeadingId)
+    .use(remarkAppendReferences, {
+      references,
+      referencesHeading: frontmatterMeta.references.name[lang],
+    })
     .use(
       remarkGitHub, // Use after `remarkCustomHeadingId` to avoid converting issue/PR references syntax (e.g., `#1`) used in custom heading IDs into links by mistake.
       { repository: githubRepoFullName },
     )
-    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(remarkRehype, {
+      allowDangerousHtml: true,
+      ...footnotes,
+    })
     .use(rehypeRaw)
     .use(rehypeCommentRemover)
     .use(rehypeGitHubAlert)
+    .use(rehypeLocalizeGitHubAlertTitle, alertTitles)
     .use(rehypeGitHubColor, {
       build: value => {
         const node = defaultBuild(value);

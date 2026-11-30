@@ -1,0 +1,60 @@
+/**
+ * @fileoverview categories.
+ */
+
+// --------------------------------------------------------------------------------
+// Environment
+// --------------------------------------------------------------------------------
+
+import 'server-only';
+
+// --------------------------------------------------------------------------------
+// Import
+// --------------------------------------------------------------------------------
+
+import Link from 'next/link';
+import { FaPen } from '@lumir/react-kit/svgs';
+import { categoryMeta } from '@/data/category';
+import type { PropsWithLang } from '@/data/lang';
+import createMarkdownCollection from '@/utils/markdown-collection';
+import styles from './categories.module.css';
+
+// --------------------------------------------------------------------------------
+// Helper
+// --------------------------------------------------------------------------------
+
+const markdownCollection = createMarkdownCollection();
+
+// --------------------------------------------------------------------------------
+// Export
+// --------------------------------------------------------------------------------
+
+export async function Categories({ lang }: PropsWithLang) {
+  return (
+    <ul className={styles.categories}>
+      {markdownCollection.nonEmptyCategoryKeys[lang].map(categoryKey => {
+        const {
+          name: { en, ko },
+          icons,
+        } = categoryMeta[categoryKey];
+
+        return (
+          <li key={categoryKey}>
+            <Link
+              className="custom-hover-effect"
+              href={`/${lang}/categories/${categoryKey}`}
+            >
+              <div className={styles.icons}>{icons}</div>
+              <div className={styles['name-en']}>{en}</div>
+              <div className={styles['name-ko']}>{ko}</div>
+              <div className={styles['count-docs']}>
+                <span>{markdownCollection.byLangCategory[lang][categoryKey].length}</span>
+                <FaPen />
+              </div>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

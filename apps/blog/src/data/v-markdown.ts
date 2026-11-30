@@ -8,6 +8,7 @@
 
 import type { Frontmatter } from '@/data/frontmatter';
 import type { LangKey } from '@/data/lang';
+import type { navMeta } from '@/data/nav';
 
 // --------------------------------------------------------------------------------
 // Export
@@ -20,7 +21,7 @@ import type { LangKey } from '@/data/lang';
 export interface VMarkdownHeading {
   /**
    * The rendered HTML heading ID used as a deep-link anchor, excluding the leading `#`.
-   * URL encoding is applied when constructing the link, rather than stored in this value.
+   * URL encoding is applied before this value is stored.
    */
   readonly id: string;
 
@@ -63,7 +64,7 @@ export interface VMarkdownFileMeta {
   /**
    * The URL of the Markdown file, constructed based on its language key and slug (e.g., `/ko/posts/example` for `./example.ko.md`).
    */
-  readonly url: `/${VMarkdownFileMeta['lang']}/posts/${VMarkdownFileMeta['slug']}`;
+  readonly url: `/${VMarkdownFileMeta['lang']}${typeof navMeta.posts.pathname}/${VMarkdownFileMeta['slug']}`;
 
   /**
    * Estimated reading time of the Markdown body in display minutes, excluding frontmatter.

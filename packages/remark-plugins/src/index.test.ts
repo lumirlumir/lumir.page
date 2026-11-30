@@ -8,6 +8,8 @@
 
 import { assert, describe, it } from 'vitest';
 import {
+  remarkAppendReferences,
+  remarkBlockquoteFromDescription,
   customHeadingIdRegex,
   remarkCustomHeadingId,
   remarkHeadingFromTitle,
@@ -26,6 +28,16 @@ describe('index', () => {
   });
 
   describe('exports', () => {
+    it('`remarkAppendReferences` should be defined', () => {
+      assert.isDefined(remarkAppendReferences);
+      assert.strictEqual(typeof remarkAppendReferences, 'function');
+    });
+
+    it('`remarkBlockquoteFromDescription` should be defined', () => {
+      assert.isDefined(remarkBlockquoteFromDescription);
+      assert.strictEqual(typeof remarkBlockquoteFromDescription, 'function');
+    });
+
     it('`customHeadingIdRegex` should capture a custom heading ID', () => {
       assert.isDefined(customHeadingIdRegex);
       assert.strictEqual(typeof customHeadingIdRegex, 'object');

@@ -251,12 +251,23 @@ describe('markdown-collection', () => {
             references: ['https://example.com/ko'],
           },
           headings: [
-            { id: 'simple-post', text: 'Korean Mock Post', depth: 1, content: '' },
+            {
+              id: 'simple-post',
+              text: 'Korean Mock Post',
+              depth: 1,
+              content: 'Korean mock post description.',
+            },
             {
               id: 'korean-section',
               text: 'Korean Mock Post',
               depth: 2,
               content: 'Korean body.',
+            },
+            {
+              id: 'references',
+              text: '참고 링크',
+              depth: 2,
+              content: 'https://example.com/ko',
             },
           ],
         },
@@ -283,7 +294,12 @@ describe('markdown-collection', () => {
             references: [],
           },
           headings: [
-            { id: 'simple-post', text: 'English Mock Post', depth: 1, content: '' },
+            {
+              id: 'simple-post',
+              text: 'English Mock Post',
+              depth: 1,
+              content: 'English mock post description.',
+            },
             {
               id: 'english-section',
               text: 'English Mock Post',
