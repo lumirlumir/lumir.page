@@ -256,7 +256,7 @@
             calc(var(--spacing-static-sm) * -1) calc(var(--size-24) * -1);
           pointer-events: none;
           content: '';
-          border: 2px solid var(--color-border-accent-emphasis);
+          border: 2px solid var(--color-fg-accent);
           border-radius: var(--border-radius-md);
         }
       }
@@ -286,7 +286,7 @@
     }
 
     &.markdown-alert-note {
-      border-left-color: var(--color-border-accent-emphasis);
+      border-left-color: var(--color-fg-accent);
 
       .markdown-alert-title {
         color: var(--color-fg-accent);
@@ -294,7 +294,7 @@
     }
 
     &.markdown-alert-important {
-      border-left-color: var(--color-border-done-emphasis);
+      border-left-color: var(--color-fg-done);
 
       .markdown-alert-title {
         color: var(--color-fg-done);
@@ -302,7 +302,7 @@
     }
 
     &.markdown-alert-warning {
-      border-left-color: var(--color-border-attention-emphasis);
+      border-left-color: var(--color-fg-attention);
 
       .markdown-alert-title {
         color: var(--color-fg-attention);
@@ -310,7 +310,7 @@
     }
 
     &.markdown-alert-tip {
-      border-left-color: var(--color-border-success-emphasis);
+      border-left-color: var(--color-fg-success);
 
       .markdown-alert-title {
         color: var(--color-fg-success);
@@ -318,7 +318,7 @@
     }
 
     &.markdown-alert-caution {
-      border-left-color: var(--color-border-danger-emphasis);
+      border-left-color: var(--color-fg-danger);
 
       .markdown-alert-title {
         color: var(--color-fg-danger);

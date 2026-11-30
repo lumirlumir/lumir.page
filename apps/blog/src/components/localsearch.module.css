@@ -228,7 +228,7 @@
 
           &[data-active='true'] {
             background-color: var(--color-bg-neutral-muted);
-            border-color: var(--color-border-accent-emphasis);
+            border-color: var(--color-fg-accent);
           }
 
           & > span {
