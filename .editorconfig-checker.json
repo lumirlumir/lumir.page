@@ -1,3 +1,3 @@
 {
-  "Exclude": ["archives/gist"]
+  "Exclude": ["apps/blog/src/posts/archives"]
 }

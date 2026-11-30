@@ -1,6 +1,6 @@
 # Google Fonts를 HTML에서 불러오면 왜 더 빠를까?
 
-Moing 첫 화면의 ‘Mock’은 Pacifico라는 글꼴을 쓴다. 이 글꼴을 처음 표시하려면 브라우저는 Google에서 파일을 두 번에 걸쳐 받는다. 먼저 **글꼴 파일의 주소가 적힌 CSS**를 받고, 그 주소에서 **실제 글꼴 파일**을 받는다. [Moing의 제목 코드](../../apps/moing/src/components/title.tsx)
+Moing 첫 화면의 ‘Mock’은 Pacifico라는 글꼴을 쓴다. 이 글꼴을 처음 표시하려면 브라우저는 Google에서 파일을 두 번에 걸쳐 받는다. 먼저 **글꼴 파일의 주소가 적힌 CSS**를 받고, 그 주소에서 **실제 글꼴 파일**을 받는다. [Moing의 제목 코드](../../../../moing/src/components/title.tsx)
 
 ## 기존에는 무엇을 기다렸을까?
 
@@ -14,7 +14,7 @@ Moing 첫 화면의 ‘Mock’은 Pacifico라는 글꼴을 쓴다. 이 글꼴을
 
 ## HTML로 옮기면 무엇이 달라질까?
 
-지금은 처음 받는 HTML의 `<head>`에 링크 세 개를 둔다. [Moing의 index.html](../../apps/moing/index.html)
+지금은 처음 받는 HTML의 `<head>`에 링크 세 개를 둔다. [Moing의 index.html](../../../../moing/index.html)
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com" />
