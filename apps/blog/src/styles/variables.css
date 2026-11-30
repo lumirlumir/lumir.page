@@ -17,8 +17,8 @@
 
   /* font */
   --font-stack-serif:
-    var(--font-noto-serif-kr), 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua',
-    batang, georgia, serif;
+    'Noto Serif KR', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', batang,
+    georgia, serif;
   --font-stack-monospace:
     ui-monospace, sfmono-regular, sf mono, menlo, consolas, liberation mono, monospace;
 }

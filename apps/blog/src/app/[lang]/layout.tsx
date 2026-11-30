@@ -7,7 +7,6 @@
 // --------------------------------------------------------------------------------
 
 import type { Metadata } from 'next';
-import { Noto_Serif_KR as NotoSerifKr } from 'next/font/google';
 import type { PropsWithChildren } from 'react';
 
 import { Analytics } from '@vercel/analytics/react';
@@ -37,13 +36,6 @@ import { googleGaId } from '@/data/site';
 
 import '@/styles/index.css';
 import styles from './layout.module.css';
-
-const notoSerifKr = NotoSerifKr({
-  weight: 'variable',
-  display: 'swap',
-  preload: false,
-  variable: '--font-noto-serif-kr',
-});
 
 // --------------------------------------------------------------------------------
 // Named Export
@@ -88,10 +80,19 @@ export default async function RootLayout({
     // Use `suppressHydrationWarning` because `ThemeScript` may change the initial `data-theme`.
     // https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors
     <html
-      className={`${styles.html} ${notoSerifKr.variable} custom-scrollbar-y`}
+      className={`${styles.html} custom-scrollbar-y`}
       lang={lang}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line next/no-page-custom-font -- This root layout loads the font for every localized page. */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200..900&display=swap"
+        />
+      </head>
       <body className={styles.body}>
         <ThemeScript />
         <ConfigProvider>
