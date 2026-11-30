@@ -42,7 +42,7 @@ import styles from './post-list.module.css';
 /**
  * Props for the `PostList` component.
  */
-interface PostListProps {
+type PostListProps = PropsWithLang<{
   /**
    * The list of items to be displayed in the post list.
    */
@@ -57,7 +57,7 @@ interface PostListProps {
      */
     readonly postCard: ReactNode;
   }[];
-}
+}>;
 
 /**
  * Props for the `SortedPostList` component.
@@ -78,12 +78,7 @@ interface SortedPostListProps extends PostListProps {
 // Helper
 // --------------------------------------------------------------------------------
 
-function SortedPostList({
-  items,
-  field,
-  sort,
-  lang,
-}: PropsWithLang<SortedPostListProps>) {
+function SortedPostList({ items, field, sort, lang }: SortedPostListProps) {
   const compare = compareMarkdownDocument(field, sort, lang);
 
   return (
@@ -115,7 +110,7 @@ function SortedPostListSearchParams({ items, lang }: PropsWithLang<PostListProps
 // Export
 // --------------------------------------------------------------------------------
 
-export function PostList({ items, lang }: PropsWithLang<PostListProps>) {
+export function PostList({ items, lang }: PostListProps) {
   return (
     <Suspense
       fallback={
