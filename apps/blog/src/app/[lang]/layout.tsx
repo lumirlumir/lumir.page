@@ -15,14 +15,14 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { AsideToggle } from '@/components/aside-toggle';
 import { Categories } from '@/components/categories';
 import { CursorSplash } from '@/components/cursor-splash';
+import { Footer } from '@/components/footer';
 import { GoogleAnalytics } from '@/components/google-analytics';
 import { LangToggle } from '@/components/lang-toggle';
 import { Links } from '@/components/links';
 import { LocalSearch } from '@/components/localsearch';
+import { Navigation } from '@/components/navigation';
 import { Profile } from '@/components/profile';
 import { ScrollProgress } from '@/components/scroll-progress';
-import { SiteFooter } from '@/components/site-footer';
-import { SiteNavigation } from '@/components/site-navigation';
 import { ThemeScript } from '@/components/theme-script';
 import { Title } from '@/components/title';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -101,7 +101,7 @@ export default async function RootLayout({
             <ScrollProgress className={styles['scroll-progress']} />
             <header>
               <Title lang={lang} />
-              <SiteNavigation lang={lang} />
+              <Navigation lang={lang} />
               <div>
                 <LocalSearch lang={lang} />
                 <LangToggle lang={lang} />
@@ -123,7 +123,7 @@ export default async function RootLayout({
             <main>
               <article>{children}</article>
             </main>
-            <SiteFooter lang={lang} />
+            <Footer lang={lang} />
 
             <Analytics />
             <SpeedInsights />

@@ -17,7 +17,7 @@ import { BackToTop } from '@/components/back-to-top';
 import { Title } from '@/components/title';
 import { author } from '@/data/author';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
-import styles from './site-footer.module.css';
+import styles from './footer.module.css';
 
 // --------------------------------------------------------------------------------
 // Helper
@@ -46,7 +46,7 @@ const currentYear = new Date().getFullYear();
 // Export
 // --------------------------------------------------------------------------------
 
-export function SiteFooter({ lang }: PropsWithLang) {
+export function Footer({ lang }: PropsWithLang) {
   const copy = dictionary[lang];
 
   return (

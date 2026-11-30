@@ -15,7 +15,7 @@ import 'server-only';
 import Link from 'next/link';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
 import { navKeys, navMeta } from '@/data/nav';
-import styles from './site-navigation.module.css';
+import styles from './navigation.module.css';
 
 // --------------------------------------------------------------------------------
 // Helper
@@ -34,10 +34,10 @@ const dictionary = {
 // Export
 // --------------------------------------------------------------------------------
 
-export function SiteNavigation({ lang }: PropsWithLang) {
+export function Navigation({ lang }: PropsWithLang) {
   return (
     <nav
-      className={styles['site-navigation']}
+      className={styles.navigation}
       aria-label={dictionary[lang].ariaLabel.toUpperCase()}
     >
       <ul>
