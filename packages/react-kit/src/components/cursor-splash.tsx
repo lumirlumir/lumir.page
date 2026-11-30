@@ -133,6 +133,9 @@ export function CursorSplash({
   COLOR = '#ff0000',
   ...props
 }: CursorSplashProps) {
+  // TODO: Remove this directive once `oxc-transform-react` fixes its `InferMutationAliasingEffects` error.
+  'use no memo';
+
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
