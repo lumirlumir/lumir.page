@@ -25,17 +25,22 @@ import styles from './site-footer.module.css';
 
 const dictionary = {
   ko: {
-    description: '코드와 시스템, 그리고 그 사이의 사람을 오래 읽히는 글로 기록합니다.',
     backToTop: '맨 위로',
+    copyright: '저작권',
+    description: '코드와 시스템, 그리고 그 사이의 사람을 오래 읽히는 글로 기록합니다.',
   },
   en: {
-    description: 'Notes on code, systems, and the people working between them.',
     backToTop: 'Back to top',
+    copyright: 'Copyright',
+    description: 'Notes on code, systems, and the people working between them.',
   },
 } as const satisfies LangRecord<{
-  description: string;
   backToTop: string;
+  copyright: string;
+  description: string;
 }>;
+
+const currentYear = new Date().getFullYear();
 
 // --------------------------------------------------------------------------------
 // Export
@@ -54,8 +59,15 @@ export function SiteFooter({ lang }: PropsWithLang) {
         <a href="mailto:contact@lumir.dev">CONTACT</a>
       </nav>
       <div className={styles.folio}>
-        <span>© 2026 LUMIR DEV JOURNAL</span>
-        <span>SEOUL · KR</span>
+        <span>
+          {copy.copyright} © {currentYear} LUMIR DEV JOURNAL
+        </span>
+        <span>
+          {[
+            author.lumirlumir.city.toUpperCase(),
+            author.lumirlumir.country.toUpperCase(),
+          ].join(' · ')}
+        </span>
         <BackToTop>
           {copy.backToTop} <span aria-hidden="true">↑</span>
         </BackToTop>

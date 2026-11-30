@@ -88,7 +88,7 @@ export default async function RootLayout({
     // Use `suppressHydrationWarning` because `ThemeScript` may change the initial `data-theme`.
     // https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors
     <html
-      className={`${notoSerifKr.variable} custom-scrollbar-y-bold`}
+      className={`${styles.html} ${notoSerifKr.variable} custom-scrollbar-y`}
       lang={lang}
       suppressHydrationWarning
     >
@@ -108,7 +108,7 @@ export default async function RootLayout({
               </div>
             </header>
             <aside>
-              <div className="custom-scrollbar-y-regular">
+              <div className="custom-scrollbar-y">
                 <div className={styles['sidebar-profile']}>
                   <Profile lang={lang} size={96} />
                   <Title lang={lang} />

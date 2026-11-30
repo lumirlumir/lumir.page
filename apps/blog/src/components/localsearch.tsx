@@ -279,7 +279,7 @@ export function LocalSearch({ lang }: PropsWithLang) {
               <Dialog.Close aria-label={labels.close}>{labels.close}</Dialog.Close>
             </div>
 
-            <div className="custom-scrollbar-y-bold" ref={resultsPanelRef}>
+            <div className="custom-scrollbar-y" ref={resultsPanelRef}>
               <section>
                 {searchData === null ? (
                   <>

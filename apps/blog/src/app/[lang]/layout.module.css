@@ -1,3 +1,14 @@
+.html {
+  scroll-behavior: smooth;
+  color: var(--color-fg-default);
+  background-color: var(--color-bg-inset);
+
+  &::selection {
+    color: #fff8ed;
+    background-color: var(--color-fg-accent);
+  }
+}
+
 .aside-toggle {
   top: calc(var(--size-content-top-offset) + 8px);
   left: 8px;
@@ -35,13 +46,20 @@
   min-height: calc(100vh - 16px);
   margin: 8px auto;
   font-family: var(--font-stack-serif);
-  color: var(--color-fg-default);
   background-color: var(--color-bg-inset);
   background-image:
     linear-gradient(rgb(255 255 255 / 1.5%) 1px, transparent 1px),
     linear-gradient(90deg, rgb(255 255 255 / 1%) 1px, transparent 1px);
   background-size: 34px 34px;
   border: var(--border-default);
+  transition:
+    color 0.22s ease,
+    background-color 0.22s ease;
+
+  & :where(:focus-visible) {
+    outline: 2px solid var(--color-fg-accent);
+    outline-offset: 3px;
+  }
 
   & > .scroll-progress {
     grid-area: 1 / 1 / 2 / -1;
