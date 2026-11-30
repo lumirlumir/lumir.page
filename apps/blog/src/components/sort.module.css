@@ -1,29 +1,25 @@
 .sort {
-  & hr {
-    margin: var(--spacing-static-sm) 0;
+  hr {
     border: 0;
     border-block-start: var(--border-default);
+
+    + ul {
+      margin-block-start: 0;
+    }
   }
 
-  & hr + ul {
-    margin-block-start: 0;
-  }
-
-  & button {
+  button {
     display: flex;
     gap: var(--spacing-static-sm);
     align-items: center;
     width: 100%;
-    padding: 0;
     text-align: start;
     cursor: pointer;
     background: none;
     border: 0;
-  }
 
-  & button svg {
-    display: block;
-    width: var(--size-14);
-    height: var(--size-14);
+    svg {
+      display: block;
+    }
   }
 }
