@@ -7,19 +7,6 @@
   }
 }
 
-.custom-scrollbar-x {
-  overflow: scroll hidden;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Fallback for browsers that don't support `::-webkit-scrollbar` (e.g. Firefox). */
-  @supports not selector(::-webkit-scrollbar) {
-    scrollbar-width: none;
-  }
-}
-
 .custom-scrollbar-y-regular {
   overflow: hidden scroll;
 
