@@ -1,5 +1,70 @@
 [
   {
+    "repositoryUrl": "https://api.github.com/repos/eslint/eslint-github-bot",
+    "htmlUrl": "https://github.com/eslint/eslint-github-bot/pull/381",
+    "id": 6690057281,
+    "nodeId": "PR_kwDOBa-RVM8AAAABS2bpGQ",
+    "number": 381,
+    "title": "refactor: migrate to ESM",
+    "createdAt": "2026-11-30T06:06:50Z",
+    "closedAt": "2026-11-30T09:34:54Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/eslint",
+    "htmlUrl": "https://github.com/eslint/eslint/pull/21588",
+    "id": 6603469804,
+    "nodeId": "PR_kwDOAKjKDc8AAAABR0Hi_w",
+    "number": 21588,
+    "title": "chore: remove obsolete markdownlint directives",
+    "createdAt": "2026-11-25T11:29:10Z",
+    "closedAt": "2026-11-25T16:27:40Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/markdown",
+    "htmlUrl": "https://github.com/eslint/markdown/pull/769",
+    "id": 6597747275,
+    "nodeId": "PR_kwDOAkm7Hs8AAAABRvfswA",
+    "number": 769,
+    "title": "fix: compare inline image alt text and URLs in `no-duplicate-headings`",
+    "createdAt": "2026-11-25T05:16:35Z",
+    "closedAt": "2026-11-30T05:45:51Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/eslint-github-bot",
+    "htmlUrl": "https://github.com/eslint/eslint-github-bot/pull/377",
+    "id": 6485227735,
+    "nodeId": "PR_kwDOBa-RVM8AAAABQVcu9A",
+    "number": 377,
+    "title": "refactor: migrate to `probot` 14",
+    "createdAt": "2026-11-19T08:08:55Z",
+    "closedAt": "2026-11-26T14:28:37Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/shell",
+    "htmlUrl": "https://github.com/eslint/shell/pull/38",
+    "id": 6464762208,
+    "nodeId": "PR_kwDOUgPO6s8AAAABQE-_4Q",
+    "number": 38,
+    "title": "docs: add JSDoc comments to `ShellLanguage` implementation",
+    "createdAt": "2026-11-18T10:09:31Z",
+    "closedAt": "2026-11-30T15:28:59Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
     "repositoryUrl": "https://api.github.com/repos/llvm/llvm-project",
     "htmlUrl": "https://github.com/llvm/llvm-project/pull/241793",
     "id": 6348485345,
