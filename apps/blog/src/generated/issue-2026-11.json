@@ -1,5 +1,18 @@
 [
   {
+    "repositoryUrl": "https://api.github.com/repos/eslint/eslintrc",
+    "htmlUrl": "https://github.com/eslint/eslintrc/issues/244",
+    "id": 6581864911,
+    "nodeId": "I_kwDOETsQJc8AAAABiE9Jzw",
+    "number": 244,
+    "title": "Docs: Add a deprecation notice",
+    "createdAt": "2026-11-24T12:32:40Z",
+    "closedAt": "2026-11-25T17:19:04Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
     "repositoryUrl": "https://api.github.com/repos/eslint/rewrite",
     "htmlUrl": "https://github.com/eslint/rewrite/issues/549",
     "id": 6461894525,
