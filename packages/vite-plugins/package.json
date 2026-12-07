@@ -24,8 +24,8 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsgo -b tsconfig.build.json",
-    "dev": "tsgo -b tsconfig.build.json --watch",
+    "build": "tsc -b tsconfig.build.json",
+    "dev": "tsc -b tsconfig.build.json --watch",
     "test": "vitest run"
   },
   "peerDependencies": {
