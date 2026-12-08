@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/markdown",
+    "htmlUrl": "https://github.com/eslint/markdown/issues/774",
+    "id": 6786915279,
+    "nodeId": "I_kwDOAkm7Hs8AAAABlIgbzw",
+    "number": 774,
+    "title": "Rule Change: Implement suggestions for `no-unused-definitions`",
+    "createdAt": "2026-12-04T07:12:27Z",
+    "closedAt": null,
+    "reactions": {
+      "+1": 0
+    }
+  }
+]
