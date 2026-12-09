@@ -1,1 +1,93 @@
-[]
+[
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/markdown",
+    "htmlUrl": "https://github.com/eslint/markdown/pull/778",
+    "id": 6811547278,
+    "nodeId": "PR_kwDOAkm7Hs8AAAABUYgxvQ",
+    "number": 778,
+    "title": "docs: add and standardize prior art links across rule docs",
+    "createdAt": "2026-12-05T12:29:17Z",
+    "closedAt": "2026-12-07T14:30:21Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/shell",
+    "htmlUrl": "https://github.com/eslint/shell/pull/45",
+    "id": 6786095999,
+    "nodeId": "PR_kwDOUgPO6s8AAAABUEEoAA",
+    "number": 45,
+    "title": "docs: add JSDoc comments to ShellSourceCode",
+    "createdAt": "2026-12-04T06:15:31Z",
+    "closedAt": "2026-12-07T16:00:44Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/shell",
+    "htmlUrl": "https://github.com/eslint/shell/pull/44",
+    "id": 6785559957,
+    "nodeId": "PR_kwDOUgPO6s8AAAABUDpdmw",
+    "number": 44,
+    "title": "refactor: reuse `getLocFromIndex()` in `ShellSourceCode`",
+    "createdAt": "2026-12-04T05:34:03Z",
+    "closedAt": "2026-12-07T16:00:43Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/markdown",
+    "htmlUrl": "https://github.com/eslint/markdown/pull/768",
+    "id": 6596601014,
+    "nodeId": "PR_kwDOAkm7Hs8AAAABRulZrg",
+    "number": 768,
+    "title": "chore: migrate React example to `@eslint-react/eslint-plugin`",
+    "createdAt": "2026-11-25T03:35:41Z",
+    "closedAt": "2026-12-04T20:24:00Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/markdown",
+    "htmlUrl": "https://github.com/eslint/markdown/pull/767",
+    "id": 6596435014,
+    "nodeId": "PR_kwDOAkm7Hs8AAAABRudCVg",
+    "number": 767,
+    "title": "test: replace deprecated rules in processor tests",
+    "createdAt": "2026-11-25T03:21:18Z",
+    "closedAt": "2026-12-07T14:02:13Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/css",
+    "htmlUrl": "https://github.com/eslint/css/pull/630",
+    "id": 6462369703,
+    "nodeId": "PR_kwDONF7wwM8AAAABQDDV2Q",
+    "number": 630,
+    "title": "fix: correct optional parameter types in `validateLanguageOptions`",
+    "createdAt": "2026-11-18T07:39:12Z",
+    "closedAt": "2026-12-05T20:40:21Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/json",
+    "htmlUrl": "https://github.com/eslint/json/pull/295",
+    "id": 6310088404,
+    "nodeId": "PR_kwDOMOnJ-M8AAAABOJGQcw",
+    "number": 295,
+    "title": "fix: correct optional parameter types in `JSONLanguage`",
+    "createdAt": "2026-11-10T15:32:38Z",
+    "closedAt": "2026-12-04T13:21:32Z",
+    "reactions": {
+      "+1": 0
+    }
+  }
+]
