@@ -23,6 +23,9 @@ export interface GoogleAnalyticsProps {
 /**
  * Google Analytics component.
  *
+ * NOTE: Include this component in the initial HTML (SSR or SSG), for example in a Server Component layout.
+ * If a Client Component mounts it only in the browser, React skips its inline initialization script.
+ *
  * @example
  * ```tsx
  * import { GoogleAnalytics } from '@lumir/react-kit/components';
