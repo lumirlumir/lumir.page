@@ -14,6 +14,7 @@ import {
   DialogContent,
   DialogOpen,
   DialogClose,
+  GoogleAnalytics,
   SVGWrapper,
   Typewriter,
 } from './index.js';
@@ -40,6 +41,11 @@ describe('index', () => {
       assert.strictEqual(typeof DialogOpen, 'function');
       assert.isDefined(DialogClose);
       assert.strictEqual(typeof DialogClose, 'function');
+    });
+
+    it('`GoogleAnalytics` should be defined', () => {
+      assert.isDefined(GoogleAnalytics);
+      assert.strictEqual(typeof GoogleAnalytics, 'function');
     });
 
     it('`SVGWrapper` should be defined', () => {
