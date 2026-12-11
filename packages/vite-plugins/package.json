@@ -29,7 +29,7 @@
     "test": "vitest run"
   },
   "peerDependencies": {
-    "vite": "^8.4.0"
+    "vite": "^8.4.2"
   },
   "devDependencies": {
     "vitest": "^5.1.1"

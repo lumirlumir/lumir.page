@@ -54,12 +54,12 @@
   "devDependencies": {
     "@lumir/types": "*",
     "@lumir/vite-plugins": "*",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitest/browser-playwright": "^5.1.1",
     "mdast-util-from-markdown": "^2.1.0",
-    "vite": "^8.4.0",
+    "vite": "^8.4.2",
     "vitest": "^5.1.1",
     "vitest-browser-react": "^2.3.0"
   }
