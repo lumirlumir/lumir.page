@@ -54,7 +54,7 @@ export async function PostCard({
         <div className={styles['art-frame']}>
           <img
             className={styles.image}
-            src="/images/editorial/placeholder.webp"
+            src="/images/placeholder.webp"
             width={1536}
             height={1024}
             alt=""

@@ -119,7 +119,7 @@ export default async function Page({ params }: PageProps<'/[lang]/posts/[markdow
       </header>
 
       <figure className={styles.lead}>
-        <img src="/images/editorial/placeholder.webp" width={1536} height={1024} alt="" />
+        <img src="/images/placeholder.webp" width={1536} height={1024} alt="" />
         <figcaption>
           <span>EDITORIAL PLATE · 01</span>
           <span>LUMIR DEV JOURNAL</span>

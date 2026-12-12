@@ -317,7 +317,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
                   alt=""
                   aria-hidden="true"
                   height={1024}
-                  src="/images/editorial/placeholder.webp"
+                  src="/images/placeholder.webp"
                   width={1536}
                 />
                 <span>PLATE {formatPosition(index + 1)}</span>
