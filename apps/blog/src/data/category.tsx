@@ -83,7 +83,7 @@ export const categoryKeys = [
 export const categoryMenuMeta = {
   name: {
     en: 'Categories',
-    ko: '목록',
+    ko: '주제별 글 보기',
   },
   icons: <HiOutlineMenuAlt2 />,
 } as const satisfies MetaWithIcons;
