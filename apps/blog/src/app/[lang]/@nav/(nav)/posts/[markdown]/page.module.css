@@ -1,36 +1,34 @@
 .toc {
-  > ul {
-    scroll-target-group: auto;
+  scroll-target-group: auto;
 
-    > li {
-      > a {
-        display: block;
+  > li {
+    > a {
+      display: block;
 
-        /* stylelint-disable-next-line selector-pseudo-class-no-unknown -- Native scroll marker for the current heading. */
-        &:target-current {
-          color: var(--color-fg-default);
-        }
+      /* stylelint-disable-next-line selector-pseudo-class-no-unknown -- Native scroll marker for the current heading. */
+      &:target-current {
+        color: var(--color-fg-default);
       }
+    }
 
-      &[data-depth='2'] {
-        margin-inline-start: var(--size-8);
-      }
+    &[data-depth='2'] {
+      margin-inline-start: var(--size-8);
+    }
 
-      &[data-depth='3'] {
-        margin-inline-start: var(--size-16);
-      }
+    &[data-depth='3'] {
+      margin-inline-start: var(--size-16);
+    }
 
-      &[data-depth='4'] {
-        margin-inline-start: var(--size-24);
-      }
+    &[data-depth='4'] {
+      margin-inline-start: var(--size-24);
+    }
 
-      &[data-depth='5'] {
-        margin-inline-start: var(--size-32);
-      }
+    &[data-depth='5'] {
+      margin-inline-start: var(--size-32);
+    }
 
-      &[data-depth='6'] {
-        margin-inline-start: var(--size-40);
-      }
+    &[data-depth='6'] {
+      margin-inline-start: var(--size-40);
     }
   }
 }

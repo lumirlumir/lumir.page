@@ -3,32 +3,11 @@
   top: 0;
   box-sizing: border-box;
   max-height: 100dvh;
-  padding: var(--spacing-static-lg) var(--spacing-static-md);
   overscroll-behavior-y: contain;
-
-  & p {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 0;
-    font-family: var(--font-stack-monospace);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-normal);
-    color: var(--color-fg-muted);
-    text-transform: uppercase;
-    letter-spacing: var(--letter-spacing-widest);
-
-    svg {
-      display: block;
-      width: var(--font-size-md);
-      height: var(--font-size-md);
-    }
-  }
 
   & ul {
     padding: 0;
-    margin: var(--spacing-static-md) 0 0;
+    margin: 0;
     list-style: none;
     border-inline-start: var(--border-default);
   }

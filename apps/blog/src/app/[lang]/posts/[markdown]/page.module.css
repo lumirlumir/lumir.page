@@ -66,9 +66,10 @@
 .rail {
   display: flex;
   justify-content: space-between;
-  padding-bottom: 10px;
+  padding-bottom: var(--spacing-rail-bottom);
   font-family: var(--font-stack-monospace);
   font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
   color: var(--color-fg-muted);
   letter-spacing: 0.08em;
   border-bottom: var(--border-default);

@@ -146,7 +146,7 @@
       width: 100%;
       min-width: 0;
       max-width: 980px;
-      padding: 38px 20px 68px;
+      padding: var(--spacing-static-lg) 20px 68px;
       margin: 0 auto;
     }
   }

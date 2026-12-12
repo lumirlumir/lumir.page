@@ -7,6 +7,7 @@
 // --------------------------------------------------------------------------------
 
 import { FaBookOpen } from '@lumir/react-kit/svgs';
+import { Sidebar } from '@/components/sidebar';
 import type { LangKey, LangRecord } from '@/data/lang';
 import createMarkdownCollection from '@/utils/markdown-collection';
 import styles from './page.module.css';
@@ -42,18 +43,14 @@ export default async function Page({ params }: PageProps<'/[lang]/posts/[markdow
 
   return (
     // TODO: Move this into a separate `TOC` component.
-    <div className={styles.toc}>
-      <p>
-        {dictionary[lang].title}
-        <FaBookOpen aria-hidden="true" />
-      </p>
-      <ul aria-label={dictionary[lang].title}>
+    <Sidebar title={dictionary[lang].title} icon={<FaBookOpen />}>
+      <ul className={styles.toc} aria-label={dictionary[lang].title}>
         {headings.map(({ id, text, depth }) => (
           <li key={id} data-depth={depth}>
             <a href={`#${id}`}>{text}</a>
           </li>
         ))}
       </ul>
-    </div>
+    </Sidebar>
   );
 }

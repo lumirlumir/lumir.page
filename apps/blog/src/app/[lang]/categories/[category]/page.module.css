@@ -49,7 +49,8 @@
 }
 
 .rail {
-  padding-bottom: 10px;
+  padding-bottom: var(--spacing-rail-bottom);
+  line-height: var(--line-height-normal);
   border-bottom: var(--border-default);
 }
 

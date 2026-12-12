@@ -21,6 +21,7 @@ import { LangToggle } from '@/components/lang-toggle';
 import { LocalSearch } from '@/components/localsearch';
 import { Navigation } from '@/components/navigation';
 import { ScrollProgress } from '@/components/scroll-progress';
+import { Sidebar } from '@/components/sidebar';
 import { ThemeScript } from '@/components/theme-script';
 import { Title } from '@/components/title';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -29,6 +30,7 @@ import { ConfigProvider } from '@/contexts/config';
 import { ThemeProvider } from '@/contexts/theme';
 
 import { author } from '@/data/author';
+import { categoryMenuMeta } from '@/data/category';
 import { langKeys, type LangKey } from '@/data/lang';
 import { googleGaId } from '@/data/site';
 
@@ -102,7 +104,12 @@ export default async function RootLayout({
             </header>
             <aside>
               <div className="custom-scrollbar-y">
-                <Categories lang={lang} />
+                <Sidebar
+                  title={categoryMenuMeta.name[lang]}
+                  icon={categoryMenuMeta.icons}
+                >
+                  <Categories lang={lang} />
+                </Sidebar>
               </div>
             </aside>
             <AsideToggle className={styles['aside-toggle']} lang={lang} />

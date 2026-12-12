@@ -15,5 +15,5 @@ import styles from './layout.module.css';
 // --------------------------------------------------------------------------------
 
 export default function Layout({ children }: PropsWithChildren) {
-  return <nav className={cn(styles.nav, 'custom-scrollbar-y')}>{children}</nav>;
+  return <div className={cn(styles.nav, 'custom-scrollbar-y')}>{children}</div>;
 }

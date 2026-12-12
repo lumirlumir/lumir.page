@@ -15,6 +15,9 @@
   --border-width-default: 1px;
   --border-default: var(--border-width-default) solid var(--color-border-default);
 
+  /* spacing */
+  --spacing-rail-bottom: var(--spacing-static-sm);
+
   /* font */
   --font-stack-serif:
     'Noto Serif KR', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', batang,

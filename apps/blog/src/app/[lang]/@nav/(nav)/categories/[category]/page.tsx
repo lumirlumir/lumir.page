@@ -6,8 +6,10 @@
 // Import
 // --------------------------------------------------------------------------------
 
+import { Sidebar } from '@/components/sidebar';
 import { Sort } from '@/components/sort';
 import type { LangKey } from '@/data/lang';
+import { sortMenuMeta } from '@/data/sort';
 
 // --------------------------------------------------------------------------------
 // Default Export
@@ -19,5 +21,9 @@ export default async function Page({
   const awaitedParams = await params;
   const lang = awaitedParams.lang as LangKey;
 
-  return <Sort lang={lang} />;
+  return (
+    <Sidebar title={sortMenuMeta.name[lang]} icon={sortMenuMeta.icons}>
+      <Sort lang={lang} />
+    </Sidebar>
+  );
 }

@@ -1,0 +1,24 @@
+.sidebar {
+  padding: var(--spacing-static-lg) var(--spacing-static-sm);
+
+  > p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--spacing-rail-bottom);
+    margin: 0 0 var(--spacing-static-md);
+    font-family: var(--font-stack-monospace);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-normal);
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-widest);
+    border-bottom: var(--border-default);
+
+    svg {
+      display: block;
+      font-size: var(--font-size-md);
+    }
+  }
+}

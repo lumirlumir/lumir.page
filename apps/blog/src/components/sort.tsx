@@ -27,13 +27,7 @@ import {
   type SortableFrontmatterKey,
 } from '@/data/frontmatter';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
-import {
-  sortKeyDefault,
-  sortKeys,
-  sortMenuMeta,
-  sortMeta,
-  type SortKey,
-} from '@/data/sort';
+import { sortKeyDefault, sortKeys, sortMeta, type SortKey } from '@/data/sort';
 import styles from './sort.module.css';
 
 // --------------------------------------------------------------------------------
@@ -114,10 +108,6 @@ function SortOptions({ lang }: PropsWithLang) {
 export function Sort({ lang }: PropsWithLang) {
   return (
     <div className={styles.sort}>
-      <p>
-        {sortMenuMeta.name[lang]}
-        <span aria-hidden="true">{sortMenuMeta.icons}</span>
-      </p>
       <Suspense fallback={null}>
         <SortOptions lang={lang} />
       </Suspense>
