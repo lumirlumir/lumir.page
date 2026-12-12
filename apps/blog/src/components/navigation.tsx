@@ -3,10 +3,16 @@
  */
 
 // --------------------------------------------------------------------------------
+// Directive
+// --------------------------------------------------------------------------------
+
+'use client';
+
+// --------------------------------------------------------------------------------
 // Environment
 // --------------------------------------------------------------------------------
 
-import 'server-only';
+import 'client-only';
 
 // --------------------------------------------------------------------------------
 // Import
@@ -46,7 +52,14 @@ export function Navigation({ lang }: PropsWithLang) {
 
           return (
             <li key={key}>
-              <Link href={{ pathname: `/${lang}${pathname}` }}>
+              <Link
+                href={{ pathname: `/${lang}${pathname}` }}
+                onPointerEnter={({ currentTarget, clientX }) => {
+                  const { left, width } = currentTarget.getBoundingClientRect();
+                  const origin = clientX < left + width / 2 ? '0%' : '100%';
+                  currentTarget.style.setProperty('--underline-origin', origin);
+                }}
+              >
                 {name[lang].toUpperCase()}
               </Link>
             </li>

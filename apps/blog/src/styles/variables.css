@@ -1,7 +1,4 @@
 :root {
-  /* size */
-  --size-header-height: 126px;
-
   /* list */
   --animation-shake: shake 0.6s ease-in-out;
   --border-width-default: 1px;
@@ -10,6 +7,7 @@
   /* size */
   --size-prose-max-width: 760px;
   --size-sidebar-width: 256px;
+  --size-header-height: 124px;
   --size-scroll-progress-height: var(--size-2);
 
   /* spacing */
@@ -117,10 +115,4 @@ html[data-theme='light'] {
   --color-syntax-markup-ignored-bg: #0550ae;
   --color-syntax-meta-diff-range: #8250df;
   --color-syntax-sublimelinter-gutter-mark: #818b98;
-}
-
-@media (width >= 1280px) {
-  :root {
-    --size-header-height: 108px;
-  }
 }
