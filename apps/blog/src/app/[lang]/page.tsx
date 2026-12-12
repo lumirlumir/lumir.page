@@ -208,7 +208,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         return (
           <section
             key={id}
-            className={`${styles['post-section']} ${styles[`${id}-section`]}`}
+            className={styles['post-section']}
             id={id}
             aria-labelledby={`${id}-heading`}
           >

@@ -138,15 +138,6 @@
   border-top: 1px solid var(--color-hairline-strong);
 }
 
-.series-section,
-.latest-section {
-  background: var(--color-bg-inset);
-}
-
-.popular-section {
-  background: var(--color-bg-muted);
-}
-
 .section-heading {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
