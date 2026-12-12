@@ -58,7 +58,7 @@ export function Footer({ lang }: PropsWithLang) {
         <a href="mailto:contact@lumir.dev">CONTACT</a>
         <Links lang={lang} />
       </nav>
-      <div className={styles.folio}>
+      <div>
         <span>
           {copy.copyright} © {currentYear} LUMIR DEV JOURNAL
         </span>
