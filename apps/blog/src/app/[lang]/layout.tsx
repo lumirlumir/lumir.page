@@ -18,7 +18,6 @@ import { Categories } from '@/components/categories';
 import { CursorSplash } from '@/components/cursor-splash';
 import { Footer } from '@/components/footer';
 import { LangToggle } from '@/components/lang-toggle';
-import { Links } from '@/components/links';
 import { LocalSearch } from '@/components/localsearch';
 import { Navigation } from '@/components/navigation';
 import { ScrollProgress } from '@/components/scroll-progress';
@@ -103,7 +102,6 @@ export default async function RootLayout({
             </header>
             <aside>
               <div className="custom-scrollbar-y">
-                <Links lang={lang} />
                 <Categories lang={lang} />
               </div>
             </aside>

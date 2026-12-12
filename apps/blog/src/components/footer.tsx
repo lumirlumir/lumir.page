@@ -14,6 +14,7 @@ import 'server-only';
 
 import Link from 'next/link';
 import { BackToTop } from '@/components/back-to-top';
+import { Links } from '@/components/links';
 import { Profile } from '@/components/profile';
 import { Title } from '@/components/title';
 import { author } from '@/data/author';
@@ -55,6 +56,7 @@ export function Footer({ lang }: PropsWithLang) {
         <Link href={`/${lang}`}>JOURNAL</Link>
         <Link href={author.lumirlumir.htmlUrl}>GITHUB</Link>
         <a href="mailto:contact@lumir.dev">CONTACT</a>
+        <Links lang={lang} />
       </nav>
       <div className={styles.folio}>
         <span>

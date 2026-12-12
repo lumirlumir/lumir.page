@@ -111,11 +111,6 @@
       top: 0;
       max-height: 100dvh;
       background-color: var(--color-bg-inset);
-
-      > ul:not(:last-child) {
-        margin: var(--spacing-static-md) 0;
-        border-bottom: var(--border-default);
-      }
     }
 
     @media (width < 1280px) {
