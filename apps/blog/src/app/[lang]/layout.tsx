@@ -21,7 +21,6 @@ import { LangToggle } from '@/components/lang-toggle';
 import { Links } from '@/components/links';
 import { LocalSearch } from '@/components/localsearch';
 import { Navigation } from '@/components/navigation';
-import { Profile } from '@/components/profile';
 import { ScrollProgress } from '@/components/scroll-progress';
 import { ThemeScript } from '@/components/theme-script';
 import { Title } from '@/components/title';
@@ -104,8 +103,7 @@ export default async function RootLayout({
             </header>
             <aside>
               <div className="custom-scrollbar-y">
-                <div className={styles['sidebar-profile']}>
-                  <Profile lang={lang} size={96} />
+                <div className={styles['sidebar-title']}>
                   <Title lang={lang} />
                 </div>
                 <Links lang={lang} />

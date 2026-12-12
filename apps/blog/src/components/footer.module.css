@@ -2,22 +2,19 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 28px;
+  align-items: center;
   padding: 46px 16px 28px;
   border-top: 3px double var(--color-hairline-strong);
 
-  & p {
-    max-width: 36rem;
-    margin: 0;
-    font-size: 0.86rem;
-    line-height: 1.8;
-    color: var(--color-fg-muted);
+  & > a {
+    display: flex;
+    justify-self: center;
   }
 
   & nav {
     display: flex;
     flex-wrap: wrap;
     gap: 10px 20px;
-    align-content: start;
     font-family: var(--font-stack-monospace);
   }
 
@@ -53,7 +50,7 @@
 
 @media (width >= 768px) {
   .footer {
-    grid-template-columns: 1.2fr 1fr 0.8fr;
+    grid-template-columns: 1fr auto 1fr;
     padding: 58px 30px 38px;
 
     & nav {

@@ -14,6 +14,7 @@ import 'server-only';
 
 import Link from 'next/link';
 import { BackToTop } from '@/components/back-to-top';
+import { Profile } from '@/components/profile';
 import { Title } from '@/components/title';
 import { author } from '@/data/author';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
@@ -27,17 +28,14 @@ const dictionary = {
   ko: {
     backToTop: '맨 위로',
     copyright: '저작권',
-    description: '코드와 시스템, 그리고 그 사이의 사람을 오래 읽히는 글로 기록합니다.',
   },
   en: {
     backToTop: 'Back to top',
     copyright: 'Copyright',
-    description: 'Notes on code, systems, and the people working between them.',
   },
 } as const satisfies LangRecord<{
   backToTop: string;
   copyright: string;
-  description: string;
 }>;
 
 const currentYear = new Date().getFullYear();
@@ -52,7 +50,7 @@ export function Footer({ lang }: PropsWithLang) {
   return (
     <footer className={styles.footer} id="about">
       <Title lang={lang} />
-      <p>{copy.description}</p>
+      <Profile lang={lang} size={96} />
       <nav aria-label="Footer">
         <Link href={`/${lang}`}>JOURNAL</Link>
         <Link href={author.lumirlumir.htmlUrl}>GITHUB</Link>
