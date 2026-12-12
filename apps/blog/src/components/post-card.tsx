@@ -13,9 +13,10 @@ import 'server-only';
 // --------------------------------------------------------------------------------
 
 import Link from 'next/link';
+import { author } from '@/data/author';
 import { categoryMeta } from '@/data/category';
 import type { VMarkdownFileMeta } from '@/data/v-markdown';
-import { markdownToText } from '@/utils/markdown-to-text';
+import { markdownToTextSync } from '@/utils/markdown-to-text';
 import styles from './post-card.module.css';
 
 // --------------------------------------------------------------------------------
@@ -24,7 +25,7 @@ import styles from './post-card.module.css';
 
 interface PostCardProps {
   readonly marker?: string;
-  readonly variant?: 'series' | 'popular' | 'latest' | 'archive';
+  readonly horizontal?: boolean;
   readonly vMarkdownFileMeta: VMarkdownFileMeta;
 }
 
@@ -32,49 +33,23 @@ interface PostCardProps {
 // Export
 // --------------------------------------------------------------------------------
 
-export async function PostCard({
-  marker,
-  variant = 'archive',
-  vMarkdownFileMeta: {
-    lang,
-    url,
-    data: { title, description, updated, categories },
-  },
-}: PostCardProps) {
-  const [plainTitle, plainDescription] = await Promise.all([
-    markdownToText(title),
-    markdownToText(description),
-  ]);
-  const primaryCategory = categories[0];
-  const kicker = primaryCategory ? categoryMeta[primaryCategory].name[lang] : 'Journal';
+export function PostCard({ marker, horizontal, vMarkdownFileMeta }: PostCardProps) {
+  const { lang, url, data } = vMarkdownFileMeta;
+  const [category] = data.categories;
 
   return (
-    <Link className={styles.link} href={url}>
-      <div className={styles['post-card']} data-variant={variant}>
-        <div className={styles['art-frame']}>
-          <img
-            className={styles.image}
-            src="/images/placeholder.webp"
-            width={1536}
-            height={1024}
-            alt=""
-          />
-          {marker ? (
-            <span className={styles.marker} aria-hidden="true">
-              {marker}
-            </span>
-          ) : null}
-        </div>
+    <Link className={styles.card} href={url} data-horizontal={horizontal}>
+      <img src="/images/placeholder.webp" width={1536} height={1024} alt="" />
+      {marker && <span aria-hidden="true">{marker}</span>}
 
-        <div className={styles.content}>
-          <div className={styles.kicker}>{kicker}</div>
-          <h3 className={styles.title}>{plainTitle}</h3>
-          <p className={styles.description}>{plainDescription}</p>
-          <footer className={styles.byline}>
-            <span>lumir</span>
-            <time dateTime={updated}>{updated}</time>
-          </footer>
-        </div>
+      <div>
+        <span>{category ? categoryMeta[category].name[lang] : 'Journal'}</span>
+        <h3>{markdownToTextSync(data.title)}</h3>
+        <p>{markdownToTextSync(data.description)}</p>
+        <footer>
+          {author.lumirlumir.name}
+          <time dateTime={data.updated}>{data.updated}</time>
+        </footer>
       </div>
     </Link>
   );

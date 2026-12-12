@@ -231,7 +231,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
                       ? `${marker} ${formatPosition(index + 1)} · ${formatPosition(sectionPosts.length)}`
                       : `${marker} · ${formatPosition(index + 1)}`
                   }
-                  variant={id}
+                  horizontal={id === 'latest'}
                   vMarkdownFileMeta={post}
                 />
               ))}

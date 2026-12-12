@@ -115,9 +115,7 @@ export default async function Page({
                 title: markdownToTextSync(vMarkdownFileMeta.data.title),
               },
             },
-            postCard: (
-              <PostCard marker={categoryName.en} vMarkdownFileMeta={vMarkdownFileMeta} />
-            ),
+            postCard: <PostCard vMarkdownFileMeta={vMarkdownFileMeta} />,
           }))}
           lang={lang}
         />
