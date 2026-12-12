@@ -99,7 +99,7 @@
 }
 
 .prose {
-  max-width: 760px;
+  max-width: var(--size-prose-max-width);
   margin: 0 auto;
 }
 

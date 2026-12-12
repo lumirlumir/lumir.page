@@ -42,6 +42,7 @@
   --spacing-static-sm: var(--size-8);
   --spacing-static-md: var(--size-16);
   --spacing-static-lg: var(--size-32);
+  --spacing-static-xl: var(--size-48);
 
   /* typography */
   --font-size-xs: var(--size-12);

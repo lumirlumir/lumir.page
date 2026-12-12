@@ -1,16 +1,16 @@
 :root {
   /* size */
-  --size-scroll-progress-height: var(--size-2);
   --size-header-height: 126px;
-  --size-sidebar-width: 256px;
-  --size-article-padding-large: 45px;
-  --size-article-padding-medium: 24px;
-  --size-article-padding-small: 12px;
 
   /* list */
   --animation-shake: shake 0.6s ease-in-out;
   --border-width-default: 1px;
   --border-default: var(--border-width-default) solid var(--color-border-default);
+
+  /* size */
+  --size-prose-max-width: 760px;
+  --size-sidebar-width: 256px;
+  --size-scroll-progress-height: var(--size-2);
 
   /* spacing */
   --spacing-rail-bottom: var(--spacing-static-sm);
