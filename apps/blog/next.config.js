@@ -29,6 +29,7 @@ export default {
   },
   reactCompiler: true,
   experimental: {
+    agentUpgrade: false, // Prevent next dev from adding upgrade reminders to AGENTS.md.
     turbopackRustReactCompiler: true,
   },
   // Remove `console.*` output except `console.warn` and `console.error` only in production.
