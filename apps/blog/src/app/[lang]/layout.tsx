@@ -9,6 +9,7 @@
 import type { Metadata } from 'next';
 import type { PropsWithChildren } from 'react';
 
+import { GoogleAnalytics } from '@lumir/react-kit/components';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -16,7 +17,6 @@ import { AsideToggle } from '@/components/aside-toggle';
 import { Categories } from '@/components/categories';
 import { CursorSplash } from '@/components/cursor-splash';
 import { Footer } from '@/components/footer';
-import { GoogleAnalytics } from '@/components/google-analytics';
 import { LangToggle } from '@/components/lang-toggle';
 import { Links } from '@/components/links';
 import { LocalSearch } from '@/components/localsearch';

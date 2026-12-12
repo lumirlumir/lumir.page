@@ -1,5 +1,18 @@
 [
   {
+    "repositoryUrl": "https://api.github.com/repos/eslint/eslintrc",
+    "htmlUrl": "https://github.com/eslint/eslintrc/issues/244",
+    "id": 6581864911,
+    "nodeId": "I_kwDOETsQJc8AAAABiE9Jzw",
+    "number": 244,
+    "title": "Docs: Add a deprecation notice",
+    "createdAt": "2026-11-24T12:32:40Z",
+    "closedAt": "2026-11-25T17:19:04Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
     "repositoryUrl": "https://api.github.com/repos/eslint/rewrite",
     "htmlUrl": "https://github.com/eslint/rewrite/issues/549",
     "id": 6461894525,
@@ -20,7 +33,7 @@
     "number": 377,
     "title": "`U+0000` is preserved in Markdown AST and HTML output instead of being normalized to `U+FFFD`",
     "createdAt": "2026-11-06T14:49:50Z",
-    "closedAt": null,
+    "closedAt": "2026-12-04T14:20:56Z",
     "reactions": {
       "+1": 0
     }
@@ -33,7 +46,7 @@
     "number": 376,
     "title": "CRLF end positions are off by one for unclosed fenced code blocks in containers",
     "createdAt": "2026-11-06T14:40:47Z",
-    "closedAt": null,
+    "closedAt": "2026-12-04T14:20:54Z",
     "reactions": {
       "+1": 0
     }

@@ -23,7 +23,7 @@ import md from 'eslint-lumir/md';
 export default defineConfig([
   globalIgnores(
     [
-      '**/archives/gist/',
+      'apps/blog/src/posts/archives/',
       '**/build/',
       '**/coverage/',
       '**/.next/',

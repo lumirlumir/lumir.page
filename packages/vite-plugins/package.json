@@ -24,12 +24,12 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsgo -b tsconfig.build.json",
-    "dev": "tsgo -b tsconfig.build.json --watch",
+    "build": "tsc -b tsconfig.build.json",
+    "dev": "tsc -b tsconfig.build.json --watch",
     "test": "vitest run"
   },
   "peerDependencies": {
-    "vite": "^8.4.0"
+    "vite": "^8.4.2"
   },
   "devDependencies": {
     "vitest": "^5.1.1"
