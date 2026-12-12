@@ -8,9 +8,9 @@
 
 import { FaBookOpen } from '@lumir/react-kit/svgs';
 import { Sidebar } from '@/components/sidebar';
+import { Toc } from '@/components/toc';
 import type { LangKey, LangRecord } from '@/data/lang';
 import createMarkdownCollection from '@/utils/markdown-collection';
-import styles from './page.module.css';
 
 // --------------------------------------------------------------------------------
 // Helper
@@ -33,24 +33,14 @@ const dictionary = {
 export default async function Page({ params }: PageProps<'/[lang]/posts/[markdown]'>) {
   const awaitedParams = await params;
   const lang = awaitedParams.lang as LangKey;
+  const { title } = dictionary[lang];
   const { headings } = await markdownCollection.loadVMarkdownFileMetaWithHeadings(
     `${awaitedParams.markdown}.${lang}`,
   );
 
-  if (headings.length === 0) {
-    return null;
-  }
-
   return (
-    // TODO: Move this into a separate `TOC` component.
-    <Sidebar title={dictionary[lang].title} icon={<FaBookOpen />}>
-      <ul className={styles.toc} aria-label={dictionary[lang].title}>
-        {headings.map(({ id, text, depth }) => (
-          <li key={id} data-depth={depth}>
-            <a href={`#${id}`}>{text}</a>
-          </li>
-        ))}
-      </ul>
+    <Sidebar title={title} icon={<FaBookOpen />}>
+      <Toc label={title} headings={headings} />
     </Sidebar>
   );
 }
