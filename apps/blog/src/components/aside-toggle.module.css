@@ -1,6 +1,6 @@
 .button {
   position: fixed;
-  top: var(--size-content-top-offset);
+  top: var(--size-header-height);
   z-index: 1;
   display: flex;
   align-items: center;

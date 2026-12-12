@@ -130,7 +130,7 @@
 
 .post-section,
 .field-notes {
-  scroll-margin-top: var(--size-content-top-offset);
+  scroll-margin-top: var(--size-header-height);
 }
 
 .post-section {

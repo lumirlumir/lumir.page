@@ -92,7 +92,7 @@ export default async function RootLayout({
         <ConfigProvider>
           <ThemeProvider>
             <CursorSplash />
-            <ScrollProgress className={styles['scroll-progress']} />
+            <ScrollProgress />
             <header>
               <Title lang={lang} />
               <Navigation lang={lang} />
