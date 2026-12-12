@@ -23,6 +23,35 @@
   }
 }
 
+.nav {
+  display: none;
+  background-color: var(--color-bg-inset);
+
+  > nav {
+    overscroll-behavior-y: contain;
+  }
+
+  & ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    border-inline-start: var(--border-default);
+  }
+
+  & li > :is(a, button) {
+    padding: var(--spacing-static-xs) 0 var(--spacing-static-xs) var(--spacing-static-md);
+    font-family: system-ui, sans-serif;
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+    color: var(--color-fg-muted);
+    overflow-wrap: anywhere;
+  }
+
+  & :is(a, button):is(:hover, :focus-visible, [aria-pressed='true']) {
+    color: var(--color-fg-default);
+  }
+}
+
 .body {
   display: grid;
   grid-template-rows:
@@ -106,10 +135,7 @@
   & > aside:first-of-type {
     grid-area: 3 / 1;
 
-    > div {
-      position: sticky;
-      top: 0;
-      max-height: 100dvh;
+    > nav {
       background-color: var(--color-bg-inset);
     }
 
@@ -119,7 +145,7 @@
       overflow: clip;
       pointer-events: none;
 
-      > div {
+      > nav {
         --sidebar-top: calc(var(--size-content-top-offset) + 8px);
 
         top: var(--sidebar-top);
@@ -130,11 +156,6 @@
         transition: transform 0.35s ease;
       }
     }
-  }
-
-  & > aside:last-of-type {
-    display: none;
-    background-color: var(--color-bg-inset);
   }
 
   & > main {
@@ -167,7 +188,7 @@
     }
   }
 
-  &:has(> .aside-toggle[aria-expanded='true']) > aside:first-of-type > div {
+  &:has(> .aside-toggle[aria-expanded='true']) > aside:first-of-type > nav {
     transform: none;
   }
 
@@ -180,7 +201,7 @@
     min-height: calc(100vh - 34px);
     margin: 17px auto;
 
-    & > aside:last-of-type {
+    & > .nav {
       display: block;
       grid-area: 3 / 3 / 4 / 4;
       min-width: 0;
@@ -190,13 +211,8 @@
       grid-area: 3 / 1 / 4 / 3;
     }
 
-    &:has([data-page='home']) > main,
-    &:has([data-page='post']):not(:has(> aside:last-of-type ul)) > main {
+    &:has([data-page='home']) > main {
       grid-column: 1 / -1;
-    }
-
-    &:has([data-page='post']) > aside:last-of-type:not(:has(ul)) {
-      display: none;
     }
   }
 
@@ -212,7 +228,7 @@
       grid-column: 2;
     }
 
-    & > aside:last-of-type {
+    & > .nav {
       grid-area: 3 / 4 / 4 / 5;
     }
 
@@ -222,10 +238,6 @@
 
     &:has([data-page='home']) > main {
       grid-column: 2 / 5;
-    }
-
-    &:has([data-page='post']):not(:has(> aside:last-of-type ul)) > main {
-      grid-column: 3 / 5;
     }
 
     &:has([data-page='post']) > main > article {

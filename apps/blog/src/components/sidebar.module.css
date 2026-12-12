@@ -1,4 +1,8 @@
 .sidebar {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  max-height: 100dvh;
   padding: var(--spacing-static-lg) var(--spacing-static-sm);
 
   > p {

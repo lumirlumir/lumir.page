@@ -13,6 +13,7 @@ import 'server-only';
 // --------------------------------------------------------------------------------
 
 import type { JSX, PropsWithChildren } from 'react';
+import { cn } from '@lumir/utils';
 import styles from './sidebar.module.css';
 
 // --------------------------------------------------------------------------------
@@ -30,7 +31,7 @@ interface SidebarProps {
 
 export function Sidebar({ title, icon, children }: PropsWithChildren<SidebarProps>) {
   return (
-    <nav className={styles.sidebar} aria-label={title}>
+    <nav className={cn(styles.sidebar, 'custom-scrollbar-y')} aria-label={title}>
       <p>
         {title}
         <span aria-hidden="true">{icon}</span>

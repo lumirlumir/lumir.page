@@ -103,17 +103,12 @@ export default async function RootLayout({
               </div>
             </header>
             <aside>
-              <div className="custom-scrollbar-y">
-                <Sidebar
-                  title={categoryMenuMeta.name[lang]}
-                  icon={categoryMenuMeta.icons}
-                >
-                  <Categories lang={lang} />
-                </Sidebar>
-              </div>
+              <Sidebar title={categoryMenuMeta.name[lang]} icon={categoryMenuMeta.icons}>
+                <Categories lang={lang} />
+              </Sidebar>
             </aside>
             <AsideToggle className={styles['aside-toggle']} lang={lang} />
-            <aside>{nav}</aside>
+            <aside className={styles.nav}>{nav}</aside>
             <main>
               <article>{children}</article>
             </main>
