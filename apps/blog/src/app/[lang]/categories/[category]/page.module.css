@@ -7,7 +7,7 @@
   gap: 18px;
   padding-bottom: 28px;
   margin-bottom: 34px;
-  border-bottom: 3px double var(--color-hairline-strong);
+  border-bottom: 3px double var(--color-fg-muted);
 
   & > p:not(.description) {
     margin: 0;

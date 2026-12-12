@@ -4,7 +4,7 @@
   gap: 28px;
   align-items: center;
   padding: 46px 16px 28px;
-  border-top: 3px double var(--color-hairline-strong);
+  border-top: 3px double var(--color-fg-muted);
 
   & > a {
     display: flex;

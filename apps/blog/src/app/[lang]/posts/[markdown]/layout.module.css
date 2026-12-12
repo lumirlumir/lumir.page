@@ -2,5 +2,5 @@
   max-width: 760px;
   padding-top: 40px;
   margin: 64px auto 0;
-  border-top: 3px double var(--color-hairline-strong);
+  border-top: 3px double var(--color-fg-muted);
 }

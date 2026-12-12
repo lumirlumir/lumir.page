@@ -24,7 +24,7 @@
 
 .hero-rail {
   padding-bottom: var(--spacing-static-md);
-  border-bottom: 1px solid var(--color-hairline-strong);
+  border-bottom: 1px solid var(--color-fg-muted);
 }
 
 .hero-rail p {
@@ -121,7 +121,7 @@
 
 .hero-folio {
   padding-top: 12px;
-  border-top: 3px double var(--color-hairline-strong);
+  border-top: 3px double var(--color-fg-muted);
 }
 
 .hero-folio span:nth-child(2) {
@@ -135,7 +135,7 @@
 
 .post-section {
   padding: 66px 16px 76px;
-  border-top: 1px solid var(--color-hairline-strong);
+  border-top: 1px solid var(--color-fg-muted);
 }
 
 .section-heading {
@@ -145,7 +145,7 @@
   align-items: end;
   padding-bottom: 24px;
   margin-bottom: 58px;
-  border-bottom: 3px double var(--color-hairline-strong);
+  border-bottom: 3px double var(--color-fg-muted);
 }
 
 .section-number {
@@ -197,7 +197,7 @@
 
 .field-notes {
   padding: 100px 16px;
-  border-top: 1px solid var(--color-hairline-strong);
+  border-top: 1px solid var(--color-fg-muted);
 }
 
 .field-notes > header {
@@ -206,7 +206,7 @@
   gap: 14px;
   align-items: end;
   padding-bottom: 30px;
-  border-bottom: 3px double var(--color-hairline-strong);
+  border-bottom: 3px double var(--color-fg-muted);
 }
 
 .field-notes > header > p {

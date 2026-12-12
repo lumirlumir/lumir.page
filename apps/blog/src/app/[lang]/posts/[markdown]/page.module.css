@@ -6,7 +6,7 @@
   display: grid;
   gap: 18px;
   padding-bottom: 30px;
-  border-bottom: 3px double var(--color-hairline-strong);
+  border-bottom: 3px double var(--color-fg-muted);
 
   & > a {
     width: fit-content;

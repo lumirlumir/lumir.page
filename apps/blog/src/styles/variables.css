@@ -42,7 +42,6 @@ html[data-theme='dark'] {
   --color-bg-neutral-muted: rgb(from var(--color-fg-default) r g b / 7%);
   --color-border-default: rgb(from var(--color-fg-default) r g b / 30%);
   --color-border-muted: rgb(from var(--color-fg-default) r g b / 20%);
-  --color-hairline-strong: rgb(from var(--color-fg-default) r g b / 70%);
   --color-syntax-comment: #9198a1;
   --color-syntax-constant: #79c0ff;
   --color-syntax-constant-other-reference-link: #a5d6ff;
@@ -91,7 +90,6 @@ html[data-theme='light'] {
   --color-bg-neutral-muted: rgb(from var(--color-fg-default) r g b / 6%);
   --color-border-default: rgb(from var(--color-fg-default) r g b / 35%);
   --color-border-muted: rgb(from var(--color-fg-default) r g b / 18%);
-  --color-hairline-strong: rgb(from var(--color-fg-default) r g b / 72%);
   --color-syntax-comment: #59636e;
   --color-syntax-constant: #0550ae;
   --color-syntax-constant-other-reference-link: #0a3069;
