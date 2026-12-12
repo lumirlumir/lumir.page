@@ -9,16 +9,18 @@
 import type { Metadata } from 'next';
 import type { PropsWithChildren } from 'react';
 
-import { GoogleAnalytics } from '@lumir/react-kit/components';
+import { GoogleAnalytics, GoogleFont } from '@lumir/react-kit/components';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { AsideToggle } from '@/components/aside-toggle';
 import { Categories } from '@/components/categories';
 import { CursorSplash } from '@/components/cursor-splash';
+import { Footer } from '@/components/footer';
 import { LangToggle } from '@/components/lang-toggle';
 import { Links } from '@/components/links';
 import { LocalSearch } from '@/components/localsearch';
+import { Navigation } from '@/components/navigation';
 import { Profile } from '@/components/profile';
 import { ScrollProgress } from '@/components/scroll-progress';
 import { ThemeScript } from '@/components/theme-script';
@@ -77,7 +79,14 @@ export default async function RootLayout({
   return (
     // Use `suppressHydrationWarning` because `ThemeScript` may change the initial `data-theme`.
     // https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors
-    <html className="custom-scrollbar-y-bold" lang={lang} suppressHydrationWarning>
+    <html
+      className={`${styles.html} custom-scrollbar-y`}
+      lang={lang}
+      suppressHydrationWarning
+    >
+      <head>
+        <GoogleFont family="Noto Serif KR:wght@200..900" />
+      </head>
       <body className={styles.body}>
         <ThemeScript />
         <ConfigProvider>
@@ -86,22 +95,29 @@ export default async function RootLayout({
             <ScrollProgress className={styles['scroll-progress']} />
             <header>
               <Title lang={lang} />
+              <Navigation lang={lang} />
               <div>
                 <LocalSearch lang={lang} />
                 <LangToggle lang={lang} />
                 <ThemeToggle lang={lang} />
               </div>
             </header>
-            <aside className="custom-scrollbar-y-regular">
-              <Profile lang={lang} />
-              <Links lang={lang} />
-              <Categories lang={lang} />
+            <aside>
+              <div className="custom-scrollbar-y">
+                <div className={styles['sidebar-profile']}>
+                  <Profile lang={lang} size={96} />
+                  <Title lang={lang} />
+                </div>
+                <Links lang={lang} />
+                <Categories lang={lang} />
+              </div>
             </aside>
             <AsideToggle className={styles['aside-toggle']} lang={lang} />
             <aside>{nav}</aside>
             <main>
               <article>{children}</article>
             </main>
+            <Footer lang={lang} />
 
             <Analytics />
             <SpeedInsights />
