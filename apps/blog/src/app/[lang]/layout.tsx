@@ -9,7 +9,7 @@
 import type { Metadata } from 'next';
 import type { PropsWithChildren } from 'react';
 
-import { GoogleAnalytics } from '@lumir/react-kit/components';
+import { GoogleAnalytics, GoogleFont } from '@lumir/react-kit/components';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -85,13 +85,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line next/no-page-custom-font -- This root layout loads the font for every localized page. */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200..900&display=swap"
-        />
+        <GoogleFont family="Noto Serif KR:wght@200..900" />
       </head>
       <body className={styles.body}>
         <ThemeScript />
