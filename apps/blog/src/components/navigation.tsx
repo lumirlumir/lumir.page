@@ -19,6 +19,8 @@ import 'client-only';
 // --------------------------------------------------------------------------------
 
 import Link from 'next/link';
+import { useRef } from 'react';
+import { useShortcut } from '@lumir/react-kit/hooks';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
 import { navKeys, navMeta } from '@/data/nav';
 import styles from './navigation.module.css';
@@ -41,6 +43,12 @@ const dictionary = {
 // --------------------------------------------------------------------------------
 
 export function Navigation({ lang }: PropsWithLang) {
+  const homeRef = useRef<HTMLAnchorElement>(null);
+
+  useShortcut('h', () => {
+    homeRef.current?.click();
+  });
+
   return (
     <nav
       className={styles.navigation}
@@ -53,6 +61,7 @@ export function Navigation({ lang }: PropsWithLang) {
           return (
             <li key={key}>
               <Link
+                ref={key === 'home' ? homeRef : null}
                 href={{ pathname: `/${lang}${pathname}` }}
                 onPointerEnter={({ currentTarget, clientX }) => {
                   const { left, width } = currentTarget.getBoundingClientRect();

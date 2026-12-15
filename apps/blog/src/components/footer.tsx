@@ -13,12 +13,14 @@ import 'server-only';
 // --------------------------------------------------------------------------------
 
 import Link from 'next/link';
+import { FaGithub, FaHouseChimney } from '@lumir/react-kit/svgs';
 import { BackToTop } from '@/components/back-to-top';
-import { Links } from '@/components/links';
+import { IconLink } from '@/components/icon-link';
 import { Profile } from '@/components/profile';
 import { Title } from '@/components/title';
 import { author } from '@/data/author';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
+import { navMeta } from '@/data/nav';
 import styles from './footer.module.css';
 
 // --------------------------------------------------------------------------------
@@ -29,14 +31,17 @@ const dictionary = {
   ko: {
     backToTop: '맨 위로',
     copyright: '저작권',
+    github: '깃허브',
   },
   en: {
     backToTop: 'Back to top',
     copyright: 'Copyright',
+    github: 'GitHub',
   },
 } as const satisfies LangRecord<{
   backToTop: string;
   copyright: string;
+  github: string;
 }>;
 
 const currentYear = new Date().getFullYear();
@@ -47,6 +52,18 @@ const currentYear = new Date().getFullYear();
 
 export function Footer({ lang }: PropsWithLang) {
   const copy = dictionary[lang];
+  const links = [
+    {
+      href: `/${lang}${navMeta.home.pathname}`,
+      icon: <FaHouseChimney />,
+      label: navMeta.home.name[lang],
+    },
+    {
+      href: author.lumirlumir.htmlUrl,
+      icon: <FaGithub />,
+      label: copy.github,
+    },
+  ] as const;
 
   return (
     <footer className={styles.footer} id="about">
@@ -56,7 +73,13 @@ export function Footer({ lang }: PropsWithLang) {
         <Link href={`/${lang}`}>JOURNAL</Link>
         <Link href={author.lumirlumir.htmlUrl}>GITHUB</Link>
         <a href="mailto:contact@lumir.dev">CONTACT</a>
-        <Links lang={lang} />
+        <ul>
+          {links.map(link => (
+            <li key={link.href}>
+              <IconLink {...link} />
+            </li>
+          ))}
+        </ul>
       </nav>
       <div>
         <span>
