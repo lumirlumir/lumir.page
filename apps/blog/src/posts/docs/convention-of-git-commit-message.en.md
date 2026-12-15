@@ -1,6 +1,8 @@
 ---
 title: 'Git Commit Message Rules'
 description: 'A Commit Message is written in imperative form and consists of Header, Body, and Footer. The title is written within 50 characters, starts with a capital letter, and has no period; detailed explanations are added in the Body, and issue-related information is written in the Footer.'
+authors:
+  - 'lumirlumir'
 created: '2024-05-29'
 updated: '2024-06-11'
 categories:

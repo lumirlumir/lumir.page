@@ -1,6 +1,8 @@
 ---
 title: 'JavaScript CommonJS and ES Module Export/Import (`require` and `import`)'
 description: 'In Node.js, modules can be loaded with `require`(CommonJS) and `import`(ES6), and each has its own usage and pros and cons. CommonJS maintains backward compatibility and exports and imports objects through `exports` and `module.exports`. In contrast, ES6 modules are more readable and performant, and they manage modules more clearly using `export` and `default export`. When using ES modules, the `.js` extension must be added.'
+authors:
+  - 'lumirlumir'
 created: '2024-04-02'
 updated: '2024-07-22'
 categories:

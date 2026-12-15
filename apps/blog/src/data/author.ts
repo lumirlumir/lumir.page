@@ -41,9 +41,16 @@ export interface Author {
   readonly city: string;
 }
 
+/**
+ * Identifies a registered blog author by their key in `author`.
+ */
+export type AuthorKey = (typeof authorKeys)[number];
+
 // --------------------------------------------------------------------------------
 // Export
 // --------------------------------------------------------------------------------
+
+export const authorKeys = ['lumirlumir'] as const;
 
 /**
  * The blog author's public profile information.
@@ -57,4 +64,4 @@ export const author = {
     country: 'Korea',
     city: 'Seoul',
   },
-} as const satisfies Record<string, Author>;
+} as const satisfies Record<AuthorKey, Author>;

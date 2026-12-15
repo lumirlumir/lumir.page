@@ -6,6 +6,7 @@
 // Import
 // --------------------------------------------------------------------------------
 
+import { authorKeys } from '@/data/author';
 import { categoryKeys } from '@/data/category';
 import type { Config } from '@/data/config';
 import type { Frontmatter } from '@/data/frontmatter';
@@ -38,6 +39,7 @@ export function isConfig(data: unknown): data is Config {
  * const data: unknown = {
  *   title: 'My Blog Post',
  *   description: 'A brief description of my blog post.',
+ *   authors: ['lumirlumir'],
  *   created: '2024-01-01',
  *   updated: '2024-01-02',
  *   categories: ['javascript', 'markdown'],
@@ -63,6 +65,10 @@ export function isFrontmatter(data: unknown): data is Frontmatter {
     // check `description`
     'description' in data &&
     typeof data.description === 'string' &&
+    // check `authors`
+    'authors' in data &&
+    Array.isArray(data.authors) &&
+    data.authors.every(author => authorKeys.includes(author)) &&
     // check `created`
     'created' in data &&
     typeof data.created === 'string' &&

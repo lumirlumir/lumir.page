@@ -1,6 +1,8 @@
 ---
 title: 'When Using File-based Metadata in Next.js, the Favicon Is Not Reflected Correctly'
 description: 'A problem where the Favicon does not change in the Next.js App Router may be caused by browser caching, and it is likely to be solved by emptying the cache and performing a hard reload through developer tools.'
+authors:
+  - 'lumirlumir'
 created: '2024-09-18'
 updated: '2024-09-18'
 categories:

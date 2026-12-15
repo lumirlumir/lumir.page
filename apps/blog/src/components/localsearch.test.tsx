@@ -29,6 +29,7 @@ const article = {
   data: {
     title: 'React guide',
     description: 'Learn React',
+    authors: ['lumirlumir'],
     created: '2026-10-02',
     updated: '2026-10-02',
     categories: [],

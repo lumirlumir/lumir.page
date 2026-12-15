@@ -1,6 +1,8 @@
 ---
 title: "GitHub's classic branch protection rules"
 description: 'Branch protection rules are essential rules for managing access to and changes in specific branches to prevent confusion during collaboration on GitHub; with settings such as PR requirements, approvals, and status checks, they improve code quality and collaboration efficiency.'
+authors:
+  - 'lumirlumir'
 created: '2024-06-30'
 updated: '2024-06-30'
 categories:

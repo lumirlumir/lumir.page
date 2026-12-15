@@ -1,6 +1,8 @@
 ---
 title: 'How to Distinguish File or Directory Case in Git'
 description: 'Git does not distinguish case by default, so case-only changes are not tracked correctly; to reflect them properly, use the `git mv` command through a temporary name.'
+authors:
+  - 'lumirlumir'
 created: '2024-08-09'
 updated: '2024-08-09'
 categories:

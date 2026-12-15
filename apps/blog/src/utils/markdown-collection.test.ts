@@ -24,6 +24,8 @@ beforeEach(async () => {
     'simple-post.ko': `---
 title: Korean Mock Post
 description: Korean mock post description.
+authors:
+  - 'lumirlumir'
 created: '2024-01-01'
 updated: '2024-01-02'
 categories:
@@ -38,6 +40,8 @@ Korean body.`,
     'simple-post.en': `---
 title: English Mock Post
 description: English mock post description.
+authors:
+  - 'lumirlumir'
 created: '2024-02-01'
 updated: '2024-02-02'
 categories:
@@ -98,6 +102,7 @@ describe('markdown-collection', () => {
           data: {
             title: 'Korean Mock Post',
             description: 'Korean mock post description.',
+            authors: ['lumirlumir'],
             created: '2024-01-01',
             updated: '2024-01-02',
             categories: ['javascript', 'markdown'],
@@ -121,6 +126,7 @@ describe('markdown-collection', () => {
           data: {
             title: 'English Mock Post',
             description: 'English mock post description.',
+            authors: ['lumirlumir'],
             created: '2024-02-01',
             updated: '2024-02-02',
             categories: ['nextjs'],
@@ -178,6 +184,7 @@ describe('markdown-collection', () => {
           data: {
             title: 'Korean Mock Post',
             description: 'Korean mock post description.',
+            authors: ['lumirlumir'],
             created: '2024-01-01',
             updated: '2024-01-02',
             categories: ['javascript', 'markdown'],
@@ -202,6 +209,7 @@ describe('markdown-collection', () => {
           data: {
             title: 'English Mock Post',
             description: 'English mock post description.',
+            authors: ['lumirlumir'],
             created: '2024-02-01',
             updated: '2024-02-02',
             categories: ['nextjs'],
@@ -245,6 +253,7 @@ describe('markdown-collection', () => {
           data: {
             title: 'Korean Mock Post',
             description: 'Korean mock post description.',
+            authors: ['lumirlumir'],
             created: '2024-01-01',
             updated: '2024-01-02',
             categories: ['javascript', 'markdown'],
@@ -288,6 +297,7 @@ describe('markdown-collection', () => {
           data: {
             title: 'English Mock Post',
             description: 'English mock post description.',
+            authors: ['lumirlumir'],
             created: '2024-02-01',
             updated: '2024-02-02',
             categories: ['nextjs'],
@@ -367,6 +377,7 @@ describe('markdown-collection', () => {
           data: {
             title: 'Korean Mock Post',
             description: 'Korean mock post description.',
+            authors: ['lumirlumir'],
             created: '2024-01-01',
             updated: '2024-01-02',
             categories: ['javascript', 'markdown'],
@@ -384,6 +395,7 @@ describe('markdown-collection', () => {
           data: {
             title: 'Korean Mock Post',
             description: 'Korean mock post description.',
+            authors: ['lumirlumir'],
             created: '2024-01-01',
             updated: '2024-01-02',
             categories: ['javascript', 'markdown'],
@@ -401,6 +413,7 @@ describe('markdown-collection', () => {
           data: {
             title: 'English Mock Post',
             description: 'English mock post description.',
+            authors: ['lumirlumir'],
             created: '2024-02-01',
             updated: '2024-02-02',
             categories: ['nextjs'],

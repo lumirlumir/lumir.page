@@ -1,6 +1,8 @@
 ---
 title: 'Hangul Unicode'
 description: 'Explains the structure and ranges of Hangul Unicode in JavaScript (Compatibility Hangul Jamo, Modern Hangul Jamo, and precomposed Hangul syllables), along with regular expressions and Unicode calculation methods.'
+authors:
+  - 'lumirlumir'
 created: '2024-07-27'
 updated: '2025-03-21'
 categories:

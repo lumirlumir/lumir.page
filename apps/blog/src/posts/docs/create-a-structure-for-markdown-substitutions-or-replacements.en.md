@@ -1,6 +1,8 @@
 ---
 title: 'Let us create a Markdown substitution structure'
 description: 'Using the GitHub Markdown API and a substitution structure, we can create an extensible static blog environment like MDX, and apply custom components through Markdown preprocessing with a substitution structure and regular expressions.'
+authors:
+  - 'lumirlumir'
 created: '2024-10-26'
 updated: '2026-04-03'
 categories:
