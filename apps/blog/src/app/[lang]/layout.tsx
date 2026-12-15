@@ -81,6 +81,7 @@ export default async function RootLayout({
     // https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors
     <html
       className={`${styles.html} custom-scrollbar-y`}
+      data-scroll-behavior="smooth"
       lang={lang}
       suppressHydrationWarning
     >
@@ -110,10 +111,10 @@ export default async function RootLayout({
               </Sidebar>
             </aside>
             <AsideToggle className={styles['aside-toggle']} lang={lang} />
-            <aside className={styles.nav}>{nav}</aside>
             <main>
               <article>{children}</article>
             </main>
+            <aside className={styles.nav}>{nav}</aside>
             <Footer lang={lang} />
 
             <Analytics />

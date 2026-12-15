@@ -187,13 +187,15 @@
     min-height: calc(100vh - 34px);
     margin: 17px auto;
 
-    &:has([data-page='post'], [data-page='category']) > .nav:has(> nav) {
-      display: block;
-      grid-area: 2 / nav;
-      min-width: 0;
-
-      & + main {
+    &:has([data-page='post'], [data-page='category']):has(> .nav > nav) {
+      > main {
         grid-column-end: nav;
+      }
+
+      > .nav {
+        display: block;
+        grid-area: 2 / nav;
+        min-width: 0;
       }
     }
   }
