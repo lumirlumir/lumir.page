@@ -29,6 +29,16 @@ export interface Author {
    * The author's public profile name.
    */
   readonly name: string;
+
+  /**
+   * The author's public profile country.
+   */
+  readonly country: string;
+
+  /**
+   * The author's public profile city.
+   */
+  readonly city: string;
 }
 
 /**
@@ -40,6 +50,9 @@ export type AuthorKey = (typeof authorKeys)[number];
 // Export
 // --------------------------------------------------------------------------------
 
+/**
+ * Author keys accepted in the `authors` field of post frontmatter.
+ */
 export const authorKeys = ['lumirlumir'] as const;
 
 /**
@@ -51,5 +64,7 @@ export const author = {
     bio: 'PLAY KEYBOARD, STRIKE A CODE',
     htmlUrl: 'https://github.com/lumirlumir',
     name: 'lumir',
+    country: 'Korea',
+    city: 'Seoul',
   },
 } as const satisfies Record<AuthorKey, Author>;

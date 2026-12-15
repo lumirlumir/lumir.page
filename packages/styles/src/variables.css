@@ -42,6 +42,7 @@
   --spacing-static-sm: var(--size-8);
   --spacing-static-md: var(--size-16);
   --spacing-static-lg: var(--size-32);
+  --spacing-static-xl: var(--size-48);
 
   /* typography */
   --font-size-xs: var(--size-12);
@@ -51,6 +52,8 @@
   --font-size-xl: var(--size-24);
   --font-size-2xl: var(--size-28);
   --font-size-3xl: var(--size-32);
+  --font-size-4xl: var(--size-48);
+  --font-size-5xl: var(--size-64);
 
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
