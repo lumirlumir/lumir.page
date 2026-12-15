@@ -73,13 +73,17 @@ export type FrontmatterKey = (typeof frontmatterKeys)[number];
 // Export
 // --------------------------------------------------------------------------------
 
+export const frontmatterDateKeys = [
+  'created',
+  'updated',
+] as const satisfies readonly (keyof Frontmatter)[];
+
 export const sortableFrontmatterKeyDefault =
   'updated' as const satisfies SortableFrontmatterKey;
 
 export const sortableFrontmatterKeys = [
   'title',
-  'created',
-  'updated',
+  ...frontmatterDateKeys,
 ] as const satisfies readonly (keyof Frontmatter)[];
 
 export const frontmatterKeys = [

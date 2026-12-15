@@ -50,9 +50,9 @@ interface FieldNote {
 
 const markdownCollection = createMarkdownCollection();
 const postSections = [
-  { id: 'series', eyebrow: 'CURATED SEQUENCES', marker: 'SERIES' },
-  { id: 'popular', eyebrow: 'MOST READ', marker: 'MOST READ' },
-  { id: 'latest', eyebrow: 'RECENT NOTES', marker: 'NOTE' },
+  { id: 'series', eyebrow: 'CURATED SEQUENCES' },
+  { id: 'popular', eyebrow: 'MOST READ' },
+  { id: 'latest', eyebrow: 'RECENT NOTES' },
 ] as const;
 
 const dictionary = {
@@ -200,7 +200,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         </div>
       </section>
 
-      {postSections.map(({ id, eyebrow, marker }, sectionIndex) => {
+      {postSections.map(({ id, eyebrow }, sectionIndex) => {
         const { title, description } = copy.sections[id];
         const start = sectionIndex * 3;
         const sectionPosts = posts.slice(start, start + 3);
@@ -223,17 +223,8 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
               <p className={styles['section-note']}>{description}</p>
             </header>
             <div className={`${styles['post-grid']} ${styles[`${id}-grid`]}`}>
-              {sectionPosts.map((post, index) => (
-                <PostCard
-                  key={post.id}
-                  marker={
-                    id === 'series'
-                      ? `${marker} ${formatPosition(index + 1)} · ${formatPosition(sectionPosts.length)}`
-                      : `${marker} · ${formatPosition(index + 1)}`
-                  }
-                  horizontal={id === 'latest'}
-                  vMarkdownFileMeta={post}
-                />
+              {sectionPosts.map(post => (
+                <PostCard key={post.id} vMarkdownFileMeta={post} />
               ))}
             </div>
           </section>
