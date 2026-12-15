@@ -50,6 +50,9 @@ export type AuthorKey = (typeof authorKeys)[number];
 // Export
 // --------------------------------------------------------------------------------
 
+/**
+ * Author keys accepted in the `authors` field of post frontmatter.
+ */
 export const authorKeys = ['lumirlumir'] as const;
 
 /**

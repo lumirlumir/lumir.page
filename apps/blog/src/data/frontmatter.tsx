@@ -82,19 +82,31 @@ export type SortableFrontmatterKey = Exclude<
 // Export
 // --------------------------------------------------------------------------------
 
+/**
+ * Frontmatter fields that store the creation and last update dates of a post.
+ */
 export const frontmatterDateKeys = [
   'created',
   'updated',
 ] as const satisfies readonly (keyof Frontmatter)[];
 
+/**
+ * The default frontmatter field for sorting posts.
+ */
 export const sortableFrontmatterKeyDefault =
   'updated' as const satisfies SortableFrontmatterKey;
 
+/**
+ * Frontmatter fields available in the post sorting menu.
+ */
 export const sortableFrontmatterKeys = [
   'title',
   ...frontmatterDateKeys,
 ] as const satisfies readonly (keyof Frontmatter)[];
 
+/**
+ * All supported fields in post frontmatter.
+ */
 export const frontmatterKeys = [
   'title',
   'description',

@@ -22,8 +22,14 @@ export type SortKey = (typeof sortKeys)[number];
 // Export
 // --------------------------------------------------------------------------------
 
+/**
+ * The default sort direction for posts.
+ */
 export const sortKeyDefault = 'desc' as const satisfies SortKey;
 
+/**
+ * Supported sort directions for posts.
+ */
 export const sortKeys = ['asc', 'desc'] as const;
 
 /**
