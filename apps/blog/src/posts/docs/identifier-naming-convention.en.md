@@ -1,6 +1,8 @@
 ---
 title: 'Identifier(Variable) Naming Rules: Camel, Pascal, Snake, Kebab'
 description: 'In programming, identifier naming rules include camelCase, PascalCase, snake_case, and kebab-case, and each is used for code readability and consistency.'
+authors:
+  - 'lumirlumir'
 created: '2024-07-18'
 updated: '2024-07-18'
 categories:

@@ -105,6 +105,7 @@ Invalid frontmatter in Markdown file.
 Expected frontmatter format:
   - \`title: string\`
   - \`description: string\`
+  - \`authors: AuthorKey[]\`
   - \`created: string\`
   - \`updated: string\`
   - \`categories: CategoryKey[]\`
@@ -350,6 +351,7 @@ class MarkdownCollection {
    *         data: {
    *           title: 'Example Post',
    *           description: 'This is an example post.',
+   *           authors: ['lumirlumir'],
    *           created: '2024-01-01',
    *           updated: '2024-01-02',
    *           categories: ['javascript', 'markdown'],

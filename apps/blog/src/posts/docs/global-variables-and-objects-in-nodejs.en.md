@@ -1,6 +1,8 @@
 ---
 title: 'Global Variables and Global Objects in Node.js'
 description: 'Instead of the browser `window` object, Node.js provides global variables(`__filename`, `__dirname`) and global objects(`global`, `process`, `exports`) to support system information, process control, and modularization.'
+authors:
+  - 'lumirlumir'
 created: '2024-04-02'
 updated: '2024-04-02'
 categories:

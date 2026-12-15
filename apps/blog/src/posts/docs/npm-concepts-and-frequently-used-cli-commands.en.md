@@ -1,6 +1,8 @@
 ---
 title: '`npm` Concepts and Frequently Used CLI Commands'
 description: '`npm` is the package management tool for Node.js; it supports package installation, initialization, updates, and deletion, and lets you efficiently manage dependencies and development dependencies through various flags.'
+authors:
+  - 'lumirlumir'
 created: '2024-08-01'
 updated: '2024-08-01'
 categories:

@@ -1,6 +1,8 @@
 ---
 title: 'Differences between `console.log()` and `console.dir()`'
 description: '`console.log()` is a function that mainly prints information to the console for debugging and outputs HTML elements as a tree structure, while `console.dir()` displays object properties and tree structures in detail and provides an object representation similar to JSON.'
+authors:
+  - 'lumirlumir'
 created: '2024-04-02'
 updated: '2024-05-26'
 categories:

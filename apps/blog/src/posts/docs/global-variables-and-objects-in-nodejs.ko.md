@@ -1,6 +1,8 @@
 ---
 title: 'Node.js의 전역 변수와 전역 객체'
 description: 'Node.js는 브라우저의 `window` 객체 대신, 전역 변수(`__filename`, `__dirname`)와 전역 객체(`global`, `process`, `exports`)를 제공하여 시스템 정보, 프로세스 제어, 모듈화를 지원한다.'
+authors:
+  - 'lumirlumir'
 created: '2024-04-02'
 updated: '2024-04-02'
 categories:

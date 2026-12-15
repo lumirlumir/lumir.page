@@ -1,6 +1,8 @@
 ---
 title: 'Git에서 파일 혹은 디렉토리의 대ㆍ소문자를 구분하는 방법'
 description: 'Git은 대소문자 구분을 기본적으로 하지 않아 대소문자 변경 시 정상 추적되지 않으며, `git mv` 명령어를 사용해 임시 이름을 거쳐 변경해야 올바르게 반영된다.'
+authors:
+  - 'lumirlumir'
 created: '2024-08-09'
 updated: '2024-08-09'
 categories:

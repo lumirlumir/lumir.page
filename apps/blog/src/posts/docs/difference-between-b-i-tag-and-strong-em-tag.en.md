@@ -1,6 +1,8 @@
 ---
 title: 'Differences between the `<b>` `<i>` ***Tag*** and the `<strong>` `<em>` ***Tag***'
 description: '`<b>` and `<i>` are physical tags that only provide visual styling, while `<strong>` and `<em>` are logical, or semantic, tags that convey meaning and play an important role in web accessibility.'
+authors:
+  - 'lumirlumir'
 created: '2024-05-22'
 updated: '2024-05-26'
 categories:

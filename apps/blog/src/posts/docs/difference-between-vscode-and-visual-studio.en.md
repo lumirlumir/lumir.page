@@ -1,6 +1,8 @@
 ---
 title: 'Differences between ***VScode*** and ***Visual Studio***'
 description: '***VScode*** is a lightweight code editor with extensibility, while ***Visual Studio*** is a full-featured integrated development environment (IDE) that is heavy and slower but optimized for ***.NET*** and ***C*** family language development, so the choice depends on the purpose of use.'
+authors:
+  - 'lumirlumir'
 created: '2024-05-26'
 updated: '2024-05-26'
 categories:

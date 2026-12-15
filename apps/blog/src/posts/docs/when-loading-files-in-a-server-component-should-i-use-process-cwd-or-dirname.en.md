@@ -1,6 +1,8 @@
 ---
 title: 'When Loading Files in a Server Component, Should I Use `process.cwd()` or `__dirname`?'
 description: 'In Next.js, using `process.cwd()`, which always points to the project root directory, is more stable for file path management than `__dirname`, whose path may change after bundling.'
+authors:
+  - 'lumirlumir'
 created: '2024-09-14'
 updated: '2024-09-14'
 categories:

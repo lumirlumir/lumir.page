@@ -1,6 +1,8 @@
 ---
 title: '`path` Module'
 description: 'The Node.js `path` module provides various methods(`normalize`, `join`, `resolve`, `dirname`, `basename`, `extname`, `parse`) for working with file and folder paths.'
+authors:
+  - 'lumirlumir'
 created: '2024-04-02'
 updated: '2024-10-08'
 categories:

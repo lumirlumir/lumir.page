@@ -1,6 +1,8 @@
 ---
 title: 'Overview of ***JavaScript***'
 description: 'JavaScript first began as a client-side scripting language, but based on the ECMAScript standard, it has evolved into a powerful language that performs a wide range of interactions and complex programming in browsers and on the server side.'
+authors:
+  - 'lumirlumir'
 created: '2024-05-08'
 updated: '2024-07-12'
 categories:
