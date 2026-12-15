@@ -31,9 +31,16 @@ export interface Author {
   readonly name: string;
 }
 
+/**
+ * Identifies a registered blog author by their key in `author`.
+ */
+export type AuthorKey = (typeof authorKeys)[number];
+
 // --------------------------------------------------------------------------------
 // Export
 // --------------------------------------------------------------------------------
+
+export const authorKeys = ['lumirlumir'] as const;
 
 /**
  * The blog author's public profile information.
@@ -45,4 +52,4 @@ export const author = {
     htmlUrl: 'https://github.com/lumirlumir',
     name: 'lumir',
   },
-} as const satisfies Record<string, Author>;
+} as const satisfies Record<AuthorKey, Author>;

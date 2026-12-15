@@ -1,6 +1,8 @@
 ---
 title: 'What Are `nvm` and `.nvmrc`?'
 description: '`nvm` is a Node.js version management tool, and it uses a `.nvmrc` file to record the Node.js version required by a project and help install or switch versions easily.'
+authors:
+  - 'lumirlumir'
 created: '2024-07-20'
 updated: '2026-06-29'
 categories:

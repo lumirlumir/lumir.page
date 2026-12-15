@@ -1,6 +1,8 @@
 ---
 title: 'React: `react`, `react-dom`'
 description: '`react` is the core library for creating UI components, and `react-dom` renders them to the DOM of a web browser; the two libraries are used together.'
+authors:
+  - 'lumirlumir'
 created: '2024-04-05'
 updated: '2024-10-30'
 categories:

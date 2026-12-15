@@ -1,6 +1,8 @@
 ---
 title: 'Dotenv: `dotenv`, `dotenv-webpack`'
 description: 'Using the `dotenv` library, you can manage environment variables in a Node.js project through a `.env` file and access them easily, allowing different settings to be used safely depending on the development environment.'
+authors:
+  - 'lumirlumir'
 created: '2024-04-04'
 updated: '2024-10-30'
 categories:

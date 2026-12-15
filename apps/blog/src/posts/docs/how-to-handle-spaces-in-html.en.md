@@ -1,6 +1,8 @@
 ---
 title: 'How to Handle Spaces in HTML: `&nbsp;`, `&ensp;`, `&emsp;`'
 description: '`&nbsp;`, `&ensp;`, and `&emsp;` create spaces with widths of about 1, 2, and 3 spaces respectively.'
+authors:
+  - 'lumirlumir'
 created: '2024-07-16'
 updated: '2024-07-16'
 categories:

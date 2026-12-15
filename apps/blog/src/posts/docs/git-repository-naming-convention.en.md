@@ -1,6 +1,8 @@
 ---
 title: 'Git Repository Naming Rules'
 description: 'Git Repository names should be written clearly and consistently using lowercase letters and dashes(`-`), and it is good to make them specific so that Repositories with similar names can be distinguished later.'
+authors:
+  - 'lumirlumir'
 created: '2024-07-21'
 updated: '2024-07-21'
 categories:

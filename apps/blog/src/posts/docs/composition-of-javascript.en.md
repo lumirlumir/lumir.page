@@ -1,6 +1,8 @@
 ---
 title: 'Composition of ***JavaScript***'
 description: 'JavaScript in a web browser is centered on the `window` object and consists of three sub-elements: ECMAScript(core), DOM, and BOM, each of which controls web page content and browser features.'
+authors:
+  - 'lumirlumir'
 created: '2024-05-08'
 updated: '2024-06-12'
 categories:

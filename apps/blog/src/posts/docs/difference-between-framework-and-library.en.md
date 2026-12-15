@@ -1,6 +1,8 @@
 ---
 title: 'Differences between Frameworks and Libraries'
 description: 'A framework manages the overall application flow according to the concept of inversion of control, while a library is a set of code that users call and use as needed; the two differ in where control authority is located and how code is structured.'
+authors:
+  - 'lumirlumir'
 created: '2024-05-06'
 updated: '2024-05-08'
 categories:

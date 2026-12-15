@@ -1,6 +1,8 @@
 ---
 title: 'Babel: `@babel/core`, `@babel/cli`, `@babel/preset-env`, `@babel/preset-react`, `babel-loader`'
 description: 'Babel is a transpiler that converts the latest JavaScript syntax into older syntax to provide compatibility across various execution environments; it supports not only ES6+ code but also TypeScript and JSX, and can be installed and used as a development dependency.'
+authors:
+  - 'lumirlumir'
 created: '2024-04-03'
 updated: '2024-10-30'
 categories:

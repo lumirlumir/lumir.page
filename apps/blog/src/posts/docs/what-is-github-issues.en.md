@@ -1,6 +1,8 @@
 ---
 title: 'What Are ***Github Issues***?'
 description: 'GitHub **Issues** is a tool for managing bug fixes, schedules, ideas, and more; it integrates with **Projects** to provide visualization and automation features, and helps track issues by linking with **Commit**.'
+authors:
+  - 'lumirlumir'
 created: '2024-03-21'
 updated: '2024-07-21'
 categories:

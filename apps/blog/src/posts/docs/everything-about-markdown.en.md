@@ -1,6 +1,8 @@
 ---
 title: 'Everything about Markdown<sup>Markdown</sup>'
 description: 'A complete summary of concepts, syntax, usage, and practical use for Markdown<sup>Markdown</sup> and GFM<sup>GitHub Flavored Markdown</sup>.'
+authors:
+  - 'lumirlumir'
 created: '2024-05-25'
 updated: '2026-04-04'
 categories:

@@ -8,11 +8,13 @@
 
 import {
   FaBook,
+  FaPen,
   FaRegCalendarPlus,
   FaRegCalendarXmark,
   FaTag,
   LuHeading1,
 } from '@lumir/react-kit/svgs';
+import type { AuthorKey } from './author';
 import type { CategoryKey } from './category';
 import type { MetaWithIcons } from './meta';
 
@@ -22,7 +24,7 @@ import type { MetaWithIcons } from './meta';
 
 /**
  * Represents the frontmatter of a Markdown document,
- * containing metadata such as `title`, `description`, `created` date, `updated` date, `categories`, and `references`.
+ * containing metadata such as `title`, `description`, `authors`, `created` date, `updated` date, `categories`, and `references`.
  */
 export interface Frontmatter {
   /**
@@ -36,6 +38,11 @@ export interface Frontmatter {
    * - Markdown and HTML syntax are allowed in this field.
    */
   readonly description: string;
+
+  /**
+   * The author keys of the Markdown document.
+   */
+  readonly authors: readonly AuthorKey[];
 
   /**
    * The created date of the Markdown document, indicating when the document was initially created or published.
@@ -64,11 +71,11 @@ export interface Frontmatter {
 export type FrontmatterKey = (typeof frontmatterKeys)[number];
 
 /**
- * Represents the keys of the frontmatter that can be sorted, excluding `description` and `categories` which are not typically used for sorting.
+ * Represents the keys of the frontmatter that can be sorted, excluding `description`, `authors`, and `categories` which are not typically used for sorting.
  */
 export type SortableFrontmatterKey = Exclude<
   FrontmatterKey,
-  'description' | 'categories' | 'references'
+  'description' | 'authors' | 'categories' | 'references'
 >;
 
 // --------------------------------------------------------------------------------
@@ -78,6 +85,7 @@ export type SortableFrontmatterKey = Exclude<
 export const frontmatterKeys = [
   'title',
   'description',
+  'authors',
   'created',
   'updated',
   'categories',
@@ -102,6 +110,13 @@ export const frontmatterMeta = {
       ko: '설명',
     },
     icons: <FaBook />,
+  },
+  authors: {
+    name: {
+      en: 'Authors',
+      ko: '글쓴이',
+    },
+    icons: <FaPen />,
   },
   created: {
     name: {

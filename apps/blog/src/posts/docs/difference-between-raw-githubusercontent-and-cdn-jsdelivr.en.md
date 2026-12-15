@@ -1,6 +1,8 @@
 ---
 title: 'Differences between `raw.githubusercontent.com` and `cdn.jsdelivr.net`'
 description: '`raw.githubusercontent.com` serves GitHub files exactly as original files, while `cdn.jsdelivr.net` is a CDN service that provides optimized content quickly and reliably, so their purposes and features differ.'
+authors:
+  - 'lumirlumir'
 created: '2024-08-02'
 updated: '2024-08-02'
 categories:

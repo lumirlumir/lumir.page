@@ -1,6 +1,8 @@
 ---
 title: 'Criteria for Classifying Software Developer Roles'
 description: 'Software developers are classified by several criteria, such as platform(Windows, web, app, system, game) and work environment(network, database, solution, common business, AI, blockchain, SAP ABAP), and each role has different technologies and requirements to learn.'
+authors:
+  - 'lumirlumir'
 created: '2024-03-06'
 updated: '2024-03-06'
 categories:

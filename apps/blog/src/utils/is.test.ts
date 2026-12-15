@@ -55,6 +55,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: '2024-01-01',
         updated: '2024-01-02',
         categories: ['javascript', 'markdown'],
@@ -64,10 +65,11 @@ describe('is-frontmatter', () => {
       assert.strictEqual(isFrontmatter(data), true);
     });
 
-    it('should return `true` when categories and references are empty arrays', () => {
+    it('should return `true` when authors, categories, and references are empty arrays', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: [],
         created: '2024-01-01',
         updated: '2024-01-02',
         categories: [],
@@ -81,6 +83,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: '2024-01-01',
         updated: '2024-01-02',
         categories: ['javascript'],
@@ -110,6 +113,7 @@ describe('is-frontmatter', () => {
     it('should return `false` when title is missing', () => {
       const data = {
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: '2024-01-01',
         updated: '2024-01-02',
         categories: ['javascript'],
@@ -122,6 +126,20 @@ describe('is-frontmatter', () => {
     it('should return `false` when description is missing', () => {
       const data = {
         title: 'Example Post',
+        authors: ['lumirlumir'],
+        created: '2024-01-01',
+        updated: '2024-01-02',
+        categories: ['javascript'],
+        references: ['https://example.com/reference'],
+      };
+
+      assert.strictEqual(isFrontmatter(data), false);
+    });
+
+    it('should return `false` when authors is missing', () => {
+      const data = {
+        title: 'Example Post',
+        description: 'This is an example post.',
         created: '2024-01-01',
         updated: '2024-01-02',
         categories: ['javascript'],
@@ -135,6 +153,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         updated: '2024-01-02',
         categories: ['javascript'],
         references: ['https://example.com/reference'],
@@ -147,6 +166,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: '2024-01-01',
         categories: ['javascript'],
         references: ['https://example.com/reference'],
@@ -159,6 +179,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: '2024-01-01',
         updated: '2024-01-02',
         references: ['https://example.com/reference'],
@@ -171,6 +192,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: '2024-01-01',
         updated: '2024-01-02',
         categories: ['javascript'],
@@ -185,6 +207,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 404,
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: '2024-01-01',
         updated: '2024-01-02',
         categories: ['javascript'],
@@ -198,6 +221,63 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: ['This is an example post.'],
+        authors: ['lumirlumir'],
+        created: '2024-01-01',
+        updated: '2024-01-02',
+        categories: ['javascript'],
+        references: ['https://example.com/reference'],
+      };
+
+      assert.strictEqual(isFrontmatter(data), false);
+    });
+
+    it('should return `false` when authors is a single string', () => {
+      const data = {
+        title: 'Example Post',
+        description: 'This is an example post.',
+        authors: 'lumirlumir',
+        created: '2024-01-01',
+        updated: '2024-01-02',
+        categories: ['javascript'],
+        references: ['https://example.com/reference'],
+      };
+
+      assert.strictEqual(isFrontmatter(data), false);
+    });
+
+    it('should return `false` when authors contains an unregistered key', () => {
+      const data = {
+        title: 'Example Post',
+        description: 'This is an example post.',
+        authors: ['lumirlumir', 'unknown'],
+        created: '2024-01-01',
+        updated: '2024-01-02',
+        categories: ['javascript'],
+        references: ['https://example.com/reference'],
+      };
+
+      assert.strictEqual(isFrontmatter(data), false);
+    });
+
+    it('should return `false` when authors contains a non-string value', () => {
+      const data = {
+        title: 'Example Post',
+        description: 'This is an example post.',
+        authors: ['lumirlumir', ['lumirlumir']],
+        created: '2024-01-01',
+        updated: '2024-01-02',
+        categories: ['javascript'],
+        references: ['https://example.com/reference'],
+      };
+
+      assert.strictEqual(isFrontmatter(data), false);
+    });
+
+    it('should return `false` when authors contains an inherited property name', () => {
+      const data = {
+        title: 'Example Post',
+        description: 'This is an example post.',
+        authors: ['constructor'],
         created: '2024-01-01',
         updated: '2024-01-02',
         categories: ['javascript'],
@@ -211,6 +291,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: 20240101,
         updated: '2024-01-02',
         categories: ['javascript'],
@@ -224,6 +305,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: '2024-01-01',
         updated: 20240102,
         categories: ['javascript'],
@@ -237,6 +319,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: '2024-01-01',
         updated: '2024-01-02',
         categories: 'nextjs',
@@ -250,6 +333,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: '2024-01-01',
         updated: '2024-01-02',
         categories: ['javascript', 'unknown'],
@@ -263,6 +347,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: '2024-01-01',
         updated: '2024-01-02',
         categories: ['javascript', 404],
@@ -276,6 +361,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: '2024-01-01',
         updated: '2024-01-02',
         categories: ['javascript'],
@@ -289,6 +375,7 @@ describe('is-frontmatter', () => {
       const data = {
         title: 'Example Post',
         description: 'This is an example post.',
+        authors: ['lumirlumir'],
         created: '2024-01-01',
         updated: '2024-01-02',
         categories: ['javascript'],
