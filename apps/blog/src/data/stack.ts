@@ -34,6 +34,9 @@ interface Stack<Category extends string> {
 // Export
 // --------------------------------------------------------------------------------
 
+/**
+ * Music production tools grouped by category.
+ */
 export const musicStack = [
   {
     category: 'DAW',
@@ -109,6 +112,9 @@ export const musicStack = [
   },
 ] as const satisfies readonly Stack<'DAW' | 'Virtual Inst' | 'Synthesizer'>[];
 
+/**
+ * Technologies and tools with their categories and confidence levels.
+ */
 export const techStack = [
   {
     category: 'Markup',

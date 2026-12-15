@@ -22,6 +22,7 @@ import {
   FaReact,
   FaScrewdriverWrench,
   GiHummingbird,
+  HiOutlineMenuAlt2,
   LuNetwork,
   MdDataObject,
   RiJavascriptFill,
@@ -75,6 +76,17 @@ export const categoryKeys = [
   'synology',
   'essay',
 ] as const;
+
+/**
+ * Metadata for the category menu.
+ */
+export const categoryMenuMeta = {
+  name: {
+    en: 'Categories',
+    ko: '주제별 글 보기',
+  },
+  icons: <HiOutlineMenuAlt2 />,
+} as const satisfies MetaWithIcons;
 
 /**
  * An object containing metadata for the category fields,
