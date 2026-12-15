@@ -19,6 +19,7 @@ import { categoryMeta } from '@/data/category';
 import { frontmatterDateKeys, frontmatterMeta } from '@/data/frontmatter';
 import type { LangRecord } from '@/data/lang';
 import type { VMarkdownFileMeta } from '@/data/v-markdown';
+import { joinWithMiddleDot } from '@/utils/join';
 import { markdownToHtmlLite } from '@/utils/markdown-to-html';
 import styles from './post-card.module.css';
 
@@ -44,38 +45,39 @@ export async function PostCard({
 }: {
   readonly vMarkdownFileMeta: VMarkdownFileMeta;
 }) {
-  const categories = data.categories.map(category => categoryMeta[category].name[lang]);
   const [title, description] = await Promise.all([
     markdownToHtmlLite(data.title),
     markdownToHtmlLite(data.description),
   ]);
+  const authors = data.authors.map(authorId => author[authorId].name);
+  const categories = data.categories.map(category => categoryMeta[category].name[lang]);
 
   return (
     <Link className={cn(styles['post-card'], 'custom-hover-effect')} href={url}>
-      <div className={styles.thumbnail}>
-        <img src="/images/placeholder.webp" width={1536} height={1024} alt="" />
+      <span>
+        <img src="/images/placeholder.webp" width={1536} height={864} alt="" />
         <span>{dictionary[lang].readtime(readtime)}</span>
-      </div>
+      </span>
 
-      <div className={styles.content}>
-        <div className={styles.categories}>
+      <div>
+        <span>
           <span aria-hidden="true">{frontmatterMeta.categories.icons}</span>
-          {categories.join(' · ') || 'Journal'}
-        </div>
+          {joinWithMiddleDot(...categories)}
+        </span>
         <div
-          className={cn(styles.title, 'markdown')}
+          className="markdown"
           role="heading"
           aria-level={3}
           // eslint-disable-next-line react-x/dom-no-dangerously-set-innerhtml -- The title comes from trusted local post frontmatter.
           dangerouslySetInnerHTML={{ __html: title }}
         />
         <div
-          className={cn(styles.description, 'markdown')}
+          className="markdown"
           // eslint-disable-next-line react-x/dom-no-dangerously-set-innerhtml -- The description comes from trusted local post frontmatter.
           dangerouslySetInnerHTML={{ __html: description }}
         />
         <footer>
-          {author.lumirlumir.name}
+          {joinWithMiddleDot(...authors)}
           <dl>
             {frontmatterDateKeys.map(dateKey => {
               const { name, icons } = frontmatterMeta[dateKey];

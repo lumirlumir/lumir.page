@@ -85,7 +85,9 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <GoogleFont family="Noto Serif KR:wght@200..900" />
+        <GoogleFont
+          family={['Noto Serif KR:wght@200..900', 'Nanum Gothic Coding:wght@400;700']}
+        />
       </head>
       <body className={styles.body}>
         <ThemeScript />

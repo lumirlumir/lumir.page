@@ -10,6 +10,7 @@ import { PostCard } from '@/components/post-card';
 import { PostList } from '@/components/post-list';
 import { categoryMeta, type CategoryKey } from '@/data/category';
 import type { LangKey, LangRecord } from '@/data/lang';
+import { joinWithMiddleDot } from '@/utils/join';
 import createMarkdownCollection from '@/utils/markdown-collection';
 import { markdownToTextSync } from '@/utils/markdown-to-text';
 import styles from './page.module.css';
@@ -97,9 +98,9 @@ export default async function Page({
         </h1>
         <p className={styles.description}>{copy.description}</p>
         <div className={styles.folio}>
-          <span>ARCHIVE · {category.toUpperCase()}</span>
+          <span>{joinWithMiddleDot('ARCHIVE', category.toUpperCase())}</span>
           <span>{copy.folio}</span>
-          <span>SEOUL · 2026</span>
+          <span>{joinWithMiddleDot('SEOUL', '2026')}</span>
         </div>
       </header>
 

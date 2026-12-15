@@ -21,6 +21,7 @@ import { Title } from '@/components/title';
 import { author } from '@/data/author';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
 import { navMeta } from '@/data/nav';
+import { joinWithMiddleDot } from '@/utils/join';
 import styles from './footer.module.css';
 
 // --------------------------------------------------------------------------------
@@ -86,10 +87,10 @@ export function Footer({ lang }: PropsWithLang) {
           {copy.copyright} © {currentYear} LUMIR DEV JOURNAL
         </span>
         <span>
-          {[
+          {joinWithMiddleDot(
             author.lumirlumir.city.toUpperCase(),
             author.lumirlumir.country.toUpperCase(),
-          ].join(' · ')}
+          )}
         </span>
         <BackToTop>
           {copy.backToTop} <span aria-hidden="true">↑</span>

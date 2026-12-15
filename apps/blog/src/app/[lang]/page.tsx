@@ -11,6 +11,7 @@ import { PostCard } from '@/components/post-card';
 import type { CategoryKey } from '@/data/category';
 import type { LangKey, LangRecord } from '@/data/lang';
 import { compareMarkdownDocument } from '@/utils/compare';
+import { joinWithMiddleDot } from '@/utils/join';
 import createMarkdownCollection from '@/utils/markdown-collection';
 import styles from './page.module.css';
 
@@ -173,7 +174,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
       <section className={styles.hero} aria-labelledby="home-hero-title">
         <div className={styles['hero-rail']}>
           <p>LUMIR'S DEV JOURNAL — ISSUE 08</p>
-          <span>SEOUL · 2026</span>
+          <span>{joinWithMiddleDot('SEOUL', '2026')}</span>
         </div>
 
         <div className={styles['hero-grid']}>

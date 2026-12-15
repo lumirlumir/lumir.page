@@ -10,6 +10,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { categoryMeta } from '@/data/category';
 import type { LangKey } from '@/data/lang';
+import { joinWithMiddleDot } from '@/utils/join';
 import createMarkdownCollection from '@/utils/markdown-collection';
 import { markdownToHtml } from '@/utils/markdown-to-html';
 import { markdownToText } from '@/utils/markdown-to-text';
@@ -91,7 +92,7 @@ export default async function Page({ params }: PageProps<'/[lang]/posts/[markdow
     <div className={styles.post} data-page="post">
       <header className={styles.masthead}>
         <div className={styles.rail}>
-          <span>JOURNAL ENTRY · {created.slice(0, 4)}</span>
+          <span>{joinWithMiddleDot('JOURNAL ENTRY', created.slice(0, 4))}</span>
           <span>READ / RECORD / RETURN</span>
         </div>
         {primaryCategory ? (
@@ -119,9 +120,9 @@ export default async function Page({ params }: PageProps<'/[lang]/posts/[markdow
       </header>
 
       <figure className={styles.lead}>
-        <img src="/images/placeholder.webp" width={1536} height={1024} alt="" />
+        <img src="/images/placeholder.webp" width={1536} height={864} alt="" />
         <figcaption>
-          <span>EDITORIAL PLATE · 01</span>
+          <span>{joinWithMiddleDot('EDITORIAL PLATE', '01')}</span>
           <span>LUMIR DEV JOURNAL</span>
         </figcaption>
       </figure>
