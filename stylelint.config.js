@@ -45,8 +45,11 @@ export default {
         'apps/blog/src/styles/variables.css',
       ],
       reportDescriptionlessDisables: true,
+      reportInvalidScopeDisables: true,
+      reportNeedlessDisables: true,
       rules: {
         'at-rule-disallowed-list': ['property'],
+        'declaration-no-important': true,
         'declaration-property-custom-property-allowed-list': {
           '/^(color|[a-z].*-color)$/': [/^--color-/],
           '/^(?:margin|padding|(?:row-|column-)?gap$)/': [/^--spacing-/],
@@ -73,8 +76,11 @@ export default {
           'letter-spacing': ['inherit', /^var\(/],
           'line-height': ['inherit', /^var\(/],
         },
+        'declaration-property-value-disallowed-list': {
+          '/^transition(?:-property)?$/': [/\ball\b/i],
+        },
         'no-unknown-custom-properties': true,
-        'property-disallowed-list': [/^--/],
+        'property-disallowed-list': [/^--/, 'font'],
         'value-type-custom-property-required-list': [
           ['color', 'length-percentage'],
           {
@@ -91,7 +97,7 @@ export default {
       files: ['apps/blog/src/styles/variables.css'],
       rules: {
         'at-rule-disallowed-list': null,
-        'property-disallowed-list': null,
+        'property-disallowed-list': ['font'],
       },
     },
     {

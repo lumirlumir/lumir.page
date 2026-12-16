@@ -138,7 +138,10 @@
   kbd {
     display: inline-block;
     padding: var(--spacing-static-xs);
-    font: var(--font-size-xs) var(--font-stack-monospace);
+    font-family: var(--font-stack-monospace);
+    font-size: var(--font-size-xs);
+    font-style: normal;
+    font-weight: var(--font-weight-normal);
     line-height: var(--line-height-tighter);
     vertical-align: middle;
     color: var(--color-fg-default);

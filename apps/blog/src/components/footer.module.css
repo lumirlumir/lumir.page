@@ -13,7 +13,8 @@
 
   nav,
   > div:last-child {
-    font: var(--font-size-xs) var(--font-stack-monospace);
+    font-family: var(--font-stack-monospace);
+    font-size: var(--font-size-xs);
     letter-spacing: var(--letter-spacing-widest);
   }
 

@@ -21,7 +21,7 @@
     border: 0;
     border-radius: var(--border-radius-circle);
     transform: rotate(0deg);
-    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     &:hover {
       animation: var(--animation-shake);
@@ -37,6 +37,7 @@
       height: 80%;
       background-color: var(--color-fg-default);
       border-radius: var(--border-radius-circle);
+      transition-property: width, height, background-color;
     }
 
     & .shadow {
@@ -50,7 +51,6 @@
       border-radius: var(--border-radius-circle);
       transform: rotate(20deg);
       transform-origin: 100% 100%;
-      transition-property: transform;
     }
 
     & .sunray {
@@ -61,6 +61,7 @@
       width: var(--size-4);
       height: 20%;
       opacity: 0;
+      transition-property: height, opacity;
 
       &::before,
       &::after {
