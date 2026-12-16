@@ -55,6 +55,8 @@
   --font-size-4xl: var(--size-48);
   --font-size-5xl: var(--size-64);
 
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
@@ -68,6 +70,8 @@
   --letter-spacing-tighter: -0.05em;
   --letter-spacing-tightest: -0.075em;
 
+  --line-height-looser: 2;
+  --line-height-loose: 1.75;
   --line-height-normal: 1.5;
   --line-height-tight: 1.25;
   --line-height-tighter: 1;

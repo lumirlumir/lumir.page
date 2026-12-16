@@ -14,7 +14,7 @@
   user-select: none;
   background: transparent;
   border: var(--border-default);
-  border-radius: 999px;
+  border-radius: var(--border-radius-pill);
   transition:
     color 0.16s ease,
     background-color 0.16s ease,
@@ -255,7 +255,7 @@
               line-clamp: 2;
               -webkit-box-orient: vertical;
               font-size: var(--font-size-sm);
-              line-height: 1.5;
+              line-height: var(--line-height-normal);
               color: var(--color-fg-muted);
             }
 

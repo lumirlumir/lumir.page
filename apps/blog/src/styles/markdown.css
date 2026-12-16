@@ -137,7 +137,7 @@
     display: inline-block;
     padding: var(--spacing-static-xs);
     font: var(--font-size-xs) var(--font-stack-monospace);
-    line-height: 10px;
+    line-height: var(--line-height-tighter);
     vertical-align: middle;
     color: var(--color-fg-default);
     background-color: var(--color-bg-muted);

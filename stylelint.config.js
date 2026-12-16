@@ -57,6 +57,11 @@ export default {
           'letter-spacing': [/^--letter-spacing-/],
           'line-height': [/^--line-height-/],
         },
+        'declaration-property-value-allowed-list': {
+          '/^border-.*radius$/': ['0', /^var\(/],
+          'font-weight': ['inherit', /^var\(/],
+          'line-height': ['normal', 'inherit', /^var\(/],
+        },
         'no-unknown-custom-properties': true,
         'property-disallowed-list': [/^--/],
         'value-type-custom-property-required-list': [
