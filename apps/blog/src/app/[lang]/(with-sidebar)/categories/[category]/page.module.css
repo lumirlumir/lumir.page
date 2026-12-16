@@ -22,7 +22,7 @@
     flex-direction: column;
     gap: var(--spacing-static-xs);
     margin: 0;
-    font-size: clamp(2.5rem, 7vw, var(--font-size-6xl));
+    font-size: clamp(var(--font-size-4xl), 7vw, var(--font-size-6xl));
     font-weight: var(--font-weight-normal);
     line-height: var(--line-height-tighter);
     letter-spacing: var(--letter-spacing-tighter);

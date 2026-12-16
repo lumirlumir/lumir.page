@@ -20,7 +20,7 @@
   & h1 {
     max-width: 17ch;
     margin: 0;
-    font-size: clamp(2.5rem, 6vw, var(--font-size-7xl));
+    font-size: clamp(var(--font-size-4xl), 6vw, var(--font-size-7xl));
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-tighter);
     letter-spacing: var(--letter-spacing-tighter);

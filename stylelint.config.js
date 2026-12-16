@@ -64,7 +64,11 @@ export default {
           ],
           '/^border-.*radius$/': ['0', /^var\(/],
           'font-family': ['inherit', /^var\(/],
-          'font-size': ['inherit', /\bvar\(/],
+          'font-size': [
+            'inherit',
+            /^var\(--[\w-]+\)$/,
+            /^clamp\(\s*var\(--[\w-]+\)\s*,[^,]+,\s*var\(--[\w-]+\)\s*\)$/,
+          ],
           'font-weight': ['inherit', /^var\(/],
           'letter-spacing': ['inherit', /^var\(/],
           'line-height': ['inherit', /^var\(/],
