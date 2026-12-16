@@ -85,10 +85,12 @@
   background-color: var(--color-bg-inset);
   border: var(--border-default);
   border-radius: var(--border-radius-md);
-  box-shadow: 0 24px 72px rgb(0 0 0 / 35%);
 
   &::backdrop {
-    background-color: rgb(1 4 9 / 65%);
+    background-color: light-dark(
+      rgb(from var(--color-fg-default) r g b / 65%),
+      rgb(from var(--color-bg-default) r g b / 65%)
+    );
     backdrop-filter: blur(4px);
   }
 
@@ -181,8 +183,8 @@
       border-top: var(--border-default);
     }
 
-    /* The footer hints and search button icons belong to separate elements. */
-    /* stylelint-disable-next-line no-descending-specificity */
+    /* stylelint-disable-next-line no-descending-specificity --
+    The footer hints and search button icons belong to separate elements. */
     & > span {
       display: flex;
       gap: var(--size-4);

@@ -39,6 +39,42 @@ export default {
   },
   overrides: [
     {
+      files: ['apps/blog/src/**/*.css'],
+      referenceFiles: [
+        'packages/styles/src/variables.css',
+        'apps/blog/src/styles/variables.css',
+      ],
+      reportDescriptionlessDisables: true,
+      rules: {
+        'at-rule-disallowed-list': ['property'],
+        'declaration-property-custom-property-allowed-list': {
+          '/^(color|[a-z].*-color)$/': [/^--color-/],
+          '/^(margin|padding)|^(row-|column-)?gap$/': [/^--spacing-/, /^--size-\d+$/],
+          '/^border-.*radius$/': [/^--border-radius-/],
+          'font-family': [/^--font-stack-/],
+          'font-size': [/^--font-size-/],
+          'font-weight': [/^--font-weight-/],
+          'letter-spacing': [/^--letter-spacing-/],
+          'line-height': [/^--line-height-/],
+        },
+        'no-unknown-custom-properties': true,
+        'property-disallowed-list': [/^--/],
+        'value-type-custom-property-required-list': [
+          ['color'],
+          {
+            ignoreValues: ['transparent', 'currentcolor'],
+          },
+        ],
+      },
+    },
+    {
+      files: ['apps/blog/src/styles/variables.css'],
+      rules: {
+        'at-rule-disallowed-list': null,
+        'property-disallowed-list': null,
+      },
+    },
+    {
       files: ['**/markdown.css', '**/normalize.css'],
       rules: {
         'declaration-empty-line-before': null,

@@ -4,19 +4,16 @@
   justify-content: center;
 
   & > button {
-    --light-color: var(--color-fg-default);
-    --dark-color: var(--color-bg-inset);
+    /* stylelint-disable-next-line property-disallowed-list --
+    Only the theme toggle's sun and rays share this yellow. */
     --sun-color: #f9cb12;
-    --circle-size: 2rem;
-    --duration: 0.6s;
-    --timing: cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: var(--circle-size);
-    height: var(--circle-size);
+    width: var(--size-32);
+    height: var(--size-32);
     padding: 0;
     overflow: hidden;
     cursor: pointer;
@@ -24,19 +21,22 @@
     border: 0;
     border-radius: var(--border-radius-circle);
     transform: rotate(0deg);
-    transition: all var(--duration) var(--timing);
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     &:hover {
       animation: var(--animation-shake);
+    }
+
+    & > span {
+      transition: inherit;
     }
 
     & .orb {
       display: block;
       width: 80%;
       height: 80%;
-      background-color: var(--light-color);
+      background-color: var(--color-fg-default);
       border-radius: var(--border-radius-circle);
-      transition: all var(--duration) var(--timing);
     }
 
     & .shadow {
@@ -46,13 +46,11 @@
       display: block;
       width: 80%;
       height: 80%;
-      background-color: var(--dark-color);
+      background-color: var(--color-bg-inset);
       border-radius: var(--border-radius-circle);
       transform: rotate(20deg);
       transform-origin: 100% 100%;
-      transition:
-        all var(--duration) var(--timing),
-        background-color 0s;
+      transition-property: transform;
     }
 
     & .sunray {
@@ -60,18 +58,19 @@
       top: 50%;
       left: 50%;
       display: block;
-      width: calc(var(--circle-size) * 0.12);
+      width: var(--size-4);
       height: 20%;
       opacity: 0;
-      transition: all var(--duration) var(--timing);
 
       &::before,
       &::after {
         position: absolute;
         left: 0;
-        width: calc(var(--circle-size) * 0.12);
-        height: calc(var(--circle-size) * 0.12);
+        width: var(--size-4);
+        height: var(--size-4);
         content: '';
+        /* stylelint-disable-next-line declaration-property-custom-property-allowed-list --
+        The rays use the toggle's local `--sun-color`. */
         background-color: var(--sun-color);
         border-radius: var(--border-radius-circle);
       }
@@ -107,6 +106,8 @@
       & .orb {
         width: 50%;
         height: 50%;
+        /* stylelint-disable-next-line declaration-property-custom-property-allowed-list --
+        The light theme's orb uses the same local `--sun-color` as the rays. */
         background-color: var(--sun-color);
       }
 

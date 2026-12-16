@@ -4,7 +4,7 @@
   background-color: var(--color-bg-inset);
 
   &::selection {
-    color: #fff8ed;
+    color: var(--color-bg-default);
     background-color: var(--color-fg-accent);
   }
 }
@@ -54,14 +54,12 @@
 }
 
 .body {
-  --page-margin: 8px;
-
   display: grid;
   grid-template-rows: var(--size-header-height) 1fr auto;
   grid-template-columns: minmax(0, 1fr);
-  width: min(calc(100% - 2 * var(--page-margin)), 1540px);
-  min-height: calc(100vh - 2 * var(--page-margin));
-  margin: var(--page-margin) auto;
+  width: min(calc(100% - 2 * var(--spacing-fluid-sm)), 1540px);
+  min-height: calc(100vh - 2 * var(--spacing-fluid-sm));
+  margin: var(--spacing-fluid-sm) auto;
   font-family: var(--font-stack-serif);
   background-color: var(--color-bg-inset);
   border: var(--border-default);
@@ -177,8 +175,6 @@
   }
 
   @media (width >= 768px) {
-    --page-margin: 17px;
-
     grid-template-columns:
       var(--size-sidebar-width)
       minmax(0, 1fr)
