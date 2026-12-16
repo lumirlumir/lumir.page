@@ -1,5 +1,70 @@
 [
   {
+    "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
+    "htmlUrl": "https://github.com/wakujs/waku/pull/2509",
+    "id": 6947054873,
+    "nodeId": "PR_kwDOJE6zy88AAAABWFb-9w",
+    "number": 2509,
+    "title": "fix(create-waku): reject an empty `--project-name`",
+    "createdAt": "2026-12-11T14:43:13Z",
+    "closedAt": "2026-12-13T23:43:07Z",
+    "reactions": {
+      "+1": 1
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/css",
+    "htmlUrl": "https://github.com/eslint/css/pull/654",
+    "id": 6851725828,
+    "nodeId": "PR_kwDONF7wwM8AAAABU4c1Rg",
+    "number": 654,
+    "title": "build: stop publishing to JSR",
+    "createdAt": "2026-12-07T17:07:41Z",
+    "closedAt": "2026-12-08T11:56:59Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/json",
+    "htmlUrl": "https://github.com/eslint/json/pull/305",
+    "id": 6851683990,
+    "nodeId": "PR_kwDOMOnJ-M8AAAABU4apXQ",
+    "number": 305,
+    "title": "build: stop publishing to JSR",
+    "createdAt": "2026-12-07T17:05:45Z",
+    "closedAt": "2026-12-08T11:42:24Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/markdown",
+    "htmlUrl": "https://github.com/eslint/markdown/pull/780",
+    "id": 6850208662,
+    "nodeId": "PR_kwDOAkm7Hs8AAAABU3Nj3w",
+    "number": 780,
+    "title": "build: stop publishing to JSR",
+    "createdAt": "2026-12-07T15:55:45Z",
+    "closedAt": "2026-12-08T11:53:31Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/rewrite",
+    "htmlUrl": "https://github.com/eslint/rewrite/pull/560",
+    "id": 6850125476,
+    "nodeId": "PR_kwDOLyyFi88AAAABU3JMHw",
+    "number": 560,
+    "title": "build: stop publishing to JSR",
+    "createdAt": "2026-12-07T15:51:50Z",
+    "closedAt": "2026-12-09T15:32:52Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
     "repositoryUrl": "https://api.github.com/repos/eslint/markdown",
     "htmlUrl": "https://github.com/eslint/markdown/pull/778",
     "id": 6811547278,
