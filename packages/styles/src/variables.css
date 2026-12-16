@@ -37,12 +37,20 @@
   --spacing-fluid-xs: clamp(var(--size-4), calc(0.25vw + var(--size-2)), var(--size-8));
   --spacing-fluid-sm: clamp(var(--size-8), calc(0.5vw + var(--size-4)), var(--size-16));
   --spacing-fluid-md: clamp(var(--size-16), calc(1.25vw + var(--size-8)), var(--size-32));
+  --spacing-fluid-lg: clamp(var(--size-32), calc(2.5vw + var(--size-16)), var(--size-64));
 
+  --spacing-relative-xs: 0.2em;
+  --spacing-relative-sm: 0.4em;
+  --spacing-relative-md: 0.8em;
+  --spacing-relative-lg: 1.6em;
+
+  --spacing-static-2xs: var(--size-2);
   --spacing-static-xs: var(--size-4);
   --spacing-static-sm: var(--size-8);
   --spacing-static-md: var(--size-16);
   --spacing-static-lg: var(--size-32);
   --spacing-static-xl: var(--size-48);
+  --spacing-static-2xl: var(--size-80);
 
   /* typography */
   --font-size-xs: var(--size-12);

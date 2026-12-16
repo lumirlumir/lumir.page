@@ -4,8 +4,8 @@
 
 .masthead {
   display: grid;
-  gap: 18px;
-  padding-bottom: 30px;
+  gap: var(--spacing-static-md);
+  padding-bottom: var(--spacing-static-lg);
   border-bottom: 3px double var(--color-fg-muted);
 
   & > a {
@@ -39,9 +39,9 @@
   & dl {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    padding-top: 18px;
-    margin: 4px 0 0;
+    gap: var(--spacing-static-sm);
+    padding-top: var(--spacing-static-md);
+    margin: var(--spacing-static-xs) 0 0;
     border-top: var(--border-default);
 
     & div {
@@ -57,7 +57,7 @@
     }
 
     & dt {
-      margin-bottom: 4px;
+      margin-bottom: var(--spacing-static-xs);
       color: var(--color-fg-muted);
     }
   }
@@ -76,7 +76,7 @@
 }
 
 .lead {
-  margin: 34px 0 52px;
+  margin: var(--spacing-static-lg) 0 var(--spacing-static-xl);
 
   & img {
     display: block;
@@ -88,7 +88,7 @@
   & figcaption {
     display: flex;
     justify-content: space-between;
-    padding: 9px 2px 0;
+    padding: var(--spacing-static-sm) var(--spacing-static-2xs) 0;
     font-family: var(--font-stack-monospace);
     font-size: var(--font-size-xs);
     color: var(--color-fg-muted);
@@ -102,12 +102,8 @@
 }
 
 @media (width >= 768px) {
-  .masthead {
-    padding-bottom: 40px;
-  }
-
   .lead {
-    margin-top: 48px;
-    margin-bottom: 72px;
+    margin-top: var(--spacing-static-xl);
+    margin-bottom: var(--spacing-static-2xl);
   }
 }

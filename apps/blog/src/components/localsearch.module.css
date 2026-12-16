@@ -6,7 +6,7 @@
   justify-content: center;
   width: 32px;
   height: var(--size-40);
-  padding: 0 7px;
+  padding: 0 var(--spacing-static-sm);
   margin: 0;
   font-weight: var(--font-weight-medium);
   color: var(--color-fg-default);
@@ -41,9 +41,9 @@
 
       @media (width >= 640px) {
         display: flex;
-        gap: 2px;
+        gap: var(--spacing-static-2xs);
         align-items: center;
-        margin-left: 6px;
+        margin-left: var(--spacing-static-xs);
       }
 
       & > kbd {
@@ -114,13 +114,13 @@
   & > div > div:first-child {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--size-8);
+    gap: var(--spacing-static-sm);
     align-items: center;
-    padding: var(--size-12);
+    padding: var(--spacing-static-md);
     border-bottom: var(--border-default);
 
     & > button {
-      padding: var(--size-8) var(--size-4);
+      padding: var(--spacing-static-sm) var(--spacing-static-xs);
       font-size: var(--font-size-sm);
       font-weight: var(--font-weight-semibold);
       color: var(--color-fg-default);
@@ -135,21 +135,21 @@
       display: flex;
       align-items: center;
       min-width: 0;
-      padding: 0 var(--size-12);
+      padding: 0 var(--spacing-static-sm);
       background-color: var(--color-bg-inset);
       border-radius: var(--border-radius-md);
       box-shadow: inset 0 0 0 1px var(--color-border-default);
 
       & > span {
         display: flex;
-        margin: 0 var(--size-2);
+        margin: 0 var(--spacing-static-2xs) 0 var(--spacing-static-sm);
       }
 
       & > input {
         flex: 1;
         min-width: 0;
         height: 56px;
-        padding: 0 var(--size-8);
+        padding: 0 var(--spacing-static-sm);
         font-size: var(--font-size-md);
         color: var(--color-fg-default);
         outline: none;
@@ -172,11 +172,11 @@
 
     @media (width >= 768px) {
       display: flex;
-      gap: var(--size-16);
+      gap: var(--spacing-static-md);
       align-items: center;
       justify-content: flex-end;
       min-height: 48px;
-      padding: 0 var(--size-12);
+      padding: 0 var(--spacing-static-md);
       font-size: var(--font-size-xs);
       color: var(--color-fg-muted);
       background-color: var(--color-bg-default);
@@ -187,7 +187,7 @@
     The footer hints and search button icons belong to separate elements. */
     & > span {
       display: flex;
-      gap: var(--size-4);
+      gap: var(--spacing-static-xs);
       align-items: center;
       white-space: nowrap;
     }
@@ -195,7 +195,7 @@
 
   & > div > div:first-child + div {
     min-height: 0;
-    padding: var(--size-12);
+    padding: var(--spacing-static-md);
 
     & > section:has(> h3) {
       display: flex;
@@ -203,11 +203,11 @@
       align-items: center;
       justify-content: center;
       min-height: 100%;
-      padding: var(--size-24);
+      padding: var(--spacing-static-md);
       text-align: center;
 
       & > h3 {
-        margin: 0 0 var(--size-8);
+        margin: 0 0 var(--spacing-static-sm);
         font-size: var(--font-size-lg);
         letter-spacing: var(--letter-spacing-tight);
       }
@@ -219,11 +219,11 @@
       list-style: none;
 
       & > li {
-        margin-bottom: var(--size-8);
+        margin-bottom: var(--spacing-static-sm);
 
         & > a {
           display: flex;
-          padding: var(--size-12);
+          padding: var(--spacing-static-md);
           background-color: var(--color-bg-default);
           border: var(--border-default);
           border-radius: var(--border-radius-md);
@@ -249,7 +249,7 @@
 
             & > span:nth-child(2) {
               display: -webkit-box;
-              margin-top: var(--size-8);
+              margin-top: var(--spacing-static-sm);
               overflow: hidden;
               -webkit-line-clamp: 2;
               line-clamp: 2;
@@ -262,11 +262,11 @@
             & > span:last-child {
               display: flex;
               flex-wrap: wrap;
-              gap: var(--size-6);
-              margin-top: var(--size-10);
+              gap: var(--spacing-static-xs);
+              margin-top: var(--spacing-static-sm);
 
               & > span {
-                padding: var(--size-2) var(--size-6);
+                padding: var(--spacing-static-2xs) var(--spacing-static-xs);
                 font-size: var(--font-size-xs);
                 color: var(--color-fg-muted);
                 border: var(--border-default);

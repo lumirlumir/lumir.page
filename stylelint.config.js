@@ -49,7 +49,7 @@ export default {
         'at-rule-disallowed-list': ['property'],
         'declaration-property-custom-property-allowed-list': {
           '/^(color|[a-z].*-color)$/': [/^--color-/],
-          '/^(margin|padding)|^(row-|column-)?gap$/': [/^--spacing-/, /^--size-\d+$/],
+          '/^(?:margin|padding|(?:row-|column-)?gap$)/': [/^--spacing-/],
           '/^border-.*radius$/': [/^--border-radius-/],
           'font-family': [/^--font-stack-/],
           'font-size': [/^--font-size-/],
@@ -58,6 +58,10 @@ export default {
           'line-height': [/^--line-height-/],
         },
         'declaration-property-value-allowed-list': {
+          '/^(?:margin|padding|(?:row-|column-)?gap$)/': [
+            // Allow integer multiples of a single token, including negative offsets.
+            /^(?:(?:0|auto|var\(--[\w-]+\)|calc\(\s*[+-]?\d+\s*\*\s*var\(--[\w-]+\)\s*\))(?:\s+|$))+$/,
+          ],
           '/^border-.*radius$/': ['0', /^var\(/],
           'font-size': ['inherit', /\bvar\(/],
           'font-weight': ['inherit', /^var\(/],
@@ -67,9 +71,13 @@ export default {
         'no-unknown-custom-properties': true,
         'property-disallowed-list': [/^--/],
         'value-type-custom-property-required-list': [
-          ['color'],
+          ['color', 'length-percentage'],
           {
-            ignoreValues: ['transparent', 'currentcolor'],
+            ignoreValues: ['0', 'transparent', 'currentcolor'],
+            ignoreProperties: {
+              // Check each spacing value, including those in shorthands and calc().
+              'length-percentage': [/^(?!margin|padding|(?:row-|column-)?gap$)/],
+            },
           },
         ],
       },

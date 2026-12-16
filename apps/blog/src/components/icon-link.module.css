@@ -1,9 +1,9 @@
 .icon-link {
   display: flex;
-  gap: 7px;
+  gap: var(--spacing-static-sm);
   align-items: center;
   justify-content: center;
-  padding: 7px 9px;
+  padding: var(--spacing-static-sm);
   color: inherit;
   text-decoration: none;
 

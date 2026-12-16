@@ -74,27 +74,27 @@
     grid-area: 1 / 1 / 2 / -1;
     grid-template-rows: 74px 1fr;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0 12px;
-    padding: 0 16px;
+    gap: 0 var(--spacing-static-sm);
+    padding: 0 var(--spacing-static-md);
     background-color: color-mix(in srgb, var(--color-bg-inset) 96%, transparent);
     border-bottom: 3px double var(--color-fg-muted);
 
     > nav {
       grid-area: 2 / 1 / 3 / -1;
-      margin: 0 -8px;
+      margin: 0 calc(-1 * var(--spacing-static-sm));
       border-top: var(--border-default);
     }
 
     > div:last-child {
       display: flex;
       grid-area: 1 / 2 / 2 / 3;
-      gap: 6px;
+      gap: var(--spacing-static-xs);
       align-items: center;
       justify-content: flex-end;
     }
 
     @media (width >= 768px) {
-      padding: 0 30px;
+      padding: 0 var(--spacing-static-lg);
     }
 
     @media (width >= 1280px) {
@@ -150,7 +150,7 @@
       width: 100%;
       min-width: 0;
       max-width: 980px;
-      padding: var(--spacing-static-lg) 20px 68px;
+      padding: var(--spacing-static-lg) var(--spacing-static-md) var(--spacing-static-2xl);
       margin: 0 auto;
 
       &:has(> [role='status']:only-child) {

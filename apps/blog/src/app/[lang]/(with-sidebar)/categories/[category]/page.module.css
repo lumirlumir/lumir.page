@@ -4,9 +4,9 @@
 
 .masthead {
   display: grid;
-  gap: 18px;
-  padding-bottom: 28px;
-  margin-bottom: 34px;
+  gap: var(--spacing-static-md);
+  padding-bottom: var(--spacing-static-lg);
+  margin-bottom: var(--spacing-static-lg);
   border-bottom: 3px double var(--color-fg-muted);
 
   & > p:not(.description) {
@@ -20,7 +20,7 @@
   & h1 {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--spacing-static-xs);
     margin: 0;
     font-size: clamp(2.5rem, 7vw, var(--font-size-6xl));
     font-weight: var(--font-weight-normal);
@@ -63,9 +63,9 @@
 }
 
 .folio {
-  gap: 12px;
-  padding-top: 14px;
-  margin-top: 4px;
+  gap: var(--spacing-static-sm);
+  padding-top: var(--spacing-static-md);
+  margin-top: var(--spacing-static-xs);
   border-top: var(--border-default);
 
   & > :nth-child(2) {
@@ -78,12 +78,11 @@
 }
 
 .collection {
-  padding-bottom: 18px;
+  padding-bottom: var(--spacing-static-md);
 }
 
 @media (width >= 768px) {
   .masthead {
-    padding-bottom: 36px;
-    margin-bottom: 44px;
+    margin-bottom: var(--spacing-static-xl);
   }
 }

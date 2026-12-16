@@ -26,7 +26,7 @@
   }
 
   blockquote {
-    padding: 0 1em;
+    padding: 0 var(--spacing-relative-md);
     margin: 0;
     color: var(--color-fg-muted);
     border-left: 0.25em solid var(--color-border-default);
@@ -34,12 +34,14 @@
 
   :is(code, pre) {
     font-family: var(--font-stack-monospace);
-    font-size: var(--font-size-sm);
+    /* stylelint-disable-next-line declaration-property-value-allowed-list --
+    Scale code relative to the surrounding font size. */
+    font-size: 0.875em;
     border-radius: var(--border-radius-md);
   }
 
   code {
-    padding: 0.2em 0.4em;
+    padding: var(--spacing-relative-xs) var(--spacing-relative-sm);
     white-space: break-spaces;
     background-color: var(--color-bg-neutral-muted);
   }
@@ -58,24 +60,24 @@
   }
 
   :is(h1, h2, h3, h4, h5, h6) {
-    margin-top: var(--size-24);
+    margin-top: var(--spacing-static-lg);
     margin-bottom: var(--spacing-static-md);
     line-height: var(--line-height-tight);
     scroll-margin-top: calc(
-      var(--size-header-height) + var(--size-16)
+      var(--size-header-height) + var(--spacing-static-md)
     ); /* Keep linked headings visible below the sticky header. */
 
     code {
-      padding: 0 0.2em;
+      padding: 0 var(--spacing-relative-xs);
       font-size: inherit;
     }
 
     > a[aria-hidden='true'][href^='#'] {
-      float: left;
+      position: absolute;
       padding-right: var(--spacing-static-xs);
-      margin-left: calc(var(--size-24) * -1);
       color: var(--color-fg-default);
       text-decoration: none;
+      transform: translateX(-100%);
 
       &:focus {
         outline: none;
@@ -93,12 +95,12 @@
   }
 
   :is(h1, h2) {
-    padding-bottom: 0.3em;
+    padding-bottom: var(--spacing-relative-xs);
     border-bottom: 1px solid var(--color-border-muted);
   }
 
   h1 {
-    margin: 0.67em 0;
+    margin: var(--spacing-relative-md) 0;
     font-size: var(--font-size-3xl);
   }
 
@@ -124,7 +126,7 @@
   }
 
   hr {
-    margin: var(--size-24) 0;
+    margin: var(--spacing-static-lg) 0;
     border: 1px solid var(--color-border-muted);
   }
 
@@ -152,7 +154,7 @@
     }
 
     + li {
-      margin-top: 0.25em;
+      margin-top: var(--spacing-relative-xs);
     }
   }
 
@@ -183,7 +185,7 @@
     border-collapse: collapse;
 
     :is(th, td) {
-      padding: 6px 13px;
+      padding: var(--spacing-static-xs) var(--spacing-static-sm);
       border: var(--border-default);
     }
 
@@ -197,7 +199,7 @@
   }
 
   :is(ul, ol) {
-    padding-left: 2em;
+    padding-left: var(--spacing-relative-lg);
 
     ol {
       list-style-type: lower-roman;
@@ -252,8 +254,8 @@
 
         &::before {
           position: absolute;
-          inset: calc(var(--spacing-static-sm) * -1) calc(var(--spacing-static-sm) * -1)
-            calc(var(--spacing-static-sm) * -1) calc(var(--size-24) * -1);
+          inset: calc(-1 * var(--spacing-static-sm));
+          left: calc(-1 * var(--size-24));
           pointer-events: none;
           content: '';
           border: 2px solid var(--color-fg-accent);

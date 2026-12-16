@@ -223,7 +223,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
               </div>
               <p className={styles['section-note']}>{description}</p>
             </header>
-            <div className={`${styles['post-grid']} ${styles[`${id}-grid`]}`}>
+            <div className={styles[`${id}-grid`]}>
               {sectionPosts.map(post => (
                 <PostCard key={post.id} vMarkdownFileMeta={post} />
               ))}
