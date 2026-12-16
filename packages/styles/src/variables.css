@@ -1,5 +1,6 @@
 /**
  * - border-radius: https://tailwindcss.com/docs/border-radius
+ * - motion: https://elements.dev/man/style/tokens/scale#motion
  * - spacing: https://designsystem.porsche.com/v4/tokens/spacing/
  * - font-size: https://tailwindcss.com/docs/font-size
  * - font-weight: https://tailwindcss.com/docs/font-weight
@@ -33,6 +34,13 @@
   --border-radius-xl: var(--size-12);
   --border-radius-circle: 50%;
   --border-radius-pill: 999px;
+
+  /* motion */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 450ms;
+  --duration-slower: 600ms;
+  --duration-slowest: 750ms;
 
   /* spacing */
   --spacing-fluid-xs: clamp(var(--size-4), calc(0.25vw + var(--size-2)), var(--size-8));

@@ -53,6 +53,9 @@ export default {
         'declaration-property-custom-property-allowed-list': {
           '/^(color|[a-z].*-color)$/': [/^--color-/],
           '/^(?:margin|padding|(?:row-|column-)?gap$)/': [/^--spacing-/],
+          '/^(?:animation|transition)-(?:duration|delay)$/': [/^--duration-/],
+          animation: [/^--animation-/, /^--duration-/],
+          transition: [/^--duration-/],
           '/^border-.*radius$/': [/^--border-radius-/],
           'font-family': [/^--font-stack-/],
           'font-size': [/^--font-size-/],
@@ -78,11 +81,13 @@ export default {
         },
         'declaration-property-value-disallowed-list': {
           '/^transition(?:-property)?$/': [/\ball\b/i],
+          // Custom property declarations have no <time> syntax for Stylelint to check.
+          '/^--(?:animation|transition)-/': [/(?:^|[\s,(])[+-]?(?:\d*\.)?\d+m?s\b/i],
         },
         'no-unknown-custom-properties': true,
         'property-disallowed-list': [/^--/, 'font'],
         'value-type-custom-property-required-list': [
-          ['color', 'length-percentage'],
+          ['color', 'length-percentage', 'time'],
           {
             ignoreValues: ['0', 'transparent', 'currentcolor'],
             ignoreProperties: {

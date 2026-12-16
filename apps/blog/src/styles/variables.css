@@ -1,6 +1,6 @@
 :root {
   /* list */
-  --animation-shake: shake 0.6s ease-in-out;
+  --animation-shake: shake var(--duration-slower) ease-in-out;
   --border-width-default: 1px;
   --border-default: var(--border-width-default) solid var(--color-border-default);
 

@@ -16,9 +16,9 @@
   border: var(--border-default);
   border-radius: var(--border-radius-pill);
   transition:
-    color 0.16s ease,
-    background-color 0.16s ease,
-    transform 0.16s ease;
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
 
   @media (width >= 640px) {
     width: 76px;

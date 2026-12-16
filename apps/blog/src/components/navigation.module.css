@@ -39,7 +39,7 @@
       background-color: currentcolor;
       transform: scaleX(0);
       transform-origin: calc(100% - var(--underline-origin, 0%));
-      transition: transform 0.18s ease;
+      transition: transform var(--duration-normal) ease;
     }
 
     &:is(:hover, :focus-visible)::after {

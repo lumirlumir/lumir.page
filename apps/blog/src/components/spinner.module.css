@@ -6,7 +6,7 @@
   border: var(--size-2) solid;
   border-inline-end-color: transparent;
   border-radius: var(--border-radius-circle);
-  animation: spin 0.8s linear infinite;
+  animation: spin var(--duration-slowest) linear infinite;
 }
 
 @keyframes spin {

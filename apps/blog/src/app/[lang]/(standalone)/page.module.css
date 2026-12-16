@@ -111,7 +111,7 @@
 .text-link span {
   display: inline-block;
   margin-left: var(--spacing-static-sm);
-  transition: transform 160ms ease;
+  transition: transform var(--duration-fast) ease;
 }
 
 .text-link:hover span,
@@ -226,8 +226,8 @@
   border-bottom: var(--border-default);
   border-left: var(--border-default);
   transition:
-    color 180ms ease,
-    background 180ms ease;
+    color var(--duration-fast) ease,
+    background var(--duration-fast) ease;
 }
 
 .field-grid a:hover,

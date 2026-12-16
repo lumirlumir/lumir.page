@@ -21,7 +21,7 @@
     border: 0;
     border-radius: var(--border-radius-circle);
     transform: rotate(0deg);
-    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transition: transform var(--duration-slower) cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     &:hover {
       animation: var(--animation-shake);
