@@ -4,7 +4,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   grid-auto-rows: 1fr;
   gap: var(--spacing-fluid-sm);
-  padding: var(--spacing-fluid-md) var(--spacing-fluid-sm);
+  padding: var(--spacing-fluid-sm);
   margin: calc(-1 * var(--spacing-fluid-sm));
   container-type: inline-size;
 
