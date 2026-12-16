@@ -63,6 +63,7 @@ export default {
             /^(?:(?:0|auto|var\(--[\w-]+\)|calc\(\s*[+-]?\d+\s*\*\s*var\(--[\w-]+\)\s*\))(?:\s+|$))+$/,
           ],
           '/^border-.*radius$/': ['0', /^var\(/],
+          'font-family': ['inherit', /^var\(/],
           'font-size': ['inherit', /\bvar\(/],
           'font-weight': ['inherit', /^var\(/],
           'letter-spacing': ['inherit', /^var\(/],

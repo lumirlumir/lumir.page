@@ -41,7 +41,7 @@
 
   & li > :is(a, button) {
     padding: var(--spacing-static-xs) 0 var(--spacing-static-xs) var(--spacing-static-md);
-    font-family: system-ui, sans-serif;
+    font-family: var(--font-stack-monospace);
     font-size: var(--font-size-sm);
     line-height: var(--line-height-normal);
     color: var(--color-fg-muted);
