@@ -74,17 +74,17 @@
   --font-weight-bold: 700;
   --font-weight-extrabold: 800;
 
-  --letter-spacing-widest: 0.075em;
-  --letter-spacing-wider: 0.05em;
-  --letter-spacing-wide: 0.025em;
-  --letter-spacing-normal: 0;
-  --letter-spacing-tight: -0.025em;
-  --letter-spacing-tighter: -0.05em;
   --letter-spacing-tightest: -0.075em;
+  --letter-spacing-tighter: -0.05em;
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.075em;
 
-  --line-height-looser: 2;
-  --line-height-loose: 1.75;
-  --line-height-normal: 1.5;
-  --line-height-tight: 1.25;
   --line-height-tighter: 1;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-loose: 1.75;
+  --line-height-looser: 2;
 }
