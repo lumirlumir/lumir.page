@@ -13,15 +13,12 @@ import { GoogleAnalytics, GoogleFont } from '@lumir/react-kit/components';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-import { AsideToggle } from '@/components/aside-toggle';
-import { Categories } from '@/components/categories';
 import { CursorSplash } from '@/components/cursor-splash';
 import { Footer } from '@/components/footer';
 import { LangToggle } from '@/components/lang-toggle';
 import { LocalSearch } from '@/components/localsearch';
 import { Navigation } from '@/components/navigation';
 import { ScrollProgress } from '@/components/scroll-progress';
-import { Sidebar } from '@/components/sidebar';
 import { ThemeScript } from '@/components/theme-script';
 import { Title } from '@/components/title';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -30,7 +27,6 @@ import { ConfigProvider } from '@/contexts/config';
 import { ThemeProvider } from '@/contexts/theme';
 
 import { author } from '@/data/author';
-import { categoryMenuMeta } from '@/data/category';
 import { langKeys, type LangKey } from '@/data/lang';
 import { googleGaId } from '@/data/site';
 
@@ -70,7 +66,6 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
-  nav,
   params,
 }: PropsWithChildren<LayoutProps<'/[lang]'>>) {
   const awaitedParams = await params;
@@ -105,16 +100,7 @@ export default async function RootLayout({
                 <ThemeToggle lang={lang} />
               </div>
             </header>
-            <aside>
-              <Sidebar title={categoryMenuMeta.name[lang]} icon={categoryMenuMeta.icons}>
-                <Categories lang={lang} />
-              </Sidebar>
-            </aside>
-            <AsideToggle className={styles['aside-toggle']} lang={lang} />
-            <main>
-              <article>{children}</article>
-            </main>
-            <aside className={styles.nav}>{nav}</aside>
+            {children}
             <Footer lang={lang} />
 
             <Analytics />

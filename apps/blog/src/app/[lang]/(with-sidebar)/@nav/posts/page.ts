@@ -1,5 +1,5 @@
 /**
- * @fileoverview Navigation slot for the localized root route.
+ * @fileoverview Clear the navigation slot on the posts index.
  */
 
 // --------------------------------------------------------------------------------

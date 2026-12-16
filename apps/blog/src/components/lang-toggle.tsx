@@ -18,7 +18,7 @@ import 'client-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import { useSelectedLayoutSegments } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
 import { useShortcut } from '@lumir/react-kit/hooks';
 import { langDefault, langKeys, type LangRecord, type PropsWithLang } from '@/data/lang';
@@ -43,9 +43,8 @@ const dictionary = {
 
 export function LangToggle({ lang }: PropsWithLang) {
   const anchorRef = useRef<HTMLAnchorElement>(null);
-  const layoutSegments = useSelectedLayoutSegments();
   const nextLang = langKeys.find(langkey => langkey !== lang) ?? langDefault;
-  const href = `/${[nextLang, ...layoutSegments].join('/')}` as const;
+  const href = usePathname().replace(new RegExp(`^/${lang}(?=/|$)`), `/${nextLang}`);
 
   useShortcut('l', () => {
     anchorRef.current?.click();
@@ -69,7 +68,7 @@ export function LangToggle({ lang }: PropsWithLang) {
         onClick={e => {
           // Preserve search params and hash params when switching language.
           const url = new URL(window.location.href);
-          url.pathname = url.pathname.replace(`/${lang}`, `/${nextLang}`);
+          url.pathname = href;
           e.currentTarget.href = url.href;
         }}
         aria-label={dictionary[lang].ariaLabel}

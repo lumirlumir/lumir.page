@@ -159,16 +159,9 @@
     grid-area: 3 / 1 / 4 / -1;
   }
 
-  &:has([data-page='home']) {
-    > aside,
-    > .aside-toggle {
-      display: none;
-    }
-
-    > main > article {
-      max-width: none;
-      padding: 0;
-    }
+  &:has([data-page='home']) > main > article {
+    max-width: none;
+    padding: 0;
   }
 
   &:has(> .aside-toggle[aria-expanded='true']) > aside:first-of-type > nav {
@@ -184,7 +177,7 @@
     min-height: calc(100vh - 34px);
     margin: 17px auto;
 
-    &:has([data-page='post'], [data-page='category']):has(> .nav > nav) {
+    &:has(> .nav > nav) {
       > main {
         grid-column-end: nav;
       }
@@ -210,11 +203,11 @@
     }
 
     & > main {
-      grid-area: 2 / 3 / 3 / 5;
-    }
+      grid-area: 2 / 2 / 3 / 5;
 
-    &:has([data-page='home']) > main {
-      grid-column: 2 / 5;
+      &.with-sidebar {
+        grid-column-start: 3;
+      }
     }
 
     &:has([data-page='post']) > main > article {
