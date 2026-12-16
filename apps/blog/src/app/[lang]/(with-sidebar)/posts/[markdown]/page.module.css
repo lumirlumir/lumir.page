@@ -13,7 +13,7 @@
     font-family: var(--font-stack-monospace);
     font-size: var(--font-size-xs);
     color: var(--color-fg-accent);
-    letter-spacing: 0.1em;
+    letter-spacing: var(--letter-spacing-widest);
     text-decoration: none;
   }
 
@@ -23,7 +23,7 @@
     font-size: clamp(2.5rem, 6vw, 5.8rem);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-tighter);
-    letter-spacing: -0.055em;
+    letter-spacing: var(--letter-spacing-tighter);
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
@@ -52,7 +52,7 @@
       margin: 0;
       font-family: var(--font-stack-monospace);
       font-size: var(--font-size-xs);
-      letter-spacing: 0.06em;
+      letter-spacing: var(--letter-spacing-wider);
       overflow-wrap: anywhere;
     }
 
@@ -71,7 +71,7 @@
   font-size: var(--font-size-xs);
   line-height: var(--line-height-normal);
   color: var(--color-fg-muted);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--letter-spacing-widest);
   border-bottom: var(--border-default);
 }
 
@@ -92,7 +92,7 @@
     font-family: var(--font-stack-monospace);
     font-size: var(--font-size-xs);
     color: var(--color-fg-muted);
-    letter-spacing: 0.08em;
+    letter-spacing: var(--letter-spacing-widest);
   }
 }
 

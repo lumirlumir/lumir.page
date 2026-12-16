@@ -14,7 +14,7 @@
     font-family: var(--font-stack-monospace);
     font-size: var(--font-size-xs);
     color: var(--color-fg-accent);
-    letter-spacing: 0.12em;
+    letter-spacing: var(--letter-spacing-widest);
   }
 
   & h1 {
@@ -25,7 +25,7 @@
     font-size: clamp(2.5rem, 7vw, 5.4rem);
     font-weight: var(--font-weight-normal);
     line-height: var(--line-height-tighter);
-    letter-spacing: -0.055em;
+    letter-spacing: var(--letter-spacing-tighter);
 
     & > span {
       color: transparent;
@@ -45,7 +45,7 @@
   font-family: var(--font-stack-monospace);
   font-size: var(--font-size-xs);
   color: var(--color-fg-muted);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--letter-spacing-widest);
 }
 
 .rail {

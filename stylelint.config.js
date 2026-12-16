@@ -60,7 +60,8 @@ export default {
         'declaration-property-value-allowed-list': {
           '/^border-.*radius$/': ['0', /^var\(/],
           'font-weight': ['inherit', /^var\(/],
-          'line-height': ['normal', 'inherit', /^var\(/],
+          'letter-spacing': ['inherit', /^var\(/],
+          'line-height': ['inherit', /^var\(/],
         },
         'no-unknown-custom-properties': true,
         'property-disallowed-list': [/^--/],
