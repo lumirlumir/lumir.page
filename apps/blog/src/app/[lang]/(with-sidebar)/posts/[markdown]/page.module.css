@@ -20,7 +20,7 @@
   & h1 {
     max-width: 17ch;
     margin: 0;
-    font-size: clamp(2.5rem, 6vw, 5.8rem);
+    font-size: clamp(2.5rem, 6vw, var(--font-size-7xl));
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-tighter);
     letter-spacing: var(--letter-spacing-tighter);
@@ -31,7 +31,7 @@
   & > p {
     max-width: 50rem;
     margin: 0;
-    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+    font-size: clamp(var(--font-size-md), 1.5vw, var(--font-size-lg));
     line-height: var(--line-height-loose);
     color: var(--color-fg-muted);
   }

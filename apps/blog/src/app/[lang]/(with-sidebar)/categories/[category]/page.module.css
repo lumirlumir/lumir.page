@@ -22,7 +22,7 @@
     flex-direction: column;
     gap: 6px;
     margin: 0;
-    font-size: clamp(2.5rem, 7vw, 5.4rem);
+    font-size: clamp(2.5rem, 7vw, var(--font-size-6xl));
     font-weight: var(--font-weight-normal);
     line-height: var(--line-height-tighter);
     letter-spacing: var(--letter-spacing-tighter);
@@ -57,7 +57,7 @@
 .description {
   max-width: 38rem;
   margin: 0;
-  font-size: 0.88rem;
+  font-size: var(--font-size-sm);
   line-height: var(--line-height-loose);
   color: var(--color-fg-muted);
 }

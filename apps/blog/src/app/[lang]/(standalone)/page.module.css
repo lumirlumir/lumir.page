@@ -56,7 +56,7 @@
   grid-row: 1;
   grid-column: 2;
   margin: 0;
-  font-size: clamp(2.8rem, 10.7vw, 5.8rem);
+  font-size: clamp(2.75rem, 10.7vw, var(--font-size-7xl));
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-tighter);
   letter-spacing: var(--letter-spacing-tightest);
@@ -84,7 +84,7 @@
 
 .hero-aside p {
   margin: 0 0 20px;
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-light);
   line-height: var(--line-height-looser);
 }
@@ -149,7 +149,7 @@
 }
 
 .section-number {
-  font-size: 3.2rem;
+  font-size: var(--font-size-4xl);
   font-weight: var(--font-weight-light);
   line-height: var(--line-height-tighter);
   color: var(--color-fg-accent);
@@ -168,7 +168,7 @@
 .section-heading h2,
 .field-notes h2 {
   margin: 0;
-  font-size: 2.15rem;
+  font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-tighter);
   letter-spacing: var(--letter-spacing-tighter);
@@ -179,7 +179,7 @@
   grid-column: 1 / -1;
   max-width: none;
   margin: 12px 0 0;
-  font-size: 0.82rem;
+  font-size: var(--font-size-sm);
   font-style: italic;
   line-height: var(--line-height-loose);
   color: var(--color-fg-muted);
@@ -215,7 +215,7 @@
 
 .field-notes > header > span {
   max-width: 380px;
-  font-size: 0.8rem;
+  font-size: var(--font-size-xs);
   font-style: italic;
   line-height: var(--line-height-loose);
   color: var(--color-fg-muted);
@@ -253,14 +253,14 @@
 
 .field-grid h3 {
   margin: 60px 0 18px;
-  font-size: 1rem;
+  font-size: var(--font-size-md);
   letter-spacing: var(--letter-spacing-widest);
 }
 
 .field-grid p {
   max-width: 290px;
   margin: 0;
-  font-size: 0.77rem;
+  font-size: var(--font-size-xs);
   line-height: var(--line-height-loose);
   color: var(--color-fg-muted);
 }
@@ -274,7 +274,7 @@
   position: absolute;
   right: 28px;
   bottom: 25px;
-  font-size: 1.25rem;
+  font-size: var(--font-size-lg);
   font-style: normal;
 }
 
@@ -303,7 +303,7 @@
 
   .hero h1 {
     grid-row: 1 / span 2;
-    font-size: clamp(3.3rem, 6.2vw, 7.6rem);
+    font-size: clamp(var(--font-size-4xl), 6.2vw, 7.6rem);
   }
 
   .hero h1 span:nth-child(2) {
@@ -336,12 +336,12 @@
   }
 
   .section-number {
-    font-size: clamp(3.5rem, 6.5vw, 6.6rem);
+    font-size: clamp(var(--font-size-5xl), 6.5vw, var(--font-size-7xl));
   }
 
   .section-heading h2,
   .field-notes h2 {
-    font-size: clamp(2.15rem, 4vw, 4.5rem);
+    font-size: clamp(var(--font-size-3xl), 4vw, var(--font-size-5xl));
   }
 
   .section-note {

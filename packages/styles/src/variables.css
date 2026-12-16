@@ -54,6 +54,8 @@
   --font-size-3xl: var(--size-32);
   --font-size-4xl: var(--size-48);
   --font-size-5xl: var(--size-64);
+  --font-size-6xl: var(--size-80);
+  --font-size-7xl: var(--size-96);
 
   --font-weight-light: 300;
   --font-weight-normal: 400;

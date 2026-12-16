@@ -59,6 +59,7 @@ export default {
         },
         'declaration-property-value-allowed-list': {
           '/^border-.*radius$/': ['0', /^var\(/],
+          'font-size': ['inherit', /\bvar\(/],
           'font-weight': ['inherit', /^var\(/],
           'letter-spacing': ['inherit', /^var\(/],
           'line-height': ['inherit', /^var\(/],

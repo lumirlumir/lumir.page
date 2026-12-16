@@ -41,7 +41,7 @@
     & > div.name-en {
       grid-area: 1 / 2 / 2 / 3;
       font-family: var(--font-stack-serif);
-      font-size: 0.8rem;
+      font-size: var(--font-size-xs);
       font-weight: var(--font-weight-semibold);
       letter-spacing: var(--letter-spacing-tight);
     }
