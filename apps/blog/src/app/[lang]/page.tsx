@@ -170,89 +170,95 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
   );
 
   return (
-    <div className={styles.home} data-page="home">
-      <section className={styles.hero} aria-labelledby="home-hero-title">
-        <div className={styles['hero-rail']}>
-          <p>LUMIR'S DEV JOURNAL — ISSUE 08</p>
-          <span>{joinWithMiddleDot('SEOUL', '2026')}</span>
-        </div>
+    <main>
+      <article>
+        <div className={styles.home} data-page="home">
+          <section className={styles.hero} aria-labelledby="home-hero-title">
+            <div className={styles['hero-rail']}>
+              <p>LUMIR'S DEV JOURNAL — ISSUE 08</p>
+              <span>{joinWithMiddleDot('SEOUL', '2026')}</span>
+            </div>
 
-        <div className={styles['hero-grid']}>
-          <p className={styles['hero-kicker']}>CODE, SYSTEMS &amp; THE HUMAN BETWEEN</p>
-          <h1 id="home-hero-title">
-            {copy.hero.title.map(line => (
-              <span key={line}>{line}</span>
-            ))}
-          </h1>
-          <div className={styles['hero-aside']}>
-            <p>{copy.hero.description}</p>
-            <span>{copy.hero.note}</span>
-          </div>
-          <a className={styles['text-link']} href="#series">
-            {copy.hero.callToAction}
-            <span aria-hidden="true">↘</span>
-          </a>
-        </div>
-
-        <div className={styles['hero-folio']}>
-          <span>VOL. VIII</span>
-          <span>EDITORIAL NOTES ON SOFTWARE</span>
-          <span>PAGE 001</span>
-        </div>
-      </section>
-
-      {postSections.map(({ id, eyebrow }, sectionIndex) => {
-        const { title, description } = copy.sections[id];
-        const start = sectionIndex * 3;
-        const sectionPosts = posts.slice(start, start + 3);
-
-        return (
-          <section
-            key={id}
-            className={styles['post-section']}
-            id={id}
-            aria-labelledby={`${id}-heading`}
-          >
-            <header className={styles['section-heading']}>
-              <span className={styles['section-number']}>
-                {formatPosition(sectionIndex + 1)}
-              </span>
-              <div>
-                <p>{eyebrow}</p>
-                <h2 id={`${id}-heading`}>{title}</h2>
+            <div className={styles['hero-grid']}>
+              <p className={styles['hero-kicker']}>
+                CODE, SYSTEMS &amp; THE HUMAN BETWEEN
+              </p>
+              <h1 id="home-hero-title">
+                {copy.hero.title.map(line => (
+                  <span key={line}>{line}</span>
+                ))}
+              </h1>
+              <div className={styles['hero-aside']}>
+                <p>{copy.hero.description}</p>
+                <span>{copy.hero.note}</span>
               </div>
-              <p className={styles['section-note']}>{description}</p>
+              <a className={styles['text-link']} href="#series">
+                {copy.hero.callToAction}
+                <span aria-hidden="true">↘</span>
+              </a>
+            </div>
+
+            <div className={styles['hero-folio']}>
+              <span>VOL. VIII</span>
+              <span>EDITORIAL NOTES ON SOFTWARE</span>
+              <span>PAGE 001</span>
+            </div>
+          </section>
+
+          {postSections.map(({ id, eyebrow }, sectionIndex) => {
+            const { title, description } = copy.sections[id];
+            const start = sectionIndex * 3;
+            const sectionPosts = posts.slice(start, start + 3);
+
+            return (
+              <section
+                key={id}
+                className={styles['post-section']}
+                id={id}
+                aria-labelledby={`${id}-heading`}
+              >
+                <header className={styles['section-heading']}>
+                  <span className={styles['section-number']}>
+                    {formatPosition(sectionIndex + 1)}
+                  </span>
+                  <div>
+                    <p>{eyebrow}</p>
+                    <h2 id={`${id}-heading`}>{title}</h2>
+                  </div>
+                  <p className={styles['section-note']}>{description}</p>
+                </header>
+                <div className={styles[`${id}-grid`]}>
+                  {sectionPosts.map(post => (
+                    <PostCard key={post.id} vMarkdownFileMeta={post} />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
+
+          <section
+            className={styles['field-notes']}
+            id="field-notes"
+            aria-labelledby="field-notes-heading"
+          >
+            <header>
+              <p>FIELD NOTES / 2026</p>
+              <h2 id="field-notes-heading">{copy.fieldNotes.title}</h2>
+              <span>{copy.fieldNotes.description}</span>
             </header>
-            <div className={styles[`${id}-grid`]}>
-              {sectionPosts.map(post => (
-                <PostCard key={post.id} vMarkdownFileMeta={post} />
+            <div className={styles['field-grid']}>
+              {copy.fieldNotes.items.map((item, index) => (
+                <Link href={`/${lang}/categories/${item.category}`} key={item.title}>
+                  <span>{formatPosition(index + 1)}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <i aria-hidden="true">↗</i>
+                </Link>
               ))}
             </div>
           </section>
-        );
-      })}
-
-      <section
-        className={styles['field-notes']}
-        id="field-notes"
-        aria-labelledby="field-notes-heading"
-      >
-        <header>
-          <p>FIELD NOTES / 2026</p>
-          <h2 id="field-notes-heading">{copy.fieldNotes.title}</h2>
-          <span>{copy.fieldNotes.description}</span>
-        </header>
-        <div className={styles['field-grid']}>
-          {copy.fieldNotes.items.map((item, index) => (
-            <Link href={`/${lang}/categories/${item.category}`} key={item.title}>
-              <span>{formatPosition(index + 1)}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-              <i aria-hidden="true">↗</i>
-            </Link>
-          ))}
         </div>
-      </section>
-    </div>
+      </article>
+    </main>
   );
 }
