@@ -13,7 +13,7 @@
   list-style: none;
 
   & > li:not(:last-child) {
-    border-bottom: var(--border-default);
+    border-bottom: var(--border-single);
   }
 
   & > li > a {
@@ -64,7 +64,7 @@
         height: 22px;
         font-family: var(--font-stack-monospace);
         font-size: var(--font-size-xs);
-        border: var(--border-default);
+        border: var(--border-single);
         border-radius: var(--border-radius-circle);
       }
 

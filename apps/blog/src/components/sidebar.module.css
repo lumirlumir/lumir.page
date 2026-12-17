@@ -4,6 +4,7 @@
   box-sizing: border-box;
   max-height: 100dvh;
   padding: var(--spacing-static-lg) var(--spacing-static-sm);
+  overflow: hidden scroll;
 
   > p {
     display: flex;
@@ -18,7 +19,7 @@
     color: var(--color-fg-muted);
     text-transform: uppercase;
     letter-spacing: var(--letter-spacing-widest);
-    border-bottom: var(--border-default);
+    border-bottom: var(--border-single);
 
     svg {
       display: block;

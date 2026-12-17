@@ -13,7 +13,7 @@
   cursor: pointer;
   user-select: none;
   background: transparent;
-  border: var(--border-default);
+  border: var(--border-single);
   border-radius: var(--border-radius-pill);
   transition:
     color var(--duration-fast) ease,
@@ -83,7 +83,7 @@
   padding: 0;
   color: var(--color-fg-default);
   background-color: var(--color-bg-inset);
-  border: var(--border-default);
+  border: var(--border-single);
   border-radius: var(--border-radius-md);
 
   &::backdrop {
@@ -117,7 +117,7 @@
     gap: var(--spacing-static-sm);
     align-items: center;
     padding: var(--spacing-static-md);
-    border-bottom: var(--border-default);
+    border-bottom: var(--border-single);
 
     & > button {
       padding: var(--spacing-static-sm) var(--spacing-static-xs);
@@ -180,7 +180,7 @@
       font-size: var(--font-size-xs);
       color: var(--color-fg-muted);
       background-color: var(--color-bg-default);
-      border-top: var(--border-default);
+      border-top: var(--border-single);
     }
 
     /* stylelint-disable-next-line no-descending-specificity --
@@ -196,6 +196,7 @@
   & > div > div:first-child + div {
     min-height: 0;
     padding: var(--spacing-static-md);
+    overflow: hidden scroll;
 
     & > section:has(> h3) {
       display: flex;
@@ -225,7 +226,7 @@
           display: flex;
           padding: var(--spacing-static-md);
           background-color: var(--color-bg-default);
-          border: var(--border-default);
+          border: var(--border-single);
           border-radius: var(--border-radius-md);
 
           &[data-active='true'] {
@@ -269,7 +270,7 @@
                 padding: var(--spacing-static-2xs) var(--spacing-static-xs);
                 font-size: var(--font-size-xs);
                 color: var(--color-fg-muted);
-                border: var(--border-default);
+                border: var(--border-single);
                 border-radius: var(--border-radius-md);
               }
             }

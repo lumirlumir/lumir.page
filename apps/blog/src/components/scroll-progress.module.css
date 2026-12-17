@@ -4,7 +4,7 @@
   left: 0;
   z-index: 500;
   width: 100%;
-  height: var(--size-scroll-progress-height);
+  height: var(--dimension-scroll-progress-height);
   background-color: var(--color-bg-muted);
 }
 

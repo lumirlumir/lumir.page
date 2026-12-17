@@ -92,7 +92,7 @@
     font-family: var(--font-stack-monospace);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
-    border-top: var(--border-default);
+    border-top: var(--border-single);
 
     > dl {
       display: flex;

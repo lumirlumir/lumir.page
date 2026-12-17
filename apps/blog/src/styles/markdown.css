@@ -29,7 +29,7 @@
     padding: 0 var(--spacing-relative-md);
     margin: 0;
     color: var(--color-fg-muted);
-    border-left: 0.25em solid var(--color-border-default);
+    border-left: var(--dimension-border-width-lg) solid var(--color-border-default);
   }
 
   :is(code, pre) {
@@ -64,7 +64,7 @@
     margin-bottom: var(--spacing-static-md);
     line-height: var(--line-height-tight);
     scroll-margin-top: calc(
-      var(--size-header-height) + var(--spacing-static-md)
+      var(--dimension-header-height) + var(--spacing-static-sm)
     ); /* Keep linked headings visible below the sticky header. */
 
     code {
@@ -96,7 +96,7 @@
 
   :is(h1, h2) {
     padding-bottom: var(--spacing-relative-xs);
-    border-bottom: 1px solid var(--color-border-muted);
+    border-bottom: var(--border-single);
   }
 
   h1 {
@@ -127,7 +127,7 @@
 
   hr {
     margin: var(--spacing-static-lg) 0;
-    border: 1px solid var(--color-border-muted);
+    border: var(--border-single);
   }
 
   img {
@@ -146,7 +146,7 @@
     vertical-align: middle;
     color: var(--color-fg-default);
     background-color: var(--color-bg-muted);
-    border: var(--border-default);
+    border: var(--border-single);
     border-radius: var(--border-radius-md);
     box-shadow: inset 0 -1px 0 var(--color-border-default);
   }
@@ -189,7 +189,7 @@
 
     :is(th, td) {
       padding: var(--spacing-static-xs) var(--spacing-static-sm);
-      border: var(--border-default);
+      border: var(--border-single);
     }
 
     tr {
@@ -261,7 +261,7 @@
           left: calc(-1 * var(--size-24));
           pointer-events: none;
           content: '';
-          border: 2px solid var(--color-fg-accent);
+          border: var(--dimension-border-width-md) solid var(--color-fg-accent);
           border-radius: var(--border-radius-md);
         }
       }
@@ -281,7 +281,7 @@
   .markdown-alert {
     padding: var(--spacing-static-sm) var(--spacing-static-md);
     margin-bottom: var(--spacing-static-md);
-    border-left: 0.25em solid var(--color-border-default);
+    border-left: var(--dimension-border-width-lg) solid var(--color-border-default);
 
     .markdown-alert-title {
       display: flex;
@@ -343,7 +343,7 @@
   .rehype-github-color {
     display: inline-block;
     margin-left: var(--spacing-static-xs);
-    border: var(--border-default);
+    border: var(--border-single);
     border-radius: var(--border-radius-circle);
   }
 

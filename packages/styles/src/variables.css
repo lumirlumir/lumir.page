@@ -28,6 +28,7 @@
   --size-80: 5rem;
   --size-96: 6rem;
   --size-112: 7rem;
+  --size-128: 8rem;
 
   /* border */
   --border-radius-md: var(--size-6);

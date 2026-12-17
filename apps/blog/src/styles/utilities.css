@@ -9,21 +9,24 @@
   }
 }
 
-.custom-scrollbar-y {
-  overflow: hidden scroll;
-
+.custom-scrollbar {
   &::-webkit-scrollbar {
-    width: calc(var(--border-width-default) * 2);
+    width: var(--dimension-border-width-md);
+    height: var(--dimension-border-width-md);
   }
 
   &::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-muted);
+  }
+
+  &::-webkit-scrollbar-thumb:hover,
+  &::-webkit-scrollbar-thumb:active {
     background-color: var(--color-border-default);
-    border-radius: var(--border-radius-md);
   }
 
   /* Fallback for browsers that don't support `::-webkit-scrollbar` (e.g. Firefox). */
   @supports not selector(::-webkit-scrollbar) {
-    scrollbar-color: var(--color-border-default) transparent;
+    scrollbar-color: var(--color-border-muted) transparent;
     scrollbar-width: thin;
   }
 }

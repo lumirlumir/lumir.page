@@ -1,4 +1,5 @@
 .html {
+  overflow: hidden scroll;
   scroll-behavior: smooth;
   color: var(--color-fg-default);
   background-color: var(--color-bg-inset);
@@ -16,7 +17,6 @@
   align-self: start;
   color: var(--color-fg-default);
   background-color: var(--color-bg-default);
-  border-color: var(--color-border-default);
   border-radius: 0;
 
   @media (width >= 1280px) {
@@ -36,7 +36,7 @@
     padding: 0;
     margin: 0;
     list-style: none;
-    border-inline-start: var(--border-default);
+    border-inline-start: var(--border-single);
   }
 
   & li > :is(a, button) {
@@ -55,14 +55,14 @@
 
 .body {
   display: grid;
-  grid-template-rows: var(--size-header-height) 1fr auto;
+  grid-template-rows: var(--dimension-header-height) 1fr auto;
   grid-template-columns: minmax(0, 1fr);
   width: min(calc(100% - 2 * var(--spacing-fluid-sm)), 1540px);
   min-height: calc(100vh - 2 * var(--spacing-fluid-sm));
   margin: var(--spacing-fluid-sm) auto;
   font-family: var(--font-stack-serif);
   background-color: var(--color-bg-inset);
-  border: var(--border-default);
+  border: var(--border-single);
 
   & :where(:focus-visible) {
     outline: 2px solid var(--color-fg-accent);
@@ -72,17 +72,17 @@
   & > header {
     display: grid;
     grid-area: 1 / 1 / 2 / -1;
-    grid-template-rows: 74px 1fr;
+    grid-template-rows: var(--dimension-header-primary-height) 1fr;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 var(--spacing-static-sm);
     padding: 0 var(--spacing-static-md);
     background-color: color-mix(in srgb, var(--color-bg-inset) 96%, transparent);
-    border-bottom: 3px double var(--color-fg-muted);
+    border-bottom: var(--border-double);
 
     > nav {
       grid-area: 2 / 1 / 3 / -1;
       margin: 0 calc(-1 * var(--spacing-static-sm));
-      border-top: var(--border-default);
+      border-top: var(--border-single);
     }
 
     > div:last-child {
@@ -126,7 +126,7 @@
 
     @media (width < 1280px) {
       z-index: 3;
-      width: var(--size-sidebar-width);
+      width: var(--dimension-sidebar-width);
       contain: size;
       overflow: clip;
       pointer-events: none;
@@ -134,7 +134,7 @@
       > nav {
         height: 100%;
         pointer-events: auto;
-        border-right: var(--border-default);
+        border-right: var(--border-single);
         transform: translateX(-100%);
         transition: transform var(--duration-normal) ease;
       }
@@ -176,9 +176,9 @@
 
   @media (width >= 768px) {
     grid-template-columns:
-      var(--size-sidebar-width)
+      var(--dimension-sidebar-width)
       minmax(0, 1fr)
-      [nav] var(--size-sidebar-width);
+      [nav] var(--dimension-sidebar-width);
 
     &:has(> .nav > nav) {
       > main {
@@ -196,9 +196,9 @@
   @media (width >= 1280px) {
     grid-template-columns:
       minmax(0, 1fr)
-      var(--size-sidebar-width)
+      var(--dimension-sidebar-width)
       minmax(0, 980px)
-      [nav] var(--size-sidebar-width)
+      [nav] var(--dimension-sidebar-width)
       minmax(0, 1fr);
 
     & > aside:first-of-type {

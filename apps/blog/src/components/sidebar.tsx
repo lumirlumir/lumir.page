@@ -31,7 +31,7 @@ interface SidebarProps {
 
 export function Sidebar({ title, icon, children }: PropsWithChildren<SidebarProps>) {
   return (
-    <nav className={cn(styles.sidebar, 'custom-scrollbar-y')} aria-label={title}>
+    <nav className={cn(styles.sidebar, 'custom-scrollbar')} aria-label={title}>
       <p>
         {title}
         <span aria-hidden="true">{icon}</span>

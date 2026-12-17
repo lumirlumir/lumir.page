@@ -1,4 +1,4 @@
 .section {
-  max-width: var(--size-prose-max-width);
+  max-width: var(--dimension-prose-max-width);
   margin: var(--spacing-static-xl) auto 0;
 }

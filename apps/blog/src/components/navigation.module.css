@@ -1,56 +1,52 @@
 .navigation {
-  min-width: 0;
+  display: flex;
 
   > ul {
     display: flex;
     padding: 0;
-    margin: 0;
-    overflow-x: auto;
+    margin: auto;
+    overflow: auto hidden;
     white-space: nowrap;
-    scrollbar-width: none;
-  }
 
-  li {
-    display: flex;
-    align-items: center;
-  }
+    > li {
+      display: flex;
+      align-items: center;
 
-  li:not(:last-child)::after {
-    color: var(--color-fg-muted);
-    content: '|' / '';
-  }
+      > a {
+        position: relative;
+        padding: var(--spacing-static-sm) var(--spacing-fluid-sm);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: var(--letter-spacing-wider);
 
-  a {
-    position: relative;
-    padding: var(--spacing-static-sm) var(--spacing-fluid-sm);
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: var(--letter-spacing-wider);
+        &:lang(ko) {
+          font-size: var(--font-size-lg);
+        }
 
-    &:lang(ko) {
-      font-size: var(--font-size-lg);
+        &:lang(en) {
+          font-size: var(--font-size-md);
+        }
+
+        &::after {
+          position: absolute;
+          inset: auto var(--spacing-fluid-sm) var(--spacing-static-2xs);
+          height: var(--dimension-border-width-sm);
+          content: '';
+          background-color: currentcolor;
+          transform: scaleX(0);
+          transform-origin: calc(100% - var(--underline-origin, 0%));
+          transition: transform var(--duration-normal);
+        }
+
+        &:is(:hover, :focus-visible)::after {
+          transform: scaleX(1);
+          transform-origin: var(--underline-origin, 0%);
+        }
+      }
+
+      &:not(:first-child)::before {
+        color: var(--color-fg-muted);
+        content: '|' / '';
+      }
     }
-
-    &::after {
-      position: absolute;
-      inset: auto var(--spacing-fluid-sm) var(--spacing-static-xs);
-      height: var(--border-width-default);
-      content: '';
-      background-color: currentcolor;
-      transform: scaleX(0);
-      transform-origin: calc(100% - var(--underline-origin, 0%));
-      transition: transform var(--duration-normal) ease;
-    }
-
-    &:is(:hover, :focus-visible)::after {
-      transform: scaleX(1);
-      transform-origin: var(--underline-origin, 0%);
-    }
-  }
-
-  @media (width >= 1280px) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
 }

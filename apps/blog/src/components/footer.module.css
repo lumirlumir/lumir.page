@@ -4,7 +4,7 @@
   gap: var(--spacing-fluid-md);
   align-items: center;
   padding: var(--spacing-static-xl) var(--spacing-fluid-md) var(--spacing-static-lg);
-  border-top: 3px double var(--color-fg-muted);
+  border-top: var(--border-double);
 
   > a {
     display: flex;
@@ -41,7 +41,7 @@
     justify-items: start;
     padding-top: var(--spacing-static-md);
     color: var(--color-fg-muted);
-    border-top: var(--border-default);
+    border-top: var(--border-single);
   }
 
   button {

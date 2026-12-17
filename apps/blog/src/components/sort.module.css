@@ -1,7 +1,7 @@
 .sort {
   hr {
     border: 0;
-    border-block-start: var(--border-default);
+    border-block-start: var(--border-single);
   }
 
   button {

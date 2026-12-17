@@ -75,7 +75,7 @@ export default async function RootLayout({
     // Use `suppressHydrationWarning` because `ThemeScript` may change the initial `data-theme`.
     // https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors
     <html
-      className={`${styles.html} custom-scrollbar-y`}
+      className={`${styles.html} custom-scrollbar`}
       data-scroll-behavior="smooth"
       lang={lang}
       suppressHydrationWarning

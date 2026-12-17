@@ -7,7 +7,7 @@
   gap: var(--spacing-static-md);
   padding-bottom: var(--spacing-static-lg);
   margin-bottom: var(--spacing-static-lg);
-  border-bottom: 3px double var(--color-fg-muted);
+  border-bottom: var(--border-double);
 
   & > p:not(.description) {
     margin: 0;
@@ -51,7 +51,7 @@
 .rail {
   padding-bottom: var(--spacing-rail-bottom);
   line-height: var(--line-height-normal);
-  border-bottom: var(--border-default);
+  border-bottom: var(--border-single);
 }
 
 .description {
@@ -66,7 +66,7 @@
   gap: var(--spacing-static-sm);
   padding-top: var(--spacing-static-md);
   margin-top: var(--spacing-static-xs);
-  border-top: var(--border-default);
+  border-top: var(--border-single);
 
   & > :nth-child(2) {
     text-align: center;

@@ -8,7 +8,7 @@
   font-weight: var(--font-weight-semibold);
   color: var(--color-fg-muted);
   letter-spacing: var(--letter-spacing-wider);
-  border: var(--border-default);
+  border: var(--border-single);
   border-radius: var(--border-radius-pill);
 
   &:lang(en) {

@@ -53,8 +53,17 @@ export function Navigation({ lang }: PropsWithLang) {
     <nav
       className={styles.navigation}
       aria-label={dictionary[lang].ariaLabel.toUpperCase()}
+      ref={nav => {
+        if (!nav) return;
+
+        nav.onwheel = event => {
+          if (event.ctrlKey || !event.deltaY) return;
+          event.preventDefault();
+          nav.firstElementChild?.scrollBy({ left: event.deltaY });
+        };
+      }}
     >
-      <ul>
+      <ul className="custom-scrollbar">
         {navKeys.map(key => {
           const { name, pathname } = navMeta[key];
 

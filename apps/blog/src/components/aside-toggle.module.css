@@ -1,6 +1,6 @@
 .button {
   position: fixed;
-  top: var(--size-header-height);
+  top: var(--dimension-header-height);
   z-index: 1;
   display: flex;
   align-items: center;
@@ -12,14 +12,14 @@
   cursor: pointer;
   background-color: var(--color-bg-inset);
   border: 0;
-  border-right: var(--border-default);
-  border-bottom: var(--border-default);
+  border-right: var(--border-single);
+  border-bottom: var(--border-single);
   border-bottom-right-radius: var(--border-radius-md);
   transform: translateX(0);
   transition: transform var(--duration-slow) ease-in-out;
 
   &.visible {
-    transform: translateX(var(--size-sidebar-width));
+    transform: translateX(var(--dimension-sidebar-width));
   }
 
   & > svg {
@@ -30,6 +30,6 @@
 
   @media (width >= 1280px) {
     opacity: 0;
-    transform: translateX(var(--size-sidebar-width));
+    transform: translateX(var(--dimension-sidebar-width));
   }
 }

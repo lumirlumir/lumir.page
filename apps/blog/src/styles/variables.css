@@ -1,14 +1,27 @@
 :root {
   /* list */
   --animation-shake: shake var(--duration-slower) ease-in-out;
-  --border-width-default: 1px;
-  --border-default: var(--border-width-default) solid var(--color-border-default);
 
-  /* size */
-  --size-prose-max-width: 760px;
-  --size-sidebar-width: 256px;
-  --size-header-height: 124px;
-  --size-scroll-progress-height: var(--size-2);
+  /* border */
+  --border-single: var(--dimension-border-width-sm) solid var(--color-border-muted);
+  --border-double: var(--dimension-border-width-lg) double var(--color-border-default);
+
+  /* dimension */
+  --dimension-border-width-sm: calc(0.5 * var(--size-2));
+  --dimension-border-width-md: var(--size-2);
+  --dimension-border-width-lg: var(--size-4);
+  --dimension-header-primary-height: calc(
+    var(--size-80) + clamp(0px, (1280px - 100vw) / 10, var(--size-10))
+  );
+  --dimension-header-secondary-height: calc(
+    var(--size-48) + clamp(0px, (1280px - 100vw) / 10, var(--size-10))
+  );
+  --dimension-header-height: calc(
+    var(--dimension-header-primary-height) + var(--dimension-header-secondary-height)
+  );
+  --dimension-prose-max-width: 760px;
+  --dimension-sidebar-width: calc(2 * var(--size-128));
+  --dimension-scroll-progress-height: var(--size-2);
 
   /* spacing */
   --spacing-rail-bottom: var(--spacing-static-sm);
@@ -36,8 +49,8 @@ html[data-theme='dark'] {
   --color-bg-default: #181915;
   --color-bg-muted: #20211d;
   --color-bg-neutral-muted: rgb(from var(--color-fg-default) r g b / 7%);
-  --color-border-default: rgb(from var(--color-fg-default) r g b / 30%);
-  --color-border-muted: rgb(from var(--color-fg-default) r g b / 20%);
+  --color-border-default: rgb(from var(--color-fg-default) r g b / 65%);
+  --color-border-muted: rgb(from var(--color-fg-default) r g b / 30%);
   --color-syntax-comment: #9198a1;
   --color-syntax-constant: #79c0ff;
   --color-syntax-constant-other-reference-link: #a5d6ff;
@@ -84,8 +97,8 @@ html[data-theme='light'] {
   --color-bg-default: #f8f5ef;
   --color-bg-muted: #e9e3d9;
   --color-bg-neutral-muted: rgb(from var(--color-fg-default) r g b / 6%);
-  --color-border-default: rgb(from var(--color-fg-default) r g b / 35%);
-  --color-border-muted: rgb(from var(--color-fg-default) r g b / 18%);
+  --color-border-default: rgb(from var(--color-fg-default) r g b / 75%);
+  --color-border-muted: rgb(from var(--color-fg-default) r g b / 45%);
   --color-syntax-comment: #59636e;
   --color-syntax-constant: #0550ae;
   --color-syntax-constant-other-reference-link: #0a3069;

@@ -14,6 +14,7 @@ export default {
   rules: {
     'custom-property-empty-line-before': null,
     'import-notation': 'string',
+    'length-zero-no-unit': true,
     'property-no-unknown': [
       true,
       {
@@ -64,6 +65,18 @@ export default {
           'line-height': [/^--line-height-/],
         },
         'declaration-property-value-allowed-list': {
+          '/^border(?:-(?:top|right|bottom|left|(?:block|inline)(?:-start|-end)?))?$/': [
+            '0',
+            'none',
+            'var(--border-single)',
+            'var(--border-double)',
+            /^var\(--dimension-border-width-(?:sm|md|lg)\)\s+solid\s+var\(--color-[\w-]+\)$/,
+            /^var\(--dimension-border-width-lg\)\s+double\s+var\(--color-[\w-]+\)$/,
+            // The spinner inherits its foreground color.
+            'var(--dimension-border-width-md) solid',
+          ],
+          '/^border(?:-(?:top|right|bottom|left|(?:block|inline)(?:-start|-end)?))?-width$/':
+            [/^(?:(?:0|var\(--dimension-border-width-(?:sm|md|lg)\))(?:\s+|$)){1,4}$/],
           '/^(?:margin|padding|(?:row-|column-)?gap$)/': [
             // Allow integer multiples of a single token, including negative offsets.
             /^(?:(?:0|auto|var\(--[\w-]+\)|calc\(\s*[+-]?\d+\s*\*\s*var\(--[\w-]+\)\s*\))(?:\s+|$))+$/,
@@ -80,6 +93,11 @@ export default {
           'line-height': ['inherit', /^var\(/],
         },
         'declaration-property-value-disallowed-list': {
+          // Use --border-single and --border-double for these exact combinations.
+          '/^border(?:-(?:top|right|bottom|left|(?:block|inline)(?:-start|-end)?))?$/': [
+            /^var\(--dimension-border-width-sm\)\s+solid\s+var\(--color-border-muted\)$/,
+            /^var\(--dimension-border-width-lg\)\s+double\s+var\(--color-border-default\)$/,
+          ],
           '/^transition(?:-property)?$/': [/\ball\b/i],
           // Custom property declarations have no <time> syntax for Stylelint to check.
           '/^--(?:animation|transition)-/': [/(?:^|[\s,(])[+-]?(?:\d*\.)?\d+m?s\b/i],

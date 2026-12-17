@@ -6,7 +6,7 @@
   display: grid;
   gap: var(--spacing-static-md);
   padding-bottom: var(--spacing-static-lg);
-  border-bottom: 3px double var(--color-fg-muted);
+  border-bottom: var(--border-double);
 
   & > a {
     width: fit-content;
@@ -42,7 +42,7 @@
     gap: var(--spacing-static-sm);
     padding-top: var(--spacing-static-md);
     margin: var(--spacing-static-xs) 0 0;
-    border-top: var(--border-default);
+    border-top: var(--border-single);
 
     & div {
       min-width: 0;
@@ -72,7 +72,7 @@
   line-height: var(--line-height-normal);
   color: var(--color-fg-muted);
   letter-spacing: var(--letter-spacing-widest);
-  border-bottom: var(--border-default);
+  border-bottom: var(--border-single);
 }
 
 .lead {
@@ -97,7 +97,7 @@
 }
 
 .prose {
-  max-width: var(--size-prose-max-width);
+  max-width: var(--dimension-prose-max-width);
   margin: 0 auto;
 }
 

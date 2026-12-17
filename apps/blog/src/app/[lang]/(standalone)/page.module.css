@@ -24,7 +24,7 @@
 
 .hero-rail {
   padding-bottom: var(--spacing-static-md);
-  border-bottom: 1px solid var(--color-fg-muted);
+  border-bottom: var(--dimension-border-width-sm) solid var(--color-fg-muted);
 }
 
 .hero-rail p {
@@ -78,8 +78,8 @@
   align-self: end;
   padding: var(--spacing-static-md) 0;
   margin-top: var(--spacing-static-lg);
-  border-top: var(--border-default);
-  border-bottom: var(--border-default);
+  border-top: var(--border-single);
+  border-bottom: var(--border-single);
 }
 
 .hero-aside p {
@@ -105,7 +105,7 @@
   font-size: var(--font-size-xs);
   color: inherit;
   text-decoration: none;
-  border-bottom: 1px solid var(--color-fg-default);
+  border-bottom: var(--dimension-border-width-sm) solid var(--color-fg-default);
 }
 
 .text-link span {
@@ -121,7 +121,7 @@
 
 .hero-folio {
   padding-top: var(--spacing-static-md);
-  border-top: 3px double var(--color-fg-muted);
+  border-top: var(--border-double);
 }
 
 .hero-folio span:nth-child(2) {
@@ -131,8 +131,8 @@
 .post-section,
 .field-notes {
   padding: var(--spacing-static-2xl) var(--spacing-static-md);
-  scroll-margin-top: var(--size-header-height);
-  border-top: 1px solid var(--color-fg-muted);
+  scroll-margin-top: var(--dimension-header-height);
+  border-top: var(--dimension-border-width-sm) solid var(--color-fg-muted);
 }
 
 .section-heading {
@@ -142,7 +142,7 @@
   align-items: end;
   padding-bottom: var(--spacing-static-md);
   margin-bottom: var(--spacing-static-xl);
-  border-bottom: 3px double var(--color-fg-muted);
+  border-bottom: var(--border-double);
 }
 
 .section-number {
@@ -196,7 +196,7 @@
   gap: var(--spacing-static-md);
   align-items: end;
   padding-bottom: var(--spacing-static-lg);
-  border-bottom: 3px double var(--color-fg-muted);
+  border-bottom: var(--border-double);
 }
 
 .field-notes > header > p {
@@ -222,9 +222,9 @@
   padding: var(--spacing-static-lg);
   color: inherit;
   text-decoration: none;
-  border-right: var(--border-default);
-  border-bottom: var(--border-default);
-  border-left: var(--border-default);
+  border-right: var(--border-single);
+  border-bottom: var(--border-single);
+  border-left: var(--border-single);
   transition:
     color var(--duration-fast) ease,
     background var(--duration-fast) ease;
@@ -364,7 +364,7 @@
   }
 
   .field-grid a:last-child {
-    border-right: var(--border-default);
+    border-right: var(--border-single);
   }
 }
 
