@@ -1,5 +1,5 @@
 :root {
-  /* list */
+  /* animation */
   --animation-shake: shake var(--duration-slower) ease-in-out;
 
   /* border */

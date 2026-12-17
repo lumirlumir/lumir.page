@@ -11,7 +11,7 @@
   & > a {
     width: fit-content;
     font-family: var(--font-stack-monospace);
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-sm);
     color: var(--color-fg-accent);
     letter-spacing: var(--letter-spacing-widest);
     text-decoration: none;
@@ -68,7 +68,7 @@
   justify-content: space-between;
   padding-bottom: var(--spacing-rail-bottom);
   font-family: var(--font-stack-monospace);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   line-height: var(--line-height-normal);
   color: var(--color-fg-muted);
   letter-spacing: var(--letter-spacing-widest);

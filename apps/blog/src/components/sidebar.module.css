@@ -13,7 +13,7 @@
     padding-bottom: var(--spacing-rail-bottom);
     margin: 0 0 var(--spacing-static-md);
     font-family: var(--font-stack-monospace);
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-normal);
     color: var(--color-fg-muted);
