@@ -19,6 +19,7 @@
   --dimension-header-height: calc(
     var(--dimension-header-primary-height) + var(--dimension-header-secondary-height)
   );
+  --dimension-content-max-width: 980px;
   --dimension-prose-max-width: 760px;
   --dimension-sidebar-width: calc(2 * var(--size-128));
   --dimension-scroll-progress-height: var(--size-2);
