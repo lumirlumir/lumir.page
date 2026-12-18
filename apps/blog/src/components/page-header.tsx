@@ -22,8 +22,10 @@ interface PageHeaderProps {
   readonly rail: readonly [left: string, right: string];
   readonly kicker: ReactNode;
   readonly titlePrefix?: string;
+  /** Trusted HTML from local post or category data. */
   readonly title: string;
   readonly titleId?: string;
+  /** Trusted HTML from local post or category data. */
   readonly description: string;
   readonly metadata: readonly [
     left: MetadataItem,
@@ -47,16 +49,24 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <header className={styles['page-header']}>
-      <div>
+      <span>
         <span>{left}</span>
         <span>{right}</span>
-      </div>
-      {kicker && <div>{kicker}</div>}
-      <h1 id={titleId}>
-        {titlePrefix && <span>{titlePrefix}</span>}
-        {title}
-      </h1>
-      <p>{description}</p>
+      </span>
+      {kicker && <span>{kicker}</span>}
+      <h1
+        id={titleId}
+        className="markdown"
+        // eslint-disable-next-line react-x/dom-no-dangerously-set-innerhtml -- Title and prefix come from trusted local content.
+        dangerouslySetInnerHTML={{
+          __html: titlePrefix ? `<span>${titlePrefix}</span>${title}` : title,
+        }}
+      />
+      <div
+        className="markdown"
+        // eslint-disable-next-line react-x/dom-no-dangerously-set-innerhtml -- Description comes from trusted local content.
+        dangerouslySetInnerHTML={{ __html: description }}
+      />
       <dl>
         {metadata.map(({ label, value }) => (
           <div key={label}>

@@ -5,7 +5,7 @@
   margin-bottom: var(--spacing-static-lg);
   border-bottom: var(--border-double);
 
-  > div {
+  > span {
     font-family: var(--font-stack-monospace);
     font-size: var(--font-size-sm);
     letter-spacing: var(--letter-spacing-widest);
@@ -25,10 +25,9 @@
     }
   }
 
-  > :is(h1, p) {
+  > :is(h1, div) {
     margin: 0;
     word-break: keep-all;
-    text-wrap: balance;
     overflow-wrap: anywhere;
   }
 
@@ -37,6 +36,18 @@
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-tighter);
     letter-spacing: var(--letter-spacing-tighter);
+    text-wrap: balance;
+
+    code {
+      box-decoration-break: clone;
+      padding: var(--spacing-static-xs) var(--spacing-relative-xs);
+      /* stylelint-disable-next-line --
+      Font size is intentionally set to 0.8em for code inside h1 */
+      font-size: 0.8em;
+      line-height: var(--line-height-tight);
+      vertical-align: 0.125em;
+      letter-spacing: var(--letter-spacing-tight);
+    }
 
     > span {
       display: block;
@@ -46,7 +57,7 @@
     }
   }
 
-  > p {
+  > div {
     font-size: clamp(var(--font-size-md), 1.5vw, var(--font-size-lg));
     line-height: var(--line-height-normal);
     color: var(--color-fg-muted);
