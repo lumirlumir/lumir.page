@@ -7,8 +7,8 @@
     color: var(--color-fg-accent);
 
     &:focus-visible {
-      outline: 2px solid var(--color-fg-accent);
-      outline-offset: -2px;
+      outline: var(--dimension-border-width-md) solid var(--color-fg-accent);
+      outline-offset: calc(-1 * var(--spacing-static-2xs));
 
       &:not([class]) {
         outline-offset: 0;

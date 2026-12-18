@@ -53,7 +53,7 @@ export default {
         'declaration-no-important': true,
         'declaration-property-custom-property-allowed-list': {
           '/^(color|[a-z].*-color)$/': [/^--color-/],
-          '/^(?:margin|padding|(?:row-|column-)?gap$)/': [/^--spacing-/],
+          '/^(?:margin|padding|outline-offset$|(?:row-|column-)?gap$)/': [/^--spacing-/],
           '/^(?:animation|transition)-(?:duration|delay)$/': [/^--duration-/],
           animation: [/^--animation-/, /^--duration-/],
           transition: [/^--duration-/],
@@ -77,7 +77,7 @@ export default {
           ],
           '/^border(?:-(?:top|right|bottom|left|(?:block|inline)(?:-start|-end)?))?-width$/':
             [/^(?:(?:0|var\(--dimension-border-width-(?:sm|md|lg)\))(?:\s+|$)){1,4}$/],
-          '/^(?:margin|padding|(?:row-|column-)?gap$)/': [
+          '/^(?:margin|padding|outline-offset$|(?:row-|column-)?gap$)/': [
             // Allow integer multiples of a single token, including negative offsets.
             /^(?:(?:0|auto|var\(--[\w-]+\)|calc\(\s*[+-]?\d+\s*\*\s*var\(--[\w-]+\)\s*\))(?:\s+|$))+$/,
           ],
@@ -110,7 +110,9 @@ export default {
             ignoreValues: ['0', 'transparent', 'currentcolor'],
             ignoreProperties: {
               // Check each spacing value, including those in shorthands and calc().
-              'length-percentage': [/^(?!margin|padding|(?:row-|column-)?gap$)/],
+              'length-percentage': [
+                /^(?!margin|padding|outline-offset$|(?:row-|column-)?gap$)/,
+              ],
             },
           },
         ],

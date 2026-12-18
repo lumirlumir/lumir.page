@@ -26,6 +26,10 @@
           font-size: var(--font-size-md);
         }
 
+        &:focus-visible {
+          outline-offset: calc(-1 * var(--spacing-static-xs));
+        }
+
         &::after {
           position: absolute;
           inset: auto var(--spacing-fluid-sm) var(--spacing-static-2xs);
