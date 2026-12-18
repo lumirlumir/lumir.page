@@ -6,14 +6,14 @@
 // Import
 // --------------------------------------------------------------------------------
 
+import { PageHeader } from '@/components/page-header';
 import { PostCard } from '@/components/post-card';
 import { PostList } from '@/components/post-list';
 import { categoryMeta, type CategoryKey } from '@/data/category';
+import { frontmatterMeta } from '@/data/frontmatter';
 import type { LangKey, LangRecord } from '@/data/lang';
-import { joinWithMiddleDot } from '@/utils/join';
 import createMarkdownCollection from '@/utils/markdown-collection';
 import { markdownToTextSync } from '@/utils/markdown-to-text';
-import styles from './page.module.css';
 
 // --------------------------------------------------------------------------------
 // Helper
@@ -23,24 +23,42 @@ const markdownCollection = createMarkdownCollection();
 
 const dictionary = {
   ko: {
+    archive: '주제별 글 모음',
+    topic: '주제',
     title: '주제별 기록',
-    description: '하나의 기술을 여러 시선으로 읽고, 시행착오와 발견을 함께 모았습니다.',
+    description: '코드를 쓰며 무엇을 시도했고, 그 과정에서 무엇을 배웠는지 기록했습니다.',
     entries: '개의 글',
-    folio: '분류된 기술 노트',
+    readtime: '전체 읽는 시간',
+    minutes: (minutes: number) => `${minutes}분`,
+    first: '처음',
+    last: '최근',
   },
   en: {
+    archive: 'TOPIC ARCHIVE',
+    topic: 'TOPIC',
     title: 'Notes by subject',
-    description:
-      'A collected reading of one technology through its experiments, failures, and discoveries.',
-    entries: 'entries',
-    folio: 'CLASSIFIED TECHNICAL NOTES',
+    description: 'What I tried in code and what I learned.',
+    entries: 'ENTRIES',
+    readtime: 'TOTAL READING TIME',
+    minutes: (minutes: number) => `${minutes} min`,
+    first: 'FIRST',
+    last: 'LAST',
   },
-} as const satisfies LangRecord<{
-  title: string;
-  description: string;
-  entries: string;
-  folio: string;
-}>;
+} as const satisfies LangRecord<
+  Record<
+    | 'archive'
+    | 'topic'
+    | 'title'
+    | 'description'
+    | 'entries'
+    | 'readtime'
+    | 'first'
+    | 'last',
+    string
+  > & {
+    minutes: (minutes: number) => string;
+  }
+>;
 
 // --------------------------------------------------------------------------------
 // Named Export
@@ -79,32 +97,49 @@ export default async function Page({
   const lang = awaitedParams.lang as LangKey;
 
   const vMarkdownFileMetas = markdownCollection.byLangCategory[lang][category];
-  const copy = dictionary[lang];
+  const categories = markdownCollection.nonEmptyCategoryKeys[lang];
   const categoryName = categoryMeta[category].name;
 
-  return (
-    <div className={styles.category} data-page="category">
-      <header className={styles.masthead}>
-        <div className={styles.rail}>
-          <span>TOPIC ARCHIVE</span>
-          <span>
-            {String(vMarkdownFileMetas.length).padStart(2, '0')} {copy.entries}
-          </span>
-        </div>
-        <p>{categoryName.en} / INDEX</p>
-        <h1>
-          <span>{copy.title}</span>
-          <strong>{categoryName[lang]}</strong>
-        </h1>
-        <p className={styles.description}>{copy.description}</p>
-        <div className={styles.folio}>
-          <span>{joinWithMiddleDot('ARCHIVE', category.toUpperCase())}</span>
-          <span>{copy.folio}</span>
-          <span>{joinWithMiddleDot('SEOUL', '2026')}</span>
-        </div>
-      </header>
+  // Only non-empty categories are generated. `YYYY-MM-DD` dates sort chronologically.
+  let { created, updated } = vMarkdownFileMetas[0].data;
+  let totalReadtime = 0;
 
-      <section className={styles.collection} aria-label={categoryName[lang]}>
+  for (const { data, readtime } of vMarkdownFileMetas) {
+    if (data.created < created) created = data.created;
+    if (data.updated > updated) updated = data.updated;
+    totalReadtime += readtime;
+  }
+
+  return (
+    <>
+      <PageHeader
+        rail={[
+          dictionary[lang].archive,
+          `${String(vMarkdownFileMetas.length).padStart(2, '0')} ${dictionary[lang].entries}`,
+        ]}
+        kicker={`${dictionary[lang].topic} ${String(categories.indexOf(category) + 1).padStart(2, '0')} / ${String(categories.length).padStart(2, '0')}`}
+        titlePrefix={dictionary[lang].title}
+        title={categoryName[lang]}
+        description={dictionary[lang].description}
+        metadata={[
+          {
+            label: dictionary[lang].readtime,
+            value: dictionary[lang].minutes(totalReadtime),
+          },
+          {
+            label:
+              `${dictionary[lang].first} ${frontmatterMeta.created.name[lang]}`.toUpperCase(),
+            value: created,
+          },
+          {
+            label:
+              `${dictionary[lang].last} ${frontmatterMeta.updated.name[lang]}`.toUpperCase(),
+            value: updated,
+          },
+        ]}
+      />
+
+      <section aria-label={categoryName[lang]}>
         <PostList
           items={vMarkdownFileMetas.map(vMarkdownFileMeta => ({
             vMarkdownFileMeta: {
@@ -121,6 +156,6 @@ export default async function Page({
           lang={lang}
         />
       </section>
-    </div>
+    </>
   );
 }
