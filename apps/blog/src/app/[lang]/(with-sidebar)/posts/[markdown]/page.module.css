@@ -1,14 +1,3 @@
-.category {
-  svg {
-    margin-right: var(--spacing-static-xs);
-    vertical-align: middle;
-  }
-
-  > a {
-    white-space: nowrap;
-  }
-}
-
 .lead {
   margin: 0 0 var(--spacing-static-xl);
 

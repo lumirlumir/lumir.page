@@ -7,10 +7,9 @@
 // --------------------------------------------------------------------------------
 
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { PageHeader } from '@/components/page-header';
+import { PostCategories } from '@/components/post-categories';
 import { author } from '@/data/author';
-import { categoryMeta } from '@/data/category';
 import { frontmatterMeta } from '@/data/frontmatter';
 import type { LangKey, LangRecord } from '@/data/lang';
 import { joinWithMiddleDot } from '@/utils/join';
@@ -130,16 +129,7 @@ export default async function Page({ params }: PageProps<'/[lang]/posts/[markdow
           dictionary[lang].entry(year, position),
           joinWithMiddleDot(frontmatterMeta.authors.name[lang].toUpperCase(), ...authors),
         ]}
-        kicker={data.categories.map((category, index) => (
-          <span key={category} className={styles.category}>
-            <span aria-hidden="true">
-              {index === 0 ? frontmatterMeta.categories.icons : joinWithMiddleDot('', '')}
-            </span>
-            <Link href={`/${lang}/categories/${category}`}>
-              {categoryMeta[category].name[lang]}
-            </Link>
-          </span>
-        ))}
+        kicker={<PostCategories categories={data.categories} lang={lang} linked />}
         title={title}
         titleId={slug}
         description={description}

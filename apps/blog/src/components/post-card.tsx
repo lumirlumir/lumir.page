@@ -14,8 +14,8 @@ import 'server-only';
 
 import Link from 'next/link';
 import { cn } from '@lumir/utils';
+import { PostCategories } from '@/components/post-categories';
 import { author } from '@/data/author';
-import { categoryMeta } from '@/data/category';
 import { frontmatterDateKeys, frontmatterMeta } from '@/data/frontmatter';
 import type { LangRecord } from '@/data/lang';
 import type { VMarkdownFileMeta } from '@/data/v-markdown';
@@ -50,7 +50,6 @@ export async function PostCard({
     markdownToHtmlLite(data.description),
   ]);
   const authors = data.authors.map(authorId => author[authorId].name);
-  const categories = data.categories.map(category => categoryMeta[category].name[lang]);
 
   return (
     <Link className={cn(styles['post-card'], 'custom-hover-effect')} href={url}>
@@ -60,10 +59,7 @@ export async function PostCard({
       </span>
 
       <div>
-        <span>
-          <span aria-hidden="true">{frontmatterMeta.categories.icons}</span>
-          {joinWithMiddleDot(...categories)}
-        </span>
+        <PostCategories categories={data.categories} lang={lang} />
         <div
           className="markdown"
           role="heading"

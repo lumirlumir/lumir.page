@@ -77,11 +77,6 @@
     }
   }
 
-  > div > span svg {
-    margin-right: var(--spacing-static-xs);
-    vertical-align: middle;
-  }
-
   > div > footer {
     display: flex;
     flex-wrap: wrap;
