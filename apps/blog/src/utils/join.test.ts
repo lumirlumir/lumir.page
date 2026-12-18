@@ -23,8 +23,8 @@ describe('join', () => {
       assert.strictEqual(joinWithMiddleDot('lumir'), 'lumir');
     });
 
-    it('should separate values with a middle dot and one space on each side', () => {
-      assert.strictEqual(joinWithMiddleDot('HTML', 'CSS', 'JS'), 'HTML · CSS · JS');
+    it('should separate values with a middle dot without spaces', () => {
+      assert.strictEqual(joinWithMiddleDot('HTML', 'CSS', 'JS'), 'HTML·CSS·JS');
     });
   });
 });

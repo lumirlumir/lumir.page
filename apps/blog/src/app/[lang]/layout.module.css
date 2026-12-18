@@ -212,9 +212,5 @@
         grid-column: 3 / nav;
       }
     }
-
-    &:has([data-page='post']) > main > article {
-      max-width: 1236px;
-    }
   }
 }

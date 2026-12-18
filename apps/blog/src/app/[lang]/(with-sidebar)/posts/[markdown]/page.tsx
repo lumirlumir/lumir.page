@@ -8,11 +8,14 @@
 
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { PageHeader } from '@/components/page-header';
+import { author } from '@/data/author';
 import { categoryMeta } from '@/data/category';
-import type { LangKey } from '@/data/lang';
+import { frontmatterMeta } from '@/data/frontmatter';
+import type { LangKey, LangRecord } from '@/data/lang';
 import { joinWithMiddleDot } from '@/utils/join';
 import createMarkdownCollection from '@/utils/markdown-collection';
-import { markdownToHtml } from '@/utils/markdown-to-html';
+import { markdownToHtml, markdownToHtmlLite } from '@/utils/markdown-to-html';
 import { markdownToText } from '@/utils/markdown-to-text';
 import styles from './page.module.css';
 
@@ -21,6 +24,28 @@ import styles from './page.module.css';
 // --------------------------------------------------------------------------------
 
 const markdownCollection = createMarkdownCollection();
+
+const dictionary = {
+  ko: {
+    entry: (year: string, position: number) =>
+      joinWithMiddleDot(`${year}년`, `${position}번째 글`),
+    readtime: '읽는 시간',
+    minutes: (minutes: number) => `${minutes}분`,
+    plate: '표지 회화',
+  },
+  en: {
+    entry: (year: string, position: number) =>
+      joinWithMiddleDot(year, `ENTRY ${position}`),
+    readtime: 'READING TIME',
+    minutes: (minutes: number) => `${minutes} min`,
+    plate: 'COVER ART',
+  },
+} as const satisfies LangRecord<{
+  entry: (year: string, position: number) => string;
+  readtime: string;
+  minutes: (minutes: number) => string;
+  plate: string;
+}>;
 
 // --------------------------------------------------------------------------------
 // Named Export
@@ -77,53 +102,73 @@ export default async function Page({ params }: PageProps<'/[lang]/posts/[markdow
   const lang = awaitedParams.lang as LangKey;
   const markdown = awaitedParams.markdown satisfies string;
   const id = `${markdown}.${lang}` as const;
-  const {
-    content,
-    data: { categories, created, description, references, title, updated },
-    slug,
-  } = await markdownCollection.loadVMarkdownFile(id);
-  const [plainTitle, plainDescription] = await Promise.all([
-    markdownToText(title),
-    markdownToText(description),
+  const { content, data, readtime, slug } =
+    await markdownCollection.loadVMarkdownFile(id);
+  const [title, description, posts] = await Promise.all([
+    markdownToHtmlLite(data.title),
+    markdownToHtmlLite(data.description),
+    Promise.all(
+      markdownCollection.ids
+        .filter(postId => postId.endsWith(`.${lang}`))
+        .map(postId => markdownCollection.loadVMarkdownFileMeta(postId)),
+    ),
   ]);
-  const primaryCategory = categories[0];
+  const authors = data.authors.map(authorId => author[authorId].name);
+  const year = data.created.slice(0, 4);
+  const position =
+    posts.filter(
+      post =>
+        post.data.created.startsWith(year) &&
+        (post.data.created < data.created ||
+          (post.data.created === data.created && post.slug < slug)),
+    ).length + 1;
 
   return (
-    <div className={styles.post} data-page="post">
-      <header className={styles.masthead}>
-        <div className={styles.rail}>
-          <span>{joinWithMiddleDot('JOURNAL ENTRY', created.slice(0, 4))}</span>
-          <span>READ / RECORD / RETURN</span>
-        </div>
-        {primaryCategory ? (
-          <Link href={`/${lang}/categories/${primaryCategory}`}>
-            {categoryMeta[primaryCategory].name.en} /{' '}
-            {categoryMeta[primaryCategory].name[lang]}
-          </Link>
-        ) : null}
-        <h1 id={slug}>{plainTitle}</h1>
-        <p>{plainDescription}</p>
-        <dl>
-          <div>
-            <dt>WRITTEN BY</dt>
-            <dd>LUMIR</dd>
-          </div>
-          <div>
-            <dt>PUBLISHED</dt>
-            <dd>{created}</dd>
-          </div>
-          <div>
-            <dt>UPDATED</dt>
-            <dd>{updated}</dd>
-          </div>
-        </dl>
-      </header>
+    <>
+      <PageHeader
+        rail={[
+          dictionary[lang].entry(year, position),
+          joinWithMiddleDot(frontmatterMeta.authors.name[lang].toUpperCase(), ...authors),
+        ]}
+        kicker={data.categories.map((category, index) => (
+          <span key={category} className={styles.category}>
+            <span aria-hidden="true">
+              {index === 0 ? frontmatterMeta.categories.icons : joinWithMiddleDot('', '')}
+            </span>
+            <Link href={`/${lang}/categories/${category}`}>
+              {categoryMeta[category].name[lang]}
+            </Link>
+          </span>
+        ))}
+        title={title}
+        titleId={slug}
+        description={description}
+        metadata={[
+          {
+            label: dictionary[lang].readtime,
+            value: dictionary[lang].minutes(readtime),
+          },
+          {
+            label: frontmatterMeta.created.name[lang].toUpperCase(),
+            value: data.created,
+          },
+          {
+            label: frontmatterMeta.updated.name[lang].toUpperCase(),
+            value: data.updated,
+          },
+        ]}
+      />
 
       <figure className={styles.lead}>
         <img src="/images/placeholder.webp" width={1536} height={864} alt="" />
         <figcaption>
-          <span>{joinWithMiddleDot('EDITORIAL PLATE', '01')}</span>
-          <span>LUMIR DEV JOURNAL</span>
+          <span>{dictionary[lang].plate}</span>
+          <span>
+            {joinWithMiddleDot(
+              author.lumirlumir.name.toUpperCase(),
+              author.lumirlumir.bio,
+            )}
+          </span>
         </figcaption>
       </figure>
 
@@ -132,10 +177,10 @@ export default async function Page({ params }: PageProps<'/[lang]/posts/[markdow
           className="markdown"
           // eslint-disable-next-line react-x/dom-no-dangerously-set-innerhtml -- Safe because the content comes from the local file and is controlled.
           dangerouslySetInnerHTML={{
-            __html: await markdownToHtml(content, { lang, references }),
+            __html: await markdownToHtml(content, { lang, references: data.references }),
           }}
         />
       </div>
-    </div>
+    </>
   );
 }
