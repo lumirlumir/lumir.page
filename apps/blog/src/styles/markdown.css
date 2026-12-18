@@ -180,6 +180,13 @@
     }
   }
 
+  sub,
+  sup {
+    /* stylelint-disable-next-line declaration-property-value-allowed-list --
+    Scale with the surrounding text while keeping a readable minimum. */
+    font-size: max(var(--font-size-xs), 60%);
+  }
+
   table {
     display: block;
     width: max-content;
