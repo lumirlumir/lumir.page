@@ -11,7 +11,6 @@ import { Sidebar } from '@/components/sidebar';
 import { SidebarProvider } from '@/contexts/sidebar';
 import { categoryMenuMeta } from '@/data/category';
 import type { LangKey } from '@/data/lang';
-import styles from '../layout.module.css';
 
 // --------------------------------------------------------------------------------
 // Default Export
@@ -31,7 +30,7 @@ export default async function Layout({ children, nav, params }: LayoutProps<'/[l
       >
         <Categories lang={lang} />
       </Sidebar>
-      <main className={styles['with-sidebar']}>
+      <main>
         <article>{children}</article>
       </main>
       {nav}

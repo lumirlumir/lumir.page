@@ -10,6 +10,7 @@ import type { Metadata } from 'next';
 import type { PropsWithChildren } from 'react';
 
 import { GoogleAnalytics, GoogleFont } from '@lumir/react-kit/components';
+import { cn } from '@lumir/utils';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -72,21 +73,23 @@ export default async function RootLayout({
   const lang = awaitedParams.lang as LangKey;
 
   return (
+    // Use `data-scroll-behavior="smooth"` to let Next.js temporarily
+    // disable smooth scrolling during page transitions.
+    // https://nextjs.org/docs/messages/missing-data-scroll-behavior
+    //
     // Use `suppressHydrationWarning` because `ThemeScript` may change the initial `data-theme`.
     // https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors
     <html
-      className={`${styles.html} custom-scrollbar`}
-      data-scroll-behavior="smooth"
+      className={cn(styles.html, 'custom-scrollbar')}
       lang={lang}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <head>
+      <body>
+        <ThemeScript />
         <GoogleFont
           family={['Noto Serif KR:wght@200..900', 'Nanum Gothic Coding:wght@400;700']}
         />
-      </head>
-      <body className={styles.body}>
-        <ThemeScript />
         <ConfigProvider>
           <ThemeProvider>
             <CursorSplash />
