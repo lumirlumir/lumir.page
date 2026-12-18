@@ -39,7 +39,7 @@ export default async function Page({ params }: PageProps<'/[lang]/posts/[markdow
   );
 
   return (
-    <Sidebar title={title} icon={<FaBookOpen />} lang={lang}>
+    <Sidebar side="right" title={title} icon={<FaBookOpen />} lang={lang}>
       <Toc label={title} headings={headings} />
     </Sidebar>
   );

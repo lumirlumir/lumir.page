@@ -22,7 +22,12 @@ export default async function Page({
   const lang = awaitedParams.lang as LangKey;
 
   return (
-    <Sidebar title={sortMenuMeta.name[lang]} icon={sortMenuMeta.icons} lang={lang}>
+    <Sidebar
+      side="right"
+      title={sortMenuMeta.name[lang]}
+      icon={sortMenuMeta.icons}
+      lang={lang}
+    >
       <Sort lang={lang} />
     </Sidebar>
   );

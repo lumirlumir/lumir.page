@@ -23,19 +23,18 @@ export default async function Layout({ children, nav, params }: LayoutProps<'/[l
 
   return (
     <SidebarProvider>
-      <aside>
-        <Sidebar
-          title={categoryMenuMeta.name[lang]}
-          icon={categoryMenuMeta.icons}
-          lang={lang}
-        >
-          <Categories lang={lang} />
-        </Sidebar>
-      </aside>
+      <Sidebar
+        side="left"
+        title={categoryMenuMeta.name[lang]}
+        icon={categoryMenuMeta.icons}
+        lang={lang}
+      >
+        <Categories lang={lang} />
+      </Sidebar>
       <main className={styles['with-sidebar']}>
         <article>{children}</article>
       </main>
-      <aside className={styles.nav}>{nav}</aside>
+      {nav}
     </SidebarProvider>
   );
 }
