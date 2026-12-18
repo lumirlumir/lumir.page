@@ -18,9 +18,8 @@ import 'client-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import { useToggle } from '@lumir/react-kit/hooks';
-import { HiOutlineMenuAlt2 } from '@lumir/react-kit/svgs';
-import { cn } from '@lumir/utils';
+import { useId, type PropsWithChildren } from 'react';
+import { useSidebarContext } from '@/contexts/sidebar';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
 import styles from './aside-toggle.module.css';
 
@@ -29,32 +28,32 @@ import styles from './aside-toggle.module.css';
 // --------------------------------------------------------------------------------
 
 const dictionary = {
-  ko: {
-    close: '사이드바 닫기',
-    open: '사이드바 열기',
-  },
-  en: {
-    close: 'Close sidebar',
-    open: 'Open sidebar',
-  },
-} as const satisfies LangRecord<{ close: string; open: string }>;
+  ko: (title: string, visible: boolean) => `${title} ${visible ? '닫기' : '열기'}`,
+  en: (title: string, visible: boolean) => `${visible ? 'Close' : 'Open'} ${title}`,
+} as const satisfies LangRecord<(title: string, visible: boolean) => string>;
 
 // --------------------------------------------------------------------------------
 // Export
 // --------------------------------------------------------------------------------
 
-export function AsideToggle({ className, lang }: PropsWithLang<{ className: string }>) {
-  const [visible, toggleVisible] = useToggle(false);
+export function AsideToggle({
+  title,
+  lang,
+  children,
+}: PropsWithLang<PropsWithChildren<{ readonly title: string }>>) {
+  const id = useId();
+  const [activeId, setActiveId] = useSidebarContext();
+  const visible = activeId === id;
 
   return (
-    <button
-      className={cn(styles.button, visible && styles.visible, className)}
-      type="button"
-      aria-expanded={visible}
-      aria-label={visible ? dictionary[lang].close : dictionary[lang].open}
-      onClick={toggleVisible}
-    >
-      <HiOutlineMenuAlt2 aria-hidden="true" />
-    </button>
+    <span className={styles['aside-toggle']}>
+      <span aria-hidden="true">{children}</span>
+      <button
+        type="button"
+        aria-expanded={visible}
+        aria-label={dictionary[lang](title, visible)}
+        onClick={() => setActiveId(visible ? null : id)}
+      />
+    </span>
   );
 }

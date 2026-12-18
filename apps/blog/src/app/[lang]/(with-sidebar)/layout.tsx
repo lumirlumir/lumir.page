@@ -6,9 +6,9 @@
 // Import
 // --------------------------------------------------------------------------------
 
-import { AsideToggle } from '@/components/aside-toggle';
 import { Categories } from '@/components/categories';
 import { Sidebar } from '@/components/sidebar';
+import { SidebarProvider } from '@/contexts/sidebar';
 import { categoryMenuMeta } from '@/data/category';
 import type { LangKey } from '@/data/lang';
 import styles from '../layout.module.css';
@@ -22,17 +22,20 @@ export default async function Layout({ children, nav, params }: LayoutProps<'/[l
   const lang = awaitedParams.lang as LangKey;
 
   return (
-    <>
+    <SidebarProvider>
       <aside>
-        <Sidebar title={categoryMenuMeta.name[lang]} icon={categoryMenuMeta.icons}>
+        <Sidebar
+          title={categoryMenuMeta.name[lang]}
+          icon={categoryMenuMeta.icons}
+          lang={lang}
+        >
           <Categories lang={lang} />
         </Sidebar>
       </aside>
-      <AsideToggle className={styles['aside-toggle']} lang={lang} />
       <main className={styles['with-sidebar']}>
         <article>{children}</article>
       </main>
       <aside className={styles.nav}>{nav}</aside>
-    </>
+    </SidebarProvider>
   );
 }
