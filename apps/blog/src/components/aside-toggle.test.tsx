@@ -45,4 +45,26 @@ describe('aside-toggle', () => {
     assert.strictEqual(categories.element().getAttribute('aria-expanded'), 'false');
     assert.strictEqual(sort.element().getAttribute('aria-expanded'), 'false');
   });
+
+  it('should keep the sidebar open for clicks inside and close it on an outside click', async () => {
+    const screen = await render(
+      <SidebarProvider>
+        <nav>
+          <AsideToggle lang="en" title="Sort">
+            Sort
+          </AsideToggle>
+          <button type="button">Newest first</button>
+        </nav>
+        <main>Article</main>
+      </SidebarProvider>,
+    );
+    const sort = screen.getByRole('button', { name: /Sort/ });
+
+    await sort.click();
+    await screen.getByRole('button', { name: 'Newest first' }).click();
+    assert.strictEqual(sort.element().getAttribute('aria-expanded'), 'true');
+
+    await screen.getByRole('main').click();
+    assert.strictEqual(sort.element().getAttribute('aria-expanded'), 'false');
+  });
 });

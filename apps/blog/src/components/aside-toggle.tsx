@@ -18,7 +18,7 @@ import 'client-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import { useId, type PropsWithChildren } from 'react';
+import { useEffect, useId, useRef, type PropsWithChildren } from 'react';
 import { useSidebarContext } from '@/contexts/sidebar';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
 import styles from './aside-toggle.module.css';
@@ -41,14 +41,34 @@ export function AsideToggle({
   lang,
   children,
 }: PropsWithLang<PropsWithChildren<{ readonly title: string }>>) {
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const id = useId();
   const [activeId, setActiveId] = useSidebarContext();
   const visible = activeId === id;
+
+  useEffect(() => {
+    const sidebar = buttonRef.current?.closest('nav');
+
+    if (!visible || !sidebar) return undefined;
+
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      if (!event.composedPath().includes(sidebar)) {
+        setActiveId(null);
+      }
+    };
+
+    window.addEventListener('click', closeOnOutsideClick, true);
+
+    return () => {
+      window.removeEventListener('click', closeOnOutsideClick, true);
+    };
+  }, [visible, setActiveId]);
 
   return (
     <span className={styles['aside-toggle']}>
       <span aria-hidden="true">{children}</span>
       <button
+        ref={buttonRef}
         type="button"
         aria-expanded={visible}
         aria-label={dictionary[lang](title, visible)}
