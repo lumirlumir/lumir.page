@@ -6,7 +6,6 @@
 // Import
 // --------------------------------------------------------------------------------
 
-import { Categories } from '@/components/categories';
 import { Sidebar } from '@/components/sidebar';
 import { SidebarProvider } from '@/contexts/sidebar';
 import { categoryMenuMeta } from '@/data/category';
@@ -16,7 +15,12 @@ import type { LangKey } from '@/data/lang';
 // Default Export
 // --------------------------------------------------------------------------------
 
-export default async function Layout({ children, nav, params }: LayoutProps<'/[lang]'>) {
+export default async function Layout({
+  children,
+  categories,
+  nav,
+  params,
+}: LayoutProps<'/[lang]'>) {
   const awaitedParams = await params;
   const lang = awaitedParams.lang as LangKey;
 
@@ -28,7 +32,7 @@ export default async function Layout({ children, nav, params }: LayoutProps<'/[l
         icon={categoryMenuMeta.icons}
         lang={lang}
       >
-        <Categories lang={lang} />
+        {categories}
       </Sidebar>
       <main>{children}</main>
       {nav}

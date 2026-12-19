@@ -1,5 +1,5 @@
 /**
- * @fileoverview categories.
+ * @fileoverview Category links and post counts for the sidebar.
  */
 
 // --------------------------------------------------------------------------------
@@ -13,8 +13,7 @@ import 'server-only';
 // --------------------------------------------------------------------------------
 
 import Link from 'next/link';
-import { FaPen } from '@lumir/react-kit/svgs';
-import { categoryMeta } from '@/data/category';
+import { categoryMeta, type CategoryKey } from '@/data/category';
 import type { PropsWithLang } from '@/data/lang';
 import createMarkdownCollection from '@/utils/markdown-collection';
 import styles from './categories.module.css';
@@ -29,28 +28,27 @@ const markdownCollection = createMarkdownCollection();
 // Export
 // --------------------------------------------------------------------------------
 
-export async function Categories({ lang }: PropsWithLang) {
+export function Categories({
+  activeCategories,
+  lang,
+}: PropsWithLang<{
+  readonly activeCategories?: readonly CategoryKey[];
+}>) {
   return (
     <ul className={styles.categories}>
       {markdownCollection.nonEmptyCategoryKeys[lang].map(categoryKey => {
-        const {
-          name: { en, ko },
-          icons,
-        } = categoryMeta[categoryKey];
+        const { name, icons } = categoryMeta[categoryKey];
+        const count = markdownCollection.byLangCategory[lang][categoryKey].length;
 
         return (
-          <li key={categoryKey}>
+          <li key={categoryKey} data-active={activeCategories?.includes(categoryKey)}>
             <Link
               className="custom-hover-effect"
               href={`/${lang}/categories/${categoryKey}`}
             >
-              <div className={styles.icons}>{icons}</div>
-              <div className={styles['name-en']}>{en}</div>
-              <div className={styles['name-ko']}>{ko}</div>
-              <div className={styles['count-docs']}>
-                <span>{markdownCollection.byLangCategory[lang][categoryKey].length}</span>
-                <FaPen />
-              </div>
+              {icons}
+              {name[lang]}
+              <span>{String(count).padStart(2, '0')}</span>
             </Link>
           </li>
         );
