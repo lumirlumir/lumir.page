@@ -116,8 +116,6 @@
   }
 
   &:is(:hover, :focus-visible) {
-    border-radius: var(--border-radius-xl);
-
     > div > [role='heading'] {
       color: var(--color-fg-accent);
     }

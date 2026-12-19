@@ -1,7 +1,7 @@
 .custom-hover-effect {
-  transition:
-    background-color var(--duration-normal) ease-in-out,
-    border-radius var(--duration-normal) ease-in-out;
+  transition-timing-function: ease-in-out;
+  transition-duration: var(--duration-fast);
+  transition-property: background-color, border-radius, color;
 
   &:hover {
     background-color: var(--color-bg-neutral-muted);

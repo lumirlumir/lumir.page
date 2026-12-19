@@ -84,7 +84,7 @@
     }
 
     ul {
-      padding: 0;
+      padding: 0 var(--spacing-static-xs);
       margin: 0;
       list-style: none;
       border-inline-start: var(--border-single);
@@ -92,7 +92,7 @@
 
     li > * {
       padding: var(--spacing-static-xs) 0 var(--spacing-static-xs)
-        var(--spacing-static-md);
+        var(--spacing-static-sm);
       font-family: var(--font-stack-monospace);
       font-size: var(--font-size-sm);
       line-height: var(--line-height-normal);

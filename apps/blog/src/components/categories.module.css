@@ -73,12 +73,8 @@
       }
     }
 
-    &:hover {
-      background-color: var(--color-bg-muted);
-
-      > div.icons > svg {
-        animation: var(--animation-shake);
-      }
+    &:hover > div.icons > svg {
+      animation: var(--animation-shake);
     }
   }
 }

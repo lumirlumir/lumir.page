@@ -69,6 +69,7 @@ function SortOptions({ lang }: PropsWithLang) {
         {sortableFrontmatterKeys.map(field => (
           <li key={field}>
             <button
+              className="custom-hover-effect"
               type="button"
               aria-pressed={field === selectedField}
               onClick={() => updateSort(field, selectedSort)}
@@ -84,6 +85,7 @@ function SortOptions({ lang }: PropsWithLang) {
         {sortKeys.map(sort => (
           <li key={sort}>
             <button
+              className="custom-hover-effect"
               type="button"
               aria-pressed={sort === selectedSort}
               onClick={() => updateSort(selectedField, sort)}
