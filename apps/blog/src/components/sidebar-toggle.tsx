@@ -1,5 +1,5 @@
 /**
- * @fileoverview Aside toggle.
+ * @fileoverview Sidebar toggle.
  */
 
 // --------------------------------------------------------------------------------
@@ -21,7 +21,7 @@ import 'client-only';
 import { useEffect, useId, useRef, type PropsWithChildren } from 'react';
 import { useSidebarContext } from '@/contexts/sidebar';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
-import styles from './aside-toggle.module.css';
+import styles from './sidebar-toggle.module.css';
 
 // --------------------------------------------------------------------------------
 // Helper
@@ -36,7 +36,7 @@ const dictionary = {
 // Export
 // --------------------------------------------------------------------------------
 
-export function AsideToggle({
+export function SidebarToggle({
   title,
   lang,
   children,
@@ -65,7 +65,7 @@ export function AsideToggle({
   }, [visible, setActiveId]);
 
   return (
-    <span className={styles['aside-toggle']}>
+    <span className={styles['sidebar-toggle']}>
       <span aria-hidden="true">{children}</span>
       <button
         ref={buttonRef}

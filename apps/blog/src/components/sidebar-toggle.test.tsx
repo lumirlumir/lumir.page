@@ -1,5 +1,5 @@
 /**
- * @fileoverview Test for `aside-toggle.tsx`.
+ * @fileoverview Test for `sidebar-toggle.tsx`.
  */
 
 // --------------------------------------------------------------------------------
@@ -9,22 +9,22 @@
 import { assert, describe, it } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { SidebarProvider } from '@/contexts/sidebar';
-import { AsideToggle } from './aside-toggle';
+import { SidebarToggle } from './sidebar-toggle';
 
 // --------------------------------------------------------------------------------
 // Test
 // --------------------------------------------------------------------------------
 
-describe('aside-toggle', () => {
+describe('sidebar-toggle', () => {
   it('should switch between sidebars and close the active one on a second toggle', async () => {
     const screen = await render(
       <SidebarProvider>
-        <AsideToggle lang="en" title="Categories">
+        <SidebarToggle lang="en" title="Categories">
           Menu
-        </AsideToggle>
-        <AsideToggle lang="en" title="Sort">
+        </SidebarToggle>
+        <SidebarToggle lang="en" title="Sort">
           Sort
-        </AsideToggle>
+        </SidebarToggle>
       </SidebarProvider>,
     );
     const categories = screen.getByRole('button', { name: /Categories/ });
@@ -50,9 +50,9 @@ describe('aside-toggle', () => {
     const screen = await render(
       <SidebarProvider>
         <nav>
-          <AsideToggle lang="en" title="Sort">
+          <SidebarToggle lang="en" title="Sort">
             Sort
-          </AsideToggle>
+          </SidebarToggle>
           <button type="button">Newest first</button>
         </nav>
         <main>Article</main>

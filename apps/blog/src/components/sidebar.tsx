@@ -13,7 +13,7 @@ import 'server-only';
 // --------------------------------------------------------------------------------
 
 import type { JSX, PropsWithChildren } from 'react';
-import { AsideToggle } from '@/components/aside-toggle';
+import { SidebarToggle } from '@/components/sidebar-toggle';
 import type { PropsWithLang } from '@/data/lang';
 import styles from './sidebar.module.css';
 
@@ -43,9 +43,9 @@ export function Sidebar({
       <nav className="custom-scrollbar" aria-label={title}>
         <p>
           {title}
-          <AsideToggle lang={lang} title={title}>
+          <SidebarToggle lang={lang} title={title}>
             {icon}
-          </AsideToggle>
+          </SidebarToggle>
         </p>
         <div className="custom-scrollbar">{children}</div>
       </nav>
