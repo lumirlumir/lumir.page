@@ -81,7 +81,7 @@ export default {
             // Allow integer multiples of a single token, including negative offsets.
             /^(?:(?:0|auto|var\(--[\w-]+\)|calc\(\s*[+-]?\d+\s*\*\s*var\(--[\w-]+\)\s*\))(?:\s+|$))+$/,
           ],
-          '/^border-.*radius$/': ['0', /^var\(/],
+          '/^border-.*radius$/': ['0', 'inherit', /^var\(/],
           'font-family': ['inherit', /^var\(/],
           'font-size': [
             'inherit',
