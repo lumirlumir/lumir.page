@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: center;
 
-  & > button {
+  > button {
     /* stylelint-disable-next-line property-disallowed-list --
     Only the theme toggle's sun and rays share this yellow. */
     --sun-color: #f9cb12;
@@ -27,11 +27,11 @@
       animation: var(--animation-shake);
     }
 
-    & > span {
+    > span {
       transition: inherit;
     }
 
-    & .orb {
+    .orb {
       display: block;
       width: 80%;
       height: 80%;
@@ -40,7 +40,7 @@
       transition-property: width, height, background-color;
     }
 
-    & .shadow {
+    .shadow {
       position: absolute;
       top: -5%;
       right: 0;
@@ -53,7 +53,7 @@
       transform-origin: 100% 100%;
     }
 
-    & .sunray {
+    .sunray {
       position: absolute;
       top: 50%;
       left: 50%;
@@ -85,26 +85,26 @@
       }
     }
 
-    & .sunray1 {
+    .sunray1 {
       transform: translate(-50%, -50%);
     }
 
-    & .sunray2 {
+    .sunray2 {
       transform: translate(-50%, -50%) rotate(45deg);
     }
 
-    & .sunray3 {
+    .sunray3 {
       transform: translate(-50%, -50%) rotate(90deg);
     }
 
-    & .sunray4 {
+    .sunray4 {
       transform: translate(-50%, -50%) rotate(135deg);
     }
 
     html[data-theme='light'] & {
       transform: rotate(45deg);
 
-      & .orb {
+      .orb {
         width: 50%;
         height: 50%;
         /* stylelint-disable-next-line declaration-property-custom-property-allowed-list --
@@ -112,11 +112,11 @@
         background-color: var(--sun-color);
       }
 
-      & .shadow {
+      .shadow {
         transform: rotate(90deg);
       }
 
-      & .sunray {
+      .sunray {
         height: 90%;
         opacity: 1;
       }

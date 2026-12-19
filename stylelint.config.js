@@ -15,6 +15,7 @@ export default {
     'custom-property-empty-line-before': null,
     'import-notation': 'string',
     'length-zero-no-unit': true,
+    'relative-selector-nesting-notation': 'implicit',
     'property-no-unknown': [
       true,
       {

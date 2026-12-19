@@ -5,16 +5,16 @@
   height: calc(var(--main-section-height) * 1.5);
   transition: var(--transition);
 
-  & > div {
+  > div {
     letter-spacing: 4px;
 
-    & > div:nth-child(1) {
+    > div:nth-child(1) {
       display: flex;
       justify-content: space-between;
       margin-bottom: 20px;
     }
 
-    & > div:nth-child(2) {
+    > div:nth-child(2) {
       margin-top: 20px;
     }
   }
@@ -28,13 +28,13 @@
     color: var(--color-primary-black);
   }
 
-  & > label {
+  > label {
     display: flex;
     justify-content: space-between;
     width: 100%;
     cursor: pointer;
 
-    & > input[type='button'] {
+    > input[type='button'] {
       display: none;
     }
   }
@@ -43,18 +43,18 @@
 .checkbox {
   margin: 0 20px;
 
-  & > label {
+  > label {
     cursor: pointer;
 
-    & > input[type='checkbox'] {
+    > input[type='checkbox'] {
       display: none;
     }
 
-    & > input[type='checkbox'] + span {
+    > input[type='checkbox'] + span {
       color: var(--color-primary-black);
     }
 
-    & > input[type='checkbox']:checked + span {
+    > input[type='checkbox']:checked + span {
       color: var(--color-primary-white);
     }
   }

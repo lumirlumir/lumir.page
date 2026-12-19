@@ -8,7 +8,7 @@
   opacity: 0.1;
   filter: grayscale(1);
 
-  & > canvas {
+  > canvas {
     display: block;
     width: 100%;
     height: 100%;

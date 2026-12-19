@@ -12,11 +12,11 @@
   margin: 0;
   list-style: none;
 
-  & > li:not(:last-child) {
+  > li:not(:last-child) {
     border-bottom: var(--border-single);
   }
 
-  & > li > a {
+  > li > a {
     display: grid;
     grid-template-rows: auto auto;
     grid-template-columns: 25px minmax(0, 1fr) 30px;
@@ -27,10 +27,10 @@
     text-decoration: none;
     border-radius: 0;
 
-    & > div.icons {
+    > div.icons {
       grid-area: 1 / 1 / 3 / 2;
 
-      & > svg {
+      > svg {
         width: 15px;
         height: 15px;
         transform-origin: center;
@@ -38,7 +38,7 @@
       }
     }
 
-    & > div.name-en {
+    > div.name-en {
       grid-area: 1 / 2 / 2 / 3;
       font-family: var(--font-stack-serif);
       font-size: var(--font-size-xs);
@@ -46,17 +46,17 @@
       letter-spacing: var(--letter-spacing-tight);
     }
 
-    & > div.name-ko {
+    > div.name-ko {
       grid-area: 2 / 2 / 3 / 3;
       font-size: var(--font-size-xs);
       color: var(--color-fg-muted);
       letter-spacing: var(--letter-spacing-tight);
     }
 
-    & > div.count-docs {
+    > div.count-docs {
       grid-area: 1 / 3 / 3 / 4;
 
-      & > span {
+      > span {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -68,7 +68,7 @@
         border-radius: var(--border-radius-circle);
       }
 
-      & > svg {
+      > svg {
         display: none;
       }
     }
@@ -76,7 +76,7 @@
     &:hover {
       background-color: var(--color-bg-muted);
 
-      & > div.icons > svg {
+      > div.icons > svg {
         animation: var(--animation-shake);
       }
     }
