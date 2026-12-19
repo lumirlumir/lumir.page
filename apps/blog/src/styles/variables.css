@@ -25,9 +25,6 @@
   --dimension-sidebar-width: calc(2 * var(--size-128));
   --dimension-scroll-progress-height: var(--size-2);
 
-  /* spacing */
-  --spacing-rail-bottom: var(--spacing-static-sm);
-
   /* font */
   --font-stack-serif:
     'Noto Serif KR', 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', batang,

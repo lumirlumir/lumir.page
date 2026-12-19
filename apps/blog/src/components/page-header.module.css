@@ -13,7 +13,7 @@
     &:first-child {
       display: flex;
       justify-content: space-between;
-      padding-bottom: var(--spacing-rail-bottom);
+      padding-block: var(--spacing-static-xs);
       font-weight: var(--font-weight-semibold);
       line-height: var(--line-height-normal);
       color: var(--color-fg-muted);
