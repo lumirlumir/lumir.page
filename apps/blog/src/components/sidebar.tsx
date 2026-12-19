@@ -40,7 +40,7 @@ export function Sidebar({
 }: PropsWithChildren<SidebarProps>) {
   return (
     <aside className={styles.sidebar} data-side={side}>
-      <nav className="custom-scrollbar" aria-label={title}>
+      <nav aria-label={title}>
         <p>
           {title}
           <SidebarToggle lang={lang} title={title}>
