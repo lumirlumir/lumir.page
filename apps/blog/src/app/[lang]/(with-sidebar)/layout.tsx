@@ -30,9 +30,7 @@ export default async function Layout({ children, nav, params }: LayoutProps<'/[l
       >
         <Categories lang={lang} />
       </Sidebar>
-      <main>
-        <article>{children}</article>
-      </main>
+      <main>{children}</main>
       {nav}
     </SidebarProvider>
   );

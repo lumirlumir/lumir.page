@@ -111,7 +111,7 @@ export default async function Page({
   }
 
   return (
-    <>
+    <article>
       <PageHeader
         rail={[
           dictionary[lang].archive,
@@ -156,6 +156,6 @@ export default async function Page({
           lang={lang}
         />
       </section>
-    </>
+    </article>
   );
 }

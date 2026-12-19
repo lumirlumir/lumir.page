@@ -23,11 +23,11 @@ export default async function Layout({
   const lang = awaitedParams.lang as LangKey;
 
   return (
-    <>
+    <article>
       {children}
       <section className={styles.section}>
         <Giscus lang={lang} />
       </section>
-    </>
+    </article>
   );
 }
