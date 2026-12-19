@@ -7,23 +7,9 @@
 // --------------------------------------------------------------------------------
 
 /**
- * Global type declarations for CSS files.
- *
- * This file allows TypeScript to understand imports of CSS files,
- * providing type safety and autocompletion for class names.
+ * Allow side-effect imports of global CSS files.
  */
 declare module '*.css';
-
-/**
- * Global type declarations for CSS modules.
- *
- * This file allows TypeScript to understand imports of CSS modules,
- * providing type safety and autocompletion for class names.
- */
-declare module '*.module.css' {
-  const classes: Readonly<Record<string, string>>;
-  export default classes;
-}
 
 /**
  * Global type declarations for Markdown files.
