@@ -7,6 +7,11 @@
   margin: 0 calc(-1 * var(--spacing-static-sm));
   transition: transform var(--duration-normal);
 
+  > span {
+    z-index: 1;
+    pointer-events: none;
+  }
+
   > button {
     position: absolute;
     inset: 0;
@@ -19,32 +24,21 @@
     align-self: flex-start;
     margin-block-start: calc(-1 * var(--spacing-static-xs));
     color: var(--color-fg-default);
-    background-color: var(--color-bg-default);
 
     > button {
+      background-color: var(--color-bg-default);
       border-bottom: var(--border-single);
-      border-radius: inherit;
     }
 
     aside[data-side='left'] & {
-      border-bottom-right-radius: var(--border-radius-md);
       transform: translate(
         calc(100% + var(--dimension-border-width-sm)),
         calc(-1 * var(--spacing-static-lg))
       );
-
-      > button {
-        border-right: var(--border-single);
-      }
     }
 
     aside[data-side='right'] & {
-      border-bottom-left-radius: var(--border-radius-md);
       transform: translate(-100cqi, calc(-1 * var(--spacing-static-lg)));
-
-      > button {
-        border-left: var(--border-single);
-      }
     }
   }
 
