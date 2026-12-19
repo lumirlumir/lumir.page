@@ -4,11 +4,13 @@
   left: 0;
   z-index: 500;
   width: 100%;
-  height: var(--size-scroll-progress-height);
+  height: var(--dimension-scroll-progress-height);
   background-color: var(--color-bg-muted);
 }
 
 .scroll-progress-bar {
+  /* stylelint-disable-next-line property-disallowed-list --
+  `useScrollProgress` updates this bar's scale on scroll. */
   --scroll-progress: 0;
 
   width: 100%;

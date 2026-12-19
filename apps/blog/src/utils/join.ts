@@ -7,8 +7,8 @@
 // --------------------------------------------------------------------------------
 
 /**
- * Joins values with a single space on each side of the middle dot.
+ * Joins values with a middle dot and no surrounding spaces.
  */
 export function joinWithMiddleDot(...values: string[]): string {
-  return values.join(' · ');
+  return values.join('·');
 }

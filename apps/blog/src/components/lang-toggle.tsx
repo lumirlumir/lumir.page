@@ -18,7 +18,7 @@ import 'client-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import { useSelectedLayoutSegments } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useRef } from 'react';
 import { useShortcut } from '@lumir/react-kit/hooks';
 import { langDefault, langKeys, type LangRecord, type PropsWithLang } from '@/data/lang';
@@ -43,9 +43,8 @@ const dictionary = {
 
 export function LangToggle({ lang }: PropsWithLang) {
   const anchorRef = useRef<HTMLAnchorElement>(null);
-  const layoutSegments = useSelectedLayoutSegments();
   const nextLang = langKeys.find(langkey => langkey !== lang) ?? langDefault;
-  const href = `/${[nextLang, ...layoutSegments].join('/')}` as const;
+  const href = usePathname().replace(new RegExp(`^/${lang}(?=/|$)`), `/${nextLang}`);
 
   useShortcut('l', () => {
     anchorRef.current?.click();
@@ -53,6 +52,10 @@ export function LangToggle({ lang }: PropsWithLang) {
 
   return (
     <div className={styles['lang-toggle']}>
+      <span className={styles.active} aria-hidden="true">
+        {lang.toUpperCase()}
+      </span>
+      <span aria-hidden="true">|</span>
       {/*
        * Use a native anchor intentionally so switching languages performs a full-page navigation.
        * Each localized route owns document-level state such as `<html lang>`, and a fresh document
@@ -65,12 +68,12 @@ export function LangToggle({ lang }: PropsWithLang) {
         onClick={e => {
           // Preserve search params and hash params when switching language.
           const url = new URL(window.location.href);
-          url.pathname = url.pathname.replace(`/${lang}`, `/${nextLang}`);
+          url.pathname = href;
           e.currentTarget.href = url.href;
         }}
         aria-label={dictionary[lang].ariaLabel}
       >
-        {nextLang}
+        {nextLang.toUpperCase()}
       </a>
     </div>
   );

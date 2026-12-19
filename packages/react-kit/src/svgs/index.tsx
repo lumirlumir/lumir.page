@@ -334,7 +334,9 @@ export function GrPowerReset(props: SVGProps) {
 export function GrSort(props: SVGProps) {
   return SVGWrapper({
     attrs: {
-      viewBox: '0 0 24 24',
+      viewBox: '-1 -1 26 26',
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
     },
     children: (
       <path

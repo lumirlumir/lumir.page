@@ -1,7 +1,7 @@
 .neon-font {
   animation: neon-animation 1.5s ease-in-out infinite alternate;
 
-  & svg {
+  svg {
     filter: drop-shadow(0 0 calc(2px * var(--neon-size)) var(--neon-color-start))
       drop-shadow(0 0 calc(8px * var(--neon-size)) var(--neon-color-end));
   }
