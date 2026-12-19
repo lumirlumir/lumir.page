@@ -1,5 +1,6 @@
 {
   "extends": "./tsconfig.base.json",
+  "contentMappers": [{ "package": "css-modules-content-mapper" }],
   "include": [
     "${configDir}/src/**/*.js",
     "${configDir}/src/**/*.mjs",
@@ -8,7 +9,8 @@
     "${configDir}/src/**/*.ts",
     "${configDir}/src/**/*.mts",
     "${configDir}/src/**/*.cts",
-    "${configDir}/src/**/*.tsx"
+    "${configDir}/src/**/*.tsx",
+    "${configDir}/src/**/*.module.css"
   ],
   "exclude": [
     "${configDir}/src/**/*.test.js",
