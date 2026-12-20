@@ -6,7 +6,7 @@
 // Import
 // --------------------------------------------------------------------------------
 
-import { assert, describe, it } from 'vitest';
+import { assert, describe, it, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { SidebarProvider } from '@/contexts/sidebar';
 import { SidebarToggle } from './sidebar-toggle';
@@ -66,5 +66,40 @@ describe('sidebar-toggle', () => {
 
     await screen.getByRole('main').click();
     assert.strictEqual(sort.element().getAttribute('aria-expanded'), 'false');
+  });
+
+  it('should open from the left edge and close on a reverse swipe inside the sidebar', async () => {
+    const screen = await render(
+      <SidebarProvider>
+        <aside data-side="left">
+          <SidebarToggle lang="en" title="Categories">
+            Menu
+          </SidebarToggle>
+        </aside>
+      </SidebarProvider>,
+    );
+    const target = screen.getByRole('button').element();
+    const edge = new Touch({ identifier: 0, target, clientX: 24 });
+    const inside = new Touch({ identifier: 0, target, clientX: 120 });
+
+    target.dispatchEvent(
+      new TouchEvent('touchstart', { bubbles: true, touches: [edge] }),
+    );
+    target.dispatchEvent(
+      new TouchEvent('touchend', { bubbles: true, changedTouches: [inside] }),
+    );
+    await vi.waitFor(() =>
+      assert.strictEqual(target.getAttribute('aria-expanded'), 'true'),
+    );
+
+    target.dispatchEvent(
+      new TouchEvent('touchstart', { bubbles: true, touches: [inside] }),
+    );
+    target.dispatchEvent(
+      new TouchEvent('touchend', { bubbles: true, changedTouches: [edge] }),
+    );
+    await vi.waitFor(() =>
+      assert.strictEqual(target.getAttribute('aria-expanded'), 'false'),
+    );
   });
 });

@@ -32,6 +32,9 @@ const dictionary = {
   en: (title: string, visible: boolean) => `${visible ? 'Close' : 'Open'} ${title}`,
 } as const satisfies LangRecord<(title: string, visible: boolean) => string>;
 
+const SWIPE_EDGE_WIDTH_PX = 64;
+const MIN_SWIPE_DISTANCE_PX = 50;
+
 // --------------------------------------------------------------------------------
 // Export
 // --------------------------------------------------------------------------------
@@ -45,6 +48,58 @@ export function SidebarToggle({
   const id = useId();
   const [activeId, setActiveId] = useSidebarContext();
   const visible = activeId === id;
+
+  useEffect(() => {
+    const button = buttonRef.current;
+    const sidebar = button?.closest('aside');
+
+    if (!button || !sidebar) return undefined;
+
+    const isLeft = sidebar.dataset.side === 'left';
+    /**
+     * | `isLeft` | `visible` | Action      | Swipe | `direction` |
+     * | -------- | --------- | ----------- | ----- | ----------- |
+     * | `true`   | `false`   | Open left   | →     | `1`         |
+     * | `true`   | `true`    | Close left  | ←     | `-1`        |
+     * | `false`  | `false`   | Open right  | ←     | `-1`        |
+     * | `false`  | `true`    | Close right | →     | `1`         |
+     *
+     * For booleans, `isLeft !== visible` acts as XOR. Swipe right when the
+     * values differ and left when they match.
+     */
+    const direction = isLeft !== visible ? 1 : -1;
+    let start: Touch | undefined;
+
+    const onTouchStart = ({ target, touches }: TouchEvent) => {
+      start = undefined;
+
+      if (touches.length !== 1 || !(target instanceof Element)) return;
+      if (!button.offsetWidth || target.closest('header nav, pre, table')) return;
+
+      const [touch] = touches;
+      const edge = isLeft ? touch.clientX : window.innerWidth - touch.clientX;
+
+      if (visible ? sidebar.contains(target) : edge <= SWIPE_EDGE_WIDTH_PX) start = touch;
+    };
+
+    const onTouchEnd = ({ changedTouches: [end] }: TouchEvent) => {
+      if (!start) return;
+
+      const dx = (end.clientX - start.clientX) * direction;
+      const dy = Math.abs(end.clientY - start.clientY);
+      start = undefined;
+
+      if (dx >= MIN_SWIPE_DISTANCE_PX && dx > dy) setActiveId(visible ? null : id);
+    };
+
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+
+    return () => {
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchend', onTouchEnd);
+    };
+  }, [id, visible, setActiveId]);
 
   useEffect(() => {
     const sidebar = buttonRef.current?.closest('nav');
