@@ -19,11 +19,19 @@
         letter-spacing: var(--letter-spacing-wider);
 
         &:lang(ko) {
-          font-size: var(--font-size-lg);
+          font-size: clamp(
+            var(--font-size-md),
+            var(--font-size-xs) + 0.8vw,
+            var(--font-size-lg)
+          );
         }
 
         &:lang(en) {
-          font-size: var(--font-size-md);
+          font-size: clamp(
+            var(--font-size-sm),
+            var(--font-size-xs) + 0.4vw,
+            var(--font-size-md)
+          );
         }
 
         &:focus-visible {

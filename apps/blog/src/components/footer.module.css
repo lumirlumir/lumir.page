@@ -16,8 +16,8 @@
       place-items: center;
 
       > svg {
-        width: clamp(var(--size-20), 5vw, var(--size-28));
-        height: clamp(var(--size-20), 5vw, var(--size-28));
+        width: clamp(var(--size-16), 4.5vw, var(--size-28));
+        height: clamp(var(--size-16), 4.5vw, var(--size-28));
 
         &:hover {
           animation: var(--animation-shake);
