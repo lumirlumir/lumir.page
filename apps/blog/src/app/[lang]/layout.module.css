@@ -1,5 +1,5 @@
 .html {
-  overflow: hidden scroll;
+  overflow: hidden auto;
   scroll-behavior: smooth;
   font-family: var(--font-stack-serif);
   color: var(--color-fg-default);
@@ -22,7 +22,9 @@
     grid-template-rows: var(--dimension-header-height) 1fr auto;
     grid-template-columns: minmax(0, 1fr);
     width: min(100% - 2 * var(--spacing-fluid-sm), var(--dimension-layout-max-width));
-    min-height: calc(100vh - 2 * var(--spacing-fluid-sm));
+    min-height: calc(
+      100dvh - 2 * (var(--spacing-fluid-sm) + var(--dimension-border-width-sm))
+    );
     margin: var(--spacing-fluid-sm) auto;
     border: var(--border-single);
 

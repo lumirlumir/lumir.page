@@ -98,6 +98,7 @@
       line-height: var(--line-height-normal);
       color: var(--color-fg-muted);
       overflow-wrap: anywhere;
+      outline-offset: calc(-1 * var(--spacing-static-2xs));
 
       &:is(:hover, :focus-visible, [aria-pressed='true']) {
         color: var(--color-fg-default);
