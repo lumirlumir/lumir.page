@@ -36,7 +36,7 @@ describe('giscus', () => {
     const widget = screen.container.querySelector('[data-theme]');
 
     assert.ok(widget);
-    assert.strictEqual(widget.getAttribute('data-theme'), themeDefault);
+    assert.include(atob(widget.getAttribute('data-theme')!.split(',')[1]), themeDefault);
     assert.strictEqual(widget.getAttribute('lang'), 'ko');
   });
 });
