@@ -12,15 +12,20 @@ import 'server-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import Link from 'next/link';
-import { FaGithub, FaHouseChimney } from '@lumir/react-kit/svgs';
+import {
+  FaGithub,
+  FaHouseChimney,
+  FaNpm,
+  LmLinkedIn,
+  LmMail,
+  LmX,
+} from '@lumir/react-kit/svgs';
 import { BackToTop } from '@/components/back-to-top';
-import { IconLink } from '@/components/icon-link';
 import { Profile } from '@/components/profile';
-import { Title } from '@/components/title';
 import { author } from '@/data/author';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
 import { navMeta } from '@/data/nav';
+import { githubRepoOwner } from '@/data/site';
 import { joinWithMiddleDot } from '@/utils/join';
 import styles from './footer.module.css';
 
@@ -32,68 +37,90 @@ const dictionary = {
   ko: {
     backToTop: '맨 위로',
     copyright: '저작권',
-    github: '깃허브',
+    links: '프로필 링크',
   },
   en: {
     backToTop: 'Back to top',
     copyright: 'Copyright',
-    github: 'GitHub',
+    links: 'Profile links',
   },
 } as const satisfies LangRecord<{
   backToTop: string;
   copyright: string;
-  github: string;
+  links: string;
 }>;
 
 const currentYear = new Date().getFullYear();
+const owner = author[githubRepoOwner];
 
 // --------------------------------------------------------------------------------
 // Export
 // --------------------------------------------------------------------------------
 
 export function Footer({ lang }: PropsWithLang) {
-  const copy = dictionary[lang];
+  const dict = dictionary[lang];
   const links = [
     {
       href: `/${lang}${navMeta.home.pathname}`,
       icon: <FaHouseChimney />,
-      label: navMeta.home.name[lang],
+      label: 'Home',
     },
     {
-      href: author.lumirlumir.htmlUrl,
+      href: owner.htmlUrl,
       icon: <FaGithub />,
-      label: copy.github,
+      label: 'GitHub',
+    },
+    {
+      href: 'https://www.npmjs.com/~lumir',
+      icon: <FaNpm />,
+      label: 'npm',
+    },
+    {
+      href: `/${lang}${navMeta.home.pathname}`,
+      icon: <LmLinkedIn />,
+      label: 'LinkedIn',
+    },
+    {
+      href: 'https://x.com/lumirlumir',
+      icon: <LmX />,
+      label: 'X',
+    },
+    {
+      href: `mailto:${owner.email}`,
+      icon: <LmMail />,
+      label: 'Email',
     },
   ] as const;
 
+  const linkItems = links.map(({ href, icon, label }) => (
+    <li key={label}>
+      <a href={href} target="_blank" rel="noopener" aria-label={label}>
+        {icon}
+      </a>
+    </li>
+  ));
+
   return (
-    <footer className={styles.footer} id="about">
-      <Title lang={lang} />
-      <Profile lang={lang} size={96} />
-      <nav aria-label="Footer">
-        <Link href={`/${lang}`}>JOURNAL</Link>
-        <Link href={author.lumirlumir.htmlUrl}>GITHUB</Link>
-        <a href="mailto:contact@lumir.dev">CONTACT</a>
+    <footer className={styles.footer}>
+      <nav aria-label={dict.links}>
         <ul>
-          {links.map(link => (
-            <li key={link.href}>
-              <IconLink {...link} />
-            </li>
-          ))}
+          {linkItems.slice(0, 3)}
+          <li>
+            <Profile lang={lang} size={96} />
+          </li>
+          {linkItems.slice(3)}
         </ul>
       </nav>
+      <span>{joinWithMiddleDot(owner.city, owner.country).toUpperCase()}</span>
       <div>
-        <span>
-          {copy.copyright} © {currentYear} LUMIR DEV JOURNAL
-        </span>
-        <span>
-          {joinWithMiddleDot(
-            author.lumirlumir.city.toUpperCase(),
-            author.lumirlumir.country.toUpperCase(),
-          )}
-        </span>
+        <strong>
+          {dict.copyright} © {currentYear}{' '}
+          <a href={owner.htmlUrl} target="_blank" rel="noopener">
+            {owner.name}({githubRepoOwner})
+          </a>
+        </strong>
         <BackToTop>
-          {copy.backToTop} <span aria-hidden="true">↑</span>
+          {dict.backToTop} <span aria-hidden="true">↑</span>
         </BackToTop>
       </div>
     </footer>

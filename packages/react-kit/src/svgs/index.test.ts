@@ -39,7 +39,10 @@ import {
   GrSort,
   HiOutlineMenuAlt2,
   IoIosCheckmarkCircleOutline,
+  LmLinkedIn,
+  LmMail,
   LmSearch,
+  LmX,
   LuHeading1,
   LuNetwork,
   MdDataObject,
@@ -190,8 +193,20 @@ describe('index', () => {
       assertSVG(IoIosCheckmarkCircleOutline);
     });
 
+    it('`LmLinkedIn` should be defined', () => {
+      assertSVG(LmLinkedIn);
+    });
+
+    it('`LmMail` should be defined', () => {
+      assertSVG(LmMail);
+    });
+
     it('`LmSearch` should be defined', () => {
       assertSVG(LmSearch);
+    });
+
+    it('`LmX` should be defined', () => {
+      assertSVG(LmX);
     });
 
     it('`LuHeading1` should be defined', () => {

@@ -22,6 +22,7 @@
   --dimension-layout-max-width: 1540px;
   --dimension-content-max-width: 980px;
   --dimension-prose-max-width: 760px;
+  --dimension-footer-nav-max-width: 560px;
   --dimension-sidebar-width: calc(2 * var(--size-128));
   --dimension-scroll-progress-height: var(--size-2);
 
