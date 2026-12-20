@@ -113,12 +113,12 @@ export function Footer({ lang }: PropsWithLang) {
       </nav>
       <span>{joinWithMiddleDot(owner.city, owner.country).toUpperCase()}</span>
       <div>
-        <strong>
+        <span>
           {dict.copyright} © {currentYear}{' '}
           <a href={owner.htmlUrl} target="_blank" rel="noopener">
             {owner.name}({githubRepoOwner})
           </a>
-        </strong>
+        </span>
         <BackToTop>
           {dict.backToTop} <span aria-hidden="true">↑</span>
         </BackToTop>
