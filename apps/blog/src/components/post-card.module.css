@@ -8,9 +8,11 @@
   margin: calc(-1 * var(--spacing-fluid-sm));
   container-type: inline-size;
 
-  @container (width < 768px) {
-    > * {
-      grid-column: 1 / -1;
+  > * {
+    grid-column: 1 / -1;
+
+    @container (width >= 768px) {
+      grid-column: auto;
     }
   }
 

@@ -76,15 +76,26 @@
 }
 
 .content {
-  width: min(75vw, 960px);
-  max-width: calc(100vw - var(--size-24));
-  height: min(75vh, 720px);
-  max-height: calc(100vh - var(--size-24));
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
   padding: 0;
+  margin: 0;
   color: var(--color-fg-default);
   background-color: var(--color-bg-inset);
-  border: var(--border-single);
-  border-radius: var(--border-radius-md);
+  border: 0;
+  border-radius: 0;
+
+  @media (width >= 768px) {
+    width: min(75vw, 960px);
+    max-width: calc(100vw - var(--size-24));
+    height: min(75vh, 720px);
+    max-height: calc(100vh - var(--size-24));
+    margin: auto;
+    border: var(--border-single);
+    border-radius: var(--border-radius-md);
+  }
 
   &::backdrop {
     background-color: light-dark(
@@ -92,16 +103,6 @@
       rgb(from var(--color-bg-default) r g b / 65%)
     );
     backdrop-filter: blur(4px);
-  }
-
-  @media (width < 768px) {
-    width: 100%;
-    max-width: 100%;
-    height: 100dvh;
-    max-height: 100dvh;
-    margin: 0;
-    border: 0;
-    border-radius: 0;
   }
 
   > div {
