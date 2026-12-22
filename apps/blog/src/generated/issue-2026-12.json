@@ -1,5 +1,44 @@
 [
   {
+    "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
+    "htmlUrl": "https://github.com/wakujs/waku/issues/2535",
+    "id": 7100197845,
+    "nodeId": "I_kwDOJE6zy88AAAABpzRr1Q",
+    "number": 2535,
+    "title": "Consider upgrading to Hono v5 before Waku 1.0.0?",
+    "createdAt": "2026-12-18T10:49:36Z",
+    "closedAt": "2026-12-20T13:30:07Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
+    "htmlUrl": "https://github.com/wakujs/waku/issues/2534",
+    "id": 7099989417,
+    "nodeId": "I_kwDOJE6zy88AAAABpzE9qQ",
+    "number": 2534,
+    "title": "Windows compatibility issues with build and test scripts",
+    "createdAt": "2026-12-18T10:37:50Z",
+    "closedAt": null,
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
+    "htmlUrl": "https://github.com/wakujs/waku/issues/2528",
+    "id": 7077713171,
+    "nodeId": "I_kwDOJE6zy88AAAABpd1VEw",
+    "number": 2528,
+    "title": "Avoid installing `webpack` by default?",
+    "createdAt": "2026-12-17T12:33:36Z",
+    "closedAt": null,
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
     "repositoryUrl": "https://api.github.com/repos/llvm/llvm-project",
     "htmlUrl": "https://github.com/llvm/llvm-project/issues/250521",
     "id": 6891501875,
