@@ -1,6 +1,175 @@
 [
   {
     "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
+    "htmlUrl": "https://github.com/wakujs/waku/pull/2546",
+    "id": 7137904128,
+    "nodeId": "PR_kwDOJE6zy88AAAABYduyPg",
+    "number": 2546,
+    "title": "perf(create-waku): mark webpack as an optional peer dependency",
+    "createdAt": "2026-12-20T14:19:13Z",
+    "closedAt": "2026-12-21T03:45:49Z",
+    "reactions": {
+      "+1": 1
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
+    "htmlUrl": "https://github.com/wakujs/waku/pull/2539",
+    "id": 7123673580,
+    "nodeId": "PR_kwDOJE6zy88AAAABYSrmOQ",
+    "number": 2539,
+    "title": "test: fix Windows compatibility issues in unit tests",
+    "createdAt": "2026-12-19T15:43:54Z",
+    "closedAt": "2026-12-20T03:07:09Z",
+    "reactions": {
+      "+1": 1
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/markdown",
+    "htmlUrl": "https://github.com/eslint/markdown/pull/790",
+    "id": 7122611115,
+    "nodeId": "PR_kwDOAkm7Hs8AAAABYR2jdg",
+    "number": 790,
+    "title": "test: ensure `no-html` ignores JSX fragment delimiters",
+    "createdAt": "2026-12-19T14:19:49Z",
+    "closedAt": "2026-12-19T20:02:28Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
+    "htmlUrl": "https://github.com/wakujs/waku/pull/2533",
+    "id": 7099678683,
+    "nodeId": "PR_kwDOJE6zy88AAAABX_ln3w",
+    "number": 2533,
+    "title": "chore: add `*.code-workspace` to `.gitignore`",
+    "createdAt": "2026-12-18T10:19:38Z",
+    "closedAt": "2026-12-18T13:21:47Z",
+    "reactions": {
+      "+1": 1
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/code-explorer",
+    "htmlUrl": "https://github.com/eslint/code-explorer/pull/681",
+    "id": 7076651122,
+    "nodeId": "PR_kwDOLo6z_M8AAAABXtBCOQ",
+    "number": 681,
+    "title": "docs: Clarify AI acknowledgment and require human review",
+    "createdAt": "2026-12-17T11:37:39Z",
+    "closedAt": "2026-12-17T11:40:45Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/css",
+    "htmlUrl": "https://github.com/eslint/css/pull/660",
+    "id": 7076615282,
+    "nodeId": "PR_kwDONF7wwM8AAAABXs_KZg",
+    "number": 660,
+    "title": "docs: Clarify AI acknowledgment and require human review",
+    "createdAt": "2026-12-17T11:35:49Z",
+    "closedAt": "2026-12-17T12:31:02Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/eslint.org",
+    "htmlUrl": "https://github.com/eslint/eslint.org/pull/1257",
+    "id": 7076518658,
+    "nodeId": "PR_kwDOGSAlOM8AAAABXs6IMg",
+    "number": 1257,
+    "title": "docs: Clarify AI acknowledgment and require human review",
+    "createdAt": "2026-12-17T11:30:48Z",
+    "closedAt": "2026-12-17T11:37:47Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/js",
+    "htmlUrl": "https://github.com/eslint/js/pull/787",
+    "id": 7071913136,
+    "nodeId": "PR_kwDOAaVztc8AAAABXpM9Vg",
+    "number": 787,
+    "title": "docs: Clarify AI acknowledgment and require human review",
+    "createdAt": "2026-12-17T07:11:37Z",
+    "closedAt": "2026-12-17T12:31:24Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/json",
+    "htmlUrl": "https://github.com/eslint/json/pull/306",
+    "id": 7071823403,
+    "nodeId": "PR_kwDOMOnJ-M8AAAABXpIYoQ",
+    "number": 306,
+    "title": "docs: Clarify AI acknowledgment and require human review",
+    "createdAt": "2026-12-17T07:05:56Z",
+    "closedAt": "2026-12-17T12:34:31Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/markdown",
+    "htmlUrl": "https://github.com/eslint/markdown/pull/787",
+    "id": 7071769418,
+    "nodeId": "PR_kwDOAkm7Hs8AAAABXpFnWg",
+    "number": 787,
+    "title": "docs: Clarify AI acknowledgment and require human review",
+    "createdAt": "2026-12-17T07:02:38Z",
+    "closedAt": "2026-12-17T12:29:42Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/rewrite",
+    "htmlUrl": "https://github.com/eslint/rewrite/pull/563",
+    "id": 7071661408,
+    "nodeId": "PR_kwDOLyyFi88AAAABXpAGDQ",
+    "number": 563,
+    "title": "docs: Clarify AI acknowledgment and require human review",
+    "createdAt": "2026-12-17T06:55:14Z",
+    "closedAt": "2026-12-17T12:33:51Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/shell",
+    "htmlUrl": "https://github.com/eslint/shell/pull/53",
+    "id": 7071604221,
+    "nodeId": "PR_kwDOUgPO6s8AAAABXo9Khg",
+    "number": 53,
+    "title": "docs: Clarify AI acknowledgment and require human review",
+    "createdAt": "2026-12-17T06:51:19Z",
+    "closedAt": "2026-12-17T12:35:17Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/eslint.org",
+    "htmlUrl": "https://github.com/eslint/eslint.org/pull/1256",
+    "id": 7071437957,
+    "nodeId": "PR_kwDOGSAlOM8AAAABXo0g6w",
+    "number": 1256,
+    "title": "feat: add Docker to the homepage hero animation",
+    "createdAt": "2026-12-17T06:40:47Z",
+    "closedAt": "2026-12-17T11:19:52Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
     "htmlUrl": "https://github.com/wakujs/waku/pull/2509",
     "id": 6947054873,
     "nodeId": "PR_kwDOJE6zy88AAAABWFb-9w",
@@ -99,6 +268,19 @@
     "title": "refactor: reuse `getLocFromIndex()` in `ShellSourceCode`",
     "createdAt": "2026-12-04T05:34:03Z",
     "closedAt": "2026-12-07T16:00:43Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/markdown",
+    "htmlUrl": "https://github.com/eslint/markdown/pull/770",
+    "id": 6603751050,
+    "nodeId": "PR_kwDOAkm7Hs8AAAABR0WIqQ",
+    "number": 770,
+    "title": "feat: follow CommonMark tag name syntax in `no-html`",
+    "createdAt": "2026-11-25T11:46:19Z",
+    "closedAt": "2026-12-19T14:25:24Z",
     "reactions": {
       "+1": 0
     }
