@@ -64,8 +64,8 @@
     margin-bottom: var(--spacing-static-md);
     line-height: var(--line-height-tight);
     scroll-margin-top: calc(
-      var(--dimension-header-height) + var(--spacing-static-sm)
-    ); /* Keep linked headings visible below the sticky header. */
+      var(--dimension-scroll-progress-height) + var(--spacing-static-sm)
+    );
 
     code {
       padding: 0 var(--spacing-relative-xs);
