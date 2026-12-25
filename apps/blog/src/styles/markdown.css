@@ -79,7 +79,7 @@
     > a[aria-hidden='true'][href^='#'] {
       position: absolute;
       padding-inline-start: var(--spacing-relative-sm);
-      font-weight: var(--font-weight-bold);
+      font-weight: var(--font-weight-semibold);
       color: var(--color-fg-muted);
       text-decoration: none;
     }
