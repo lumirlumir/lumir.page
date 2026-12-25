@@ -7,7 +7,7 @@
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   color: var(--color-fg-muted);
-  letter-spacing: var(--letter-spacing-wider);
+  letter-spacing: var(--letter-spacing-normal);
   border: var(--border-single);
   border-radius: var(--border-radius-pill);
 
@@ -22,7 +22,11 @@
     text-underline-offset: var(--spacing-static-xs);
   }
 
-  > a:hover {
-    color: var(--color-fg-default);
+  > a {
+    transition: color var(--duration-fast) ease-in-out;
+
+    &:hover {
+      color: var(--color-fg-default);
+    }
   }
 }

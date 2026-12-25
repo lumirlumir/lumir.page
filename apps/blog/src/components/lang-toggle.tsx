@@ -63,7 +63,6 @@ export function LangToggle({ lang }: PropsWithLang) {
        */}
       <a
         ref={anchorRef}
-        className="custom-hover-effect"
         href={href}
         onClick={e => {
           // Preserve search params and hash params when switching language.
