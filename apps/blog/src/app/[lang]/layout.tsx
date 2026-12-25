@@ -14,6 +14,7 @@ import { cn } from '@lumir/utils';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
+import { BackToButtons } from '@/components/back-to-buttons';
 import { CursorSplash } from '@/components/cursor-splash';
 import { Footer } from '@/components/footer';
 import { LangToggle } from '@/components/lang-toggle';
@@ -104,6 +105,7 @@ export default async function RootLayout({
               </div>
             </header>
             {children}
+            <BackToButtons lang={lang} />
             <Footer lang={lang} />
 
             <Analytics />

@@ -20,7 +20,7 @@ import {
   LmMail,
   LmX,
 } from '@lumir/react-kit/svgs';
-import { BackToTop } from '@/components/back-to-top';
+import { BackTo } from '@/components/back-to';
 import { Profile } from '@/components/profile';
 import { author } from '@/data/author';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
@@ -119,9 +119,9 @@ export function Footer({ lang }: PropsWithLang) {
             {owner.name}({githubRepoOwner})
           </a>
         </span>
-        <BackToTop>
+        <BackTo lang={lang} to="top">
           {dict.backToTop} <span aria-hidden="true">↑</span>
-        </BackToTop>
+        </BackTo>
       </div>
     </footer>
   );
