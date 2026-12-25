@@ -1,16 +1,8 @@
 .toc {
   scroll-target-group: auto;
 
-  > li {
-    > a {
-      display: block;
-
-      /* stylelint-disable-next-line selector-pseudo-class-no-unknown --
-      Native scroll marker for the current heading. */
-      &:target-current {
-        color: var(--color-fg-default);
-      }
-    }
+  > li > a {
+    display: block;
 
     &[data-depth='2'] {
       margin-inline-start: var(--spacing-static-sm);

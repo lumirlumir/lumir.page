@@ -67,7 +67,7 @@ function SortOptions({ lang }: PropsWithLang) {
     <>
       <ul aria-label={dictionary[lang].sortBy}>
         {sortableFrontmatterKeys.map(field => (
-          <li key={field}>
+          <li key={field} data-active={field === selectedField}>
             <button
               className="custom-hover-effect"
               type="button"
@@ -83,7 +83,7 @@ function SortOptions({ lang }: PropsWithLang) {
       <hr />
       <ul aria-label={dictionary[lang].sortDirection}>
         {sortKeys.map(sort => (
-          <li key={sort}>
+          <li key={sort} data-active={sort === selectedSort}>
             <button
               className="custom-hover-effect"
               type="button"

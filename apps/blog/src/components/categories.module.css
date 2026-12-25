@@ -7,20 +7,6 @@
     padding-inline-end: var(--spacing-static-xs);
     border-inline-end: var(--border-single);
 
-    &[data-active='true'] {
-      position: relative;
-
-      &::after {
-        position: absolute;
-        inset-block: 20%;
-        inset-inline-end: calc(-1 * var(--dimension-border-width-sm));
-        width: var(--dimension-border-width-sm);
-        content: '';
-        background-color: var(--color-fg-accent);
-        border-radius: var(--border-radius-pill);
-      }
-    }
-
     > a {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
@@ -38,7 +24,6 @@
       }
     }
 
-    &[data-active='true'] > a,
     > a:is(:hover, :focus-visible) {
       color: var(--color-fg-default);
     }

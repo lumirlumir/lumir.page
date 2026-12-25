@@ -28,7 +28,7 @@ const dictionary = {
     title: '주제별 기록',
     description: '코드를 쓰며 무엇을 시도했고, 그 과정에서 무엇을 배웠는지 기록했습니다.',
     entries: '개의 글',
-    readtime: '전체 읽는 시간',
+    readtime: '모두 읽는 시간',
     minutes: (minutes: number) => `${minutes}분`,
     first: '처음',
     last: '최근',
