@@ -88,7 +88,7 @@
     "lint:clangformat": "node scripts/clang-format.ts"
   },
   "allowScripts": {
-    "clang-format-node@4.0.6": true,
+    "clang-format-node@4.0.7": true,
     "sharp@0.35.3": true
   },
   "devDependencies": {
@@ -96,17 +96,17 @@
     "@next/eslint-plugin-next": "^16.5.3",
     "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5.1.2",
-    "clang-format-node": "^4.0.6",
+    "clang-format-node": "^4.0.7",
     "cross-env": "^10.1.0",
     "css-modules-content-mapper": "^1.0.1",
     "editorconfig-checker": "^7.0.0",
     "eslint": "^10.17.0",
     "eslint-lumir": "^0.0.0-canary.5",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "npm-run-all2": "^9.1.0",
     "prettier": "^3.10.3",
-    "stylelint": "^18.2.0",
+    "stylelint": "^18.3.0",
     "stylelint-config-recess-order": "^7.10.2",
     "stylelint-config-standard": "^41.1.0",
     "stylelint-order": "^9.0.0",
