@@ -21,11 +21,14 @@
     display: grid;
     grid-template-rows: var(--dimension-header-height) 1fr auto;
     grid-template-columns: minmax(0, 1fr);
-    width: min(100% - 2 * var(--spacing-fluid-sm), var(--dimension-layout-max-width));
-    min-height: calc(
-      100dvh - 2 * (var(--spacing-fluid-sm) + var(--dimension-border-width-sm))
+    width: min(
+      100% - 2 * var(--spacing-layout-margin),
+      var(--dimension-layout-max-width)
     );
-    margin: var(--spacing-fluid-sm) auto;
+    min-height: calc(
+      100dvh - 2 * (var(--spacing-layout-margin) + var(--dimension-border-width-sm))
+    );
+    margin: var(--spacing-layout-margin) auto;
     border: var(--border-single);
 
     > footer {
@@ -39,7 +42,7 @@
       grid-template-columns: minmax(0, 1fr) auto;
       grid-column: 1 / -1;
       column-gap: var(--spacing-static-sm);
-      padding: 0 var(--spacing-fluid-md);
+      padding: 0 var(--spacing-layout-padding-inline);
       border-bottom: var(--border-double);
 
       > nav {

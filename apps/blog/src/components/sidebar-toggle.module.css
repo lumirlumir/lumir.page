@@ -22,7 +22,7 @@
 
   &:where(:has(> button[aria-expanded='false'])) {
     align-self: flex-start;
-    margin-block-start: calc(-1 * var(--spacing-static-xs));
+    margin-block-start: calc(-1 * var(--spacing-sidebar-title-padding-block));
     color: var(--color-fg-default);
 
     > button {

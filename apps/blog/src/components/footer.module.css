@@ -1,5 +1,5 @@
 .footer {
-  padding: var(--spacing-static-sm) var(--spacing-fluid-md);
+  padding: var(--spacing-static-sm) var(--spacing-layout-padding-inline);
   border-top: var(--border-double);
 
   > nav > ul {

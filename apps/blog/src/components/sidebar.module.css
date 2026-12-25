@@ -1,7 +1,7 @@
 .sidebar {
   z-index: var(--z-index-sidebar);
   width: min(var(--dimension-sidebar-width), 100% - var(--dimension-sidebar-toggle-size));
-  height: calc(100% + var(--spacing-fluid-sm) + var(--dimension-border-width-sm));
+  height: calc(100% + var(--spacing-layout-margin) + var(--dimension-border-width-sm));
   contain: size;
   overflow: clip;
   pointer-events: none;
@@ -27,7 +27,7 @@
       align-items: center;
       justify-content: space-between;
       height: 1lh;
-      padding-block: var(--spacing-static-xs);
+      padding-block: var(--spacing-sidebar-title-padding-block);
       margin: 0 0 var(--spacing-static-md);
       font-family: var(--font-stack-monospace);
       font-size: var(--font-size-sm);

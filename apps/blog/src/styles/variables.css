@@ -38,8 +38,11 @@
 
   /* spacing */
   --spacing-focus-inset: calc(-1 * var(--spacing-static-2xs));
+  --spacing-layout-margin: var(--spacing-fluid-sm);
+  --spacing-layout-padding-inline: var(--spacing-fluid-md);
   --spacing-sidebar-padding-block: var(--spacing-static-lg);
   --spacing-sidebar-padding-inline: var(--spacing-static-sm);
+  --spacing-sidebar-title-padding-block: var(--spacing-static-xs);
 
   /* z-index */
   --z-index-sidebar-toggle-icon: 1;
