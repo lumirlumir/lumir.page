@@ -28,6 +28,7 @@ import 'server-only';
 // --------------------------------------------------------------------------------
 
 import {
+  rehypeAddClasses,
   rehypeCommentRemover,
   rehypeImageLazyLoading,
   rehypeImageUrlReplace,
@@ -179,6 +180,7 @@ export async function markdownToHtml(
     )
     .use(rehypeKatex)
     .use(rehypeStarryNight)
+    .use(rehypeAddClasses, { tagName: 'pre', classNames: ['custom-scrollbar'] })
     .use(rehypeImageLazyLoading)
     .use(rehypeImageUrlReplace, {
       searchValue: /^\/apps\/blog\/public/,

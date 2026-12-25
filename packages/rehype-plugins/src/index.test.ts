@@ -8,6 +8,7 @@
 
 import { assert, describe, it } from 'vitest';
 import {
+  rehypeAddClasses,
   rehypeCommentRemover,
   rehypeImageLazyLoading,
   rehypeImageUrlReplace,
@@ -27,6 +28,10 @@ describe('index', () => {
   });
 
   describe('exports', () => {
+    it('`rehypeAddClasses` should be defined', () => {
+      assert.isFunction(rehypeAddClasses);
+    });
+
     it('`rehypeCommentRemover` should be defined', () => {
       assert.isFunction(rehypeCommentRemover);
     });
