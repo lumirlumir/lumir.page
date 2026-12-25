@@ -32,9 +32,13 @@
   }
 
   > h1 {
-    font-size: clamp(var(--font-size-4xl), 4.5vw, var(--font-size-6xl));
+    font-size: clamp(
+      var(--font-size-3xl),
+      var(--font-size-3xl) + 2.5vw,
+      var(--font-size-6xl)
+    );
     font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-tighter);
+    line-height: var(--line-height-tight);
     letter-spacing: var(--letter-spacing-tighter);
     text-wrap: balance;
 

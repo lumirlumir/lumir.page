@@ -105,23 +105,23 @@
   }
 
   h2 {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-2xl);
   }
 
   h3 {
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-xl);
   }
 
   h4 {
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-lg);
   }
 
   h5 {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-md);
   }
 
   h6 {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-md);
     color: var(--color-fg-muted);
   }
 
