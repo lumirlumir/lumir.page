@@ -93,7 +93,7 @@
   },
   "devDependencies": {
     "@lumir/typescript7": "npm:typescript@7.1.2",
-    "@next/eslint-plugin-next": "^16.5.1",
+    "@next/eslint-plugin-next": "^16.5.3",
     "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5.1.2",
     "clang-format-node": "^4.0.6",
