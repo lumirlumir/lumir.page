@@ -110,7 +110,7 @@
         grid-column: 2 / 5;
       }
 
-      > aside ~ main {
+      > main:has(+ aside) {
         grid-column: 3;
       }
     }

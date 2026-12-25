@@ -26,6 +26,7 @@ export default async function Layout({
 
   return (
     <SidebarProvider>
+      <main>{children}</main>
       <Sidebar
         side="left"
         title={categoryMenuMeta.name[lang]}
@@ -34,7 +35,6 @@ export default async function Layout({
       >
         {categories}
       </Sidebar>
-      <main>{children}</main>
       {nav}
     </SidebarProvider>
   );
