@@ -17,7 +17,7 @@
       line-height: var(--line-height-normal);
       color: var(--color-fg-muted);
       overflow-wrap: anywhere;
-      outline-offset: calc(-1 * var(--spacing-static-2xs));
+      outline-offset: var(--spacing-focus-inset);
 
       > span {
         font-size: var(--font-size-sm);

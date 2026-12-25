@@ -2,13 +2,13 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: var(--size-32);
-  height: var(--size-32);
-  margin: 0 calc(-1 * var(--spacing-static-sm));
+  width: var(--dimension-sidebar-toggle-size);
+  height: var(--dimension-sidebar-toggle-size);
+  margin: 0 calc(-1 * var(--spacing-sidebar-padding-inline));
   transition: transform var(--duration-normal);
 
   > span {
-    z-index: 1;
+    z-index: var(--z-index-sidebar-toggle-icon);
     pointer-events: none;
   }
 
@@ -33,12 +33,12 @@
     aside[data-side='left'] & {
       transform: translate(
         calc(100% + var(--dimension-border-width-sm)),
-        calc(-1 * var(--spacing-static-lg))
+        calc(-1 * var(--spacing-sidebar-padding-block))
       );
     }
 
     aside[data-side='right'] & {
-      transform: translate(-100cqi, calc(-1 * var(--spacing-static-lg)));
+      transform: translate(-100cqi, calc(-1 * var(--spacing-sidebar-padding-block)));
     }
   }
 

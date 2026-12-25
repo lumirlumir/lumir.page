@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
   width: 32px;
-  height: var(--size-40);
+  height: var(--dimension-header-control-height);
   padding: 0 var(--spacing-static-sm);
   margin: 0;
   font-weight: var(--font-weight-medium);
@@ -22,7 +22,6 @@
 
   @media (width >= 640px) {
     width: 76px;
-    height: var(--size-40);
   }
 
   &:hover {

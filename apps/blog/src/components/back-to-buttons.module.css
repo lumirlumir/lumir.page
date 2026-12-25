@@ -2,7 +2,7 @@
   position: fixed;
   right: calc(var(--spacing-fluid-md) + env(safe-area-inset-right));
   bottom: calc(var(--spacing-fluid-md) + env(safe-area-inset-bottom));
-  z-index: 4;
+  z-index: var(--z-index-back-to-buttons);
   display: grid;
   gap: var(--spacing-static-sm);
   transition-duration: var(--duration-fast);

@@ -53,6 +53,7 @@ export default {
         'at-rule-disallowed-list': ['property'],
         'declaration-no-important': true,
         'declaration-property-custom-property-allowed-list': {
+          'z-index': [/^--z-index-/],
           '/^(color|[a-z].*-color)$/': [/^--color-/],
           '/^(?:margin|padding|outline-offset$|(?:row-|column-)?gap$)/': [/^--spacing-/],
           '/^(?:animation|transition)-(?:duration|delay)$/': [/^--duration-/],
@@ -66,6 +67,7 @@ export default {
           'line-height': [/^--line-height-/],
         },
         'declaration-property-value-allowed-list': {
+          'z-index': ['auto', /^var\(--[\w-]+\)$/],
           '/^border(?:-(?:top|right|bottom|left|(?:block|inline)(?:-start|-end)?))?$/': [
             '0',
             'none',

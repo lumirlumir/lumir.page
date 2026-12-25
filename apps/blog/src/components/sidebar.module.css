@@ -1,6 +1,6 @@
 .sidebar {
-  z-index: 3;
-  width: min(var(--dimension-sidebar-width), 100% - var(--size-32));
+  z-index: var(--z-index-sidebar);
+  width: min(var(--dimension-sidebar-width), 100% - var(--dimension-sidebar-toggle-size));
   height: calc(100% + var(--spacing-fluid-sm) + var(--dimension-border-width-sm));
   contain: size;
   overflow: clip;
@@ -19,7 +19,7 @@
     flex-direction: column;
     height: 100%;
     max-height: 100dvh;
-    padding: var(--spacing-static-lg) var(--spacing-static-sm);
+    padding: var(--spacing-sidebar-padding-block) var(--spacing-sidebar-padding-inline);
     pointer-events: auto;
     transition: transform var(--duration-normal);
 
@@ -117,7 +117,7 @@
       line-height: var(--line-height-normal);
       color: var(--color-fg-muted);
       overflow-wrap: anywhere;
-      outline-offset: calc(-1 * var(--spacing-static-2xs));
+      outline-offset: var(--spacing-focus-inset);
 
       &:is(:hover, :focus-visible) {
         color: var(--color-fg-default);

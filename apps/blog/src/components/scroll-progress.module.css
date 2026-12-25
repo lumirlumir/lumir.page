@@ -2,7 +2,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 500;
+  z-index: var(--z-index-scroll-progress);
   width: 100%;
   height: var(--dimension-scroll-progress-height);
   background-color: var(--color-bg-muted);

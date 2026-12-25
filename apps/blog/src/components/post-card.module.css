@@ -118,7 +118,7 @@
   }
 
   &:is(:hover, :focus-visible) {
-    outline-offset: calc(-1 * var(--spacing-static-2xs));
+    outline-offset: var(--spacing-focus-inset);
 
     > div > [role='heading'] {
       color: var(--color-fg-accent);

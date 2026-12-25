@@ -2,7 +2,7 @@
   display: inline-flex;
   gap: var(--spacing-static-sm);
   align-items: center;
-  height: var(--size-40);
+  height: var(--dimension-header-control-height);
   padding: 0 var(--spacing-fluid-sm);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);

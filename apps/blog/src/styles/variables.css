@@ -10,6 +10,7 @@
   --dimension-border-width-sm: calc(0.5 * var(--size-2));
   --dimension-border-width-md: var(--size-2);
   --dimension-border-width-lg: var(--size-4);
+  --dimension-header-control-height: var(--size-40);
   --dimension-header-primary-height: calc(
     var(--size-80) + clamp(0px, (1280px - 100vw) / 10, var(--size-10))
   );
@@ -24,6 +25,7 @@
   --dimension-prose-max-width: 760px;
   --dimension-footer-nav-max-width: 560px;
   --dimension-sidebar-width: calc(2 * var(--size-128));
+  --dimension-sidebar-toggle-size: var(--size-32);
   --dimension-scroll-progress-height: var(--size-2);
 
   /* font */
@@ -33,6 +35,18 @@
   --font-stack-monospace:
     'Nanum Gothic Coding', ui-monospace, sfmono-regular, sf mono, menlo, consolas,
     liberation mono, monospace;
+
+  /* spacing */
+  --spacing-focus-inset: calc(-1 * var(--spacing-static-2xs));
+  --spacing-sidebar-padding-block: var(--spacing-static-lg);
+  --spacing-sidebar-padding-inline: var(--spacing-static-sm);
+
+  /* z-index */
+  --z-index-sidebar-toggle-icon: 1;
+  --z-index-cursor-splash: 2;
+  --z-index-sidebar: 3;
+  --z-index-back-to-buttons: 4;
+  --z-index-scroll-progress: 5;
 }
 
 html[data-theme='dark'] {
