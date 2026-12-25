@@ -175,6 +175,7 @@ export async function markdownToHtml(
     .use(
       rehypeAutolinkHeadings, // Use before `rehype-katex` and after `rehype-slug` to ensure autolink anchors are generated correctly.
       {
+        behavior: 'append',
         content: [],
       },
     )
