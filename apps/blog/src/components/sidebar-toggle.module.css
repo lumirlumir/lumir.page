@@ -26,7 +26,7 @@
     color: var(--color-fg-default);
 
     > button {
-      background-color: var(--color-bg-default);
+      background-color: var(--color-bg-inset);
       border-bottom: var(--border-single);
     }
 

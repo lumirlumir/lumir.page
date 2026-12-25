@@ -51,6 +51,7 @@
 
     > span {
       display: block;
+      padding-bottom: var(--spacing-fluid-xs);
       font-weight: var(--font-weight-normal);
       color: transparent;
       -webkit-text-stroke: 1px var(--color-fg-default);
@@ -70,7 +71,7 @@
     padding-top: var(--spacing-static-md);
     margin: var(--spacing-static-xs) 0 0;
     font-family: var(--font-stack-monospace);
-    letter-spacing: var(--letter-spacing-wider);
+    letter-spacing: var(--letter-spacing-wide);
     overflow-wrap: anywhere;
     border-top: var(--border-single);
 
@@ -92,6 +93,7 @@
       align-self: end;
       font-size: var(--font-size-xs);
       color: var(--color-fg-muted);
+      letter-spacing: var(--letter-spacing-normal);
     }
 
     dd {
