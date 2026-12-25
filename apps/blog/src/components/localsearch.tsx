@@ -20,8 +20,8 @@ import 'client-only';
 
 import { Dialog, type DialogHandle } from '@lumir/react-kit/components';
 import { useOs, useShortcut } from '@lumir/react-kit/hooks';
-import { LmSearch } from '@lumir/react-kit/svgs';
-import { Search, type Match } from '@lumir/utils';
+import { GrPowerReset, LmSearch } from '@lumir/react-kit/svgs';
+import { cn, Search, type Match } from '@lumir/utils';
 import Link from 'next/link';
 import { useDeferredValue, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Spinner } from '@/components/spinner';
@@ -249,11 +249,11 @@ export function LocalSearch({ lang }: PropsWithLang) {
           }
         }}
       >
-        <Dialog.Open className={styles.open} aria-label={labels.search}>
-          <span>
-            <span>{icon}</span>
-            <span>{labels.search}</span>
-          </span>
+        <Dialog.Open
+          className={cn(styles.open, 'custom-hover-effect')}
+          aria-label={labels.search}
+        >
+          {icon}
           <span className="markdown" aria-hidden="true">
             <kbd>{os === 'macos' || os === 'ios' ? 'Cmd' : 'Ctrl'}</kbd>
             <kbd>K</kbd>
@@ -264,7 +264,7 @@ export function LocalSearch({ lang }: PropsWithLang) {
           <div>
             <div>
               <div>
-                <span>{icon}</span>
+                {icon}
                 <input
                   ref={inputRef}
                   type="search"
@@ -280,56 +280,65 @@ export function LocalSearch({ lang }: PropsWithLang) {
             </div>
 
             <div className="custom-scrollbar" ref={resultsPanelRef}>
-              <section>
-                {searchData === null ? (
-                  <>
-                    <h3>
-                      {failed ? labels.error : <Spinner aria-label={labels.loading} />}
-                    </h3>
-                    {failed ? (
-                      <button type="button" onClick={loadSearch}>
-                        {labels.retry}
-                      </button>
-                    ) : null}
-                  </>
-                ) : query.length === 0 ? (
-                  <h3>{labels.title}</h3>
-                ) : results.length === 0 ? (
-                  <h3>{labels.noResults}</h3>
-                ) : (
-                  <ul>
-                    {results.map(({ item: { meta, heading }, matches }, index) => (
-                      <li key={meta.id + heading.id}>
-                        <Link
-                          href={`${meta.url}#${heading.id}` as const}
-                          data-active={index === activeIndex}
-                          onMouseMove={() => setActiveIndex(index)}
-                          onNavigate={() => dialogRef.current?.close()}
-                        >
+              {searchData === null ? (
+                <>
+                  <h3>
+                    {failed ? labels.error : <Spinner aria-label={labels.loading} />}
+                  </h3>
+                  {failed ? (
+                    <button
+                      type="button"
+                      className={cn(styles.retry, 'custom-hover-effect')}
+                      onClick={loadSearch}
+                      aria-label={labels.retry}
+                      title={labels.retry}
+                    >
+                      <GrPowerReset
+                        aria-hidden="true"
+                        size={24}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </button>
+                  ) : null}
+                </>
+              ) : query.length === 0 ? (
+                <h3>{labels.title}</h3>
+              ) : results.length === 0 ? (
+                <h3>{labels.noResults}</h3>
+              ) : (
+                <ul>
+                  {results.map(({ item: { meta, heading }, matches }, index) => (
+                    <li key={meta.id + heading.id}>
+                      <Link
+                        href={`${meta.url}#${heading.id}` as const}
+                        data-active={index === activeIndex}
+                        onMouseMove={() => setActiveIndex(index)}
+                        onNavigate={() => dialogRef.current?.close()}
+                      >
+                        <span>
                           <span>
-                            <span>
-                              {heading.id !== meta.slug && <>{meta.data.title} / </>}
-                              {renderHighlight(heading.text, matches.text)}
-                            </span>
-                            <span>
-                              {renderHighlight(heading.content, matches.content, true)}
-                            </span>
-                            <span>
-                              <span>{meta.data.created}</span>
-                              <span>{meta.data.updated}</span>
-                              {meta.data.categories.map(category => (
-                                <span key={category}>
-                                  {categoryMeta[category].name[lang]}
-                                </span>
-                              ))}
-                            </span>
+                            {heading.id !== meta.slug && <>{meta.data.title} / </>}
+                            {renderHighlight(heading.text, matches.text)}
                           </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </section>
+                          <span>
+                            {renderHighlight(heading.content, matches.content, true)}
+                          </span>
+                          <span>
+                            <span>{meta.data.created}</span>
+                            <span>{meta.data.updated}</span>
+                            {meta.data.categories.map(category => (
+                              <span key={category}>
+                                {categoryMeta[category].name[lang]}
+                              </span>
+                            ))}
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
             <footer className="markdown">
