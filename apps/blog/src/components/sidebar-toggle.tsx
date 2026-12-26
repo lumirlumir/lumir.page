@@ -32,7 +32,7 @@ const dictionary = {
   en: (title: string, visible: boolean) => `${visible ? 'Close' : 'Open'} ${title}`,
 } as const satisfies LangRecord<(title: string, visible: boolean) => string>;
 
-const SWIPE_EDGE_WIDTH_PX = 64;
+const SWIPE_EDGE_WIDTH_PX = 80;
 const MIN_SWIPE_DISTANCE_PX = 50;
 
 // --------------------------------------------------------------------------------
