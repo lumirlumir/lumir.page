@@ -1,0 +1,53 @@
+.sidebar-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--dimension-sidebar-toggle-size);
+  height: var(--dimension-sidebar-toggle-size);
+  margin: 0 calc(-1 * var(--spacing-sidebar-padding-inline));
+  transition: transform var(--duration-normal);
+
+  > span {
+    z-index: var(--z-index-sidebar-toggle-icon);
+    pointer-events: none;
+  }
+
+  > button {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+  }
+
+  &:where(:has(> button[aria-expanded='false'])) {
+    align-self: flex-start;
+    margin-block-start: calc(-1 * var(--spacing-sidebar-title-padding-block));
+    color: var(--color-fg-default);
+
+    > button {
+      background-color: var(--color-bg-inset);
+      border-bottom: var(--border-single);
+    }
+
+    aside[data-side='left'] & {
+      transform: translate(
+        calc(100% + var(--dimension-border-width-sm)),
+        calc(-1 * var(--spacing-sidebar-padding-block))
+      );
+    }
+
+    aside[data-side='right'] & {
+      transform: translate(-100cqi, calc(-1 * var(--spacing-sidebar-padding-block)));
+    }
+  }
+
+  @container fixed-sidebar (width) {
+    display: contents;
+    color: inherit;
+
+    > button {
+      display: none;
+    }
+  }
+}

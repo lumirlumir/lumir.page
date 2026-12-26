@@ -32,8 +32,10 @@ export function Toc({ label, headings }: TocProps) {
   return (
     <ul className={styles.toc} aria-label={label}>
       {headings.map(({ id, text, depth }) => (
-        <li key={id} data-depth={depth}>
-          <a href={`#${id}`}>{text}</a>
+        <li key={id}>
+          <a className="custom-hover-effect" href={`#${id}`} data-depth={depth}>
+            {text}
+          </a>
         </li>
       ))}
     </ul>

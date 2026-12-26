@@ -139,7 +139,7 @@ describe('markdown-to-html', () => {
           title: 'Awesome Title {#post-slug}',
           description: 'A **brief** summary with `code` and HTML<sup>tags</sup>.',
         }),
-        '<h1 id="post-slug"><a aria-hidden="true" tabindex="-1" href="#post-slug"></a>Awesome Title</h1>\n<blockquote>\n<p>A <strong>brief</strong> summary with <code>code</code> and HTML<sup>tags</sup>.</p>\n</blockquote>\n<p>Body paragraph</p>',
+        '<h1 id="post-slug">Awesome Title<a aria-hidden="true" tabindex="-1" href="#post-slug"></a></h1>\n<blockquote>\n<p>A <strong>brief</strong> summary with <code>code</code> and HTML<sup>tags</sup>.</p>\n</blockquote>\n<p>Body paragraph</p>',
       );
     });
 
@@ -153,7 +153,7 @@ describe('markdown-to-html', () => {
     it('should add an H1 heading when `title` option is provided', async () => {
       const markdown = 'Foo Bar Baz';
       const html =
-        '<h1 id="awesome-title"><a aria-hidden="true" tabindex="-1" href="#awesome-title"></a>Awesome Title</h1>\n<p>Foo Bar Baz</p>';
+        '<h1 id="awesome-title">Awesome Title<a aria-hidden="true" tabindex="-1" href="#awesome-title"></a></h1>\n<p>Foo Bar Baz</p>';
 
       assert.strictEqual(
         await markdownToHtml(markdown, { lang: 'ko', title: 'Awesome Title' }),
@@ -164,7 +164,7 @@ describe('markdown-to-html', () => {
     it('should use custom Markdown heading IDs when adding self-link anchors', async () => {
       const markdown = '# Awesome Title {#1-custom-title}';
       const html =
-        '<h1 id="1-custom-title"><a aria-hidden="true" tabindex="-1" href="#1-custom-title"></a>Awesome Title</h1>';
+        '<h1 id="1-custom-title">Awesome Title<a aria-hidden="true" tabindex="-1" href="#1-custom-title"></a></h1>';
 
       assert.strictEqual(await markdownToHtml(markdown, { lang: 'ko' }), html);
     });
@@ -178,7 +178,7 @@ describe('markdown-to-html', () => {
 
       assert.include(
         html,
-        '<h2 id="references"><a aria-hidden="true" tabindex="-1" href="#references"></a>참고 링크</h2>',
+        '<h2 id="references">참고 링크<a aria-hidden="true" tabindex="-1" href="#references"></a></h2>',
       );
       assert.include(html, `<li><a href="${url}">octocat/Hello-World#42</a></li>`);
       assert.include(html, 'data-footnotes');
@@ -284,46 +284,46 @@ describe('markdown-to-html', () => {
     it('should add GitHub-style IDs and self-link anchors to Markdown headings', async () => {
       const markdown = '# Awesome Title\n\n## Usage Guide';
       const html =
-        '<h1 id="awesome-title"><a aria-hidden="true" tabindex="-1" href="#awesome-title"></a>Awesome Title</h1>\n<h2 id="usage-guide"><a aria-hidden="true" tabindex="-1" href="#usage-guide"></a>Usage Guide</h2>';
+        '<h1 id="awesome-title">Awesome Title<a aria-hidden="true" tabindex="-1" href="#awesome-title"></a></h1>\n<h2 id="usage-guide">Usage Guide<a aria-hidden="true" tabindex="-1" href="#usage-guide"></a></h2>';
 
       assert.strictEqual(await markdownToHtml(markdown, { lang: 'ko' }), html);
     });
 
-    it('should add empty self-link anchors to every Markdown heading level', async () => {
+    it('should append empty self-link anchors to every Markdown heading level', async () => {
       const markdown =
         '# Heading 1\n\n## Heading 2\n\n### Heading 3\n\n#### Heading 4\n\n##### Heading 5\n\n###### Heading 6';
       const html = await markdownToHtml(markdown, { lang: 'ko' });
 
       assert.include(
         html,
-        '<h1 id="heading-1"><a aria-hidden="true" tabindex="-1" href="#heading-1"></a>Heading 1</h1>',
+        '<h1 id="heading-1">Heading 1<a aria-hidden="true" tabindex="-1" href="#heading-1"></a></h1>',
       );
       assert.include(
         html,
-        '<h2 id="heading-2"><a aria-hidden="true" tabindex="-1" href="#heading-2"></a>Heading 2</h2>',
+        '<h2 id="heading-2">Heading 2<a aria-hidden="true" tabindex="-1" href="#heading-2"></a></h2>',
       );
       assert.include(
         html,
-        '<h3 id="heading-3"><a aria-hidden="true" tabindex="-1" href="#heading-3"></a>Heading 3</h3>',
+        '<h3 id="heading-3">Heading 3<a aria-hidden="true" tabindex="-1" href="#heading-3"></a></h3>',
       );
       assert.include(
         html,
-        '<h4 id="heading-4"><a aria-hidden="true" tabindex="-1" href="#heading-4"></a>Heading 4</h4>',
+        '<h4 id="heading-4">Heading 4<a aria-hidden="true" tabindex="-1" href="#heading-4"></a></h4>',
       );
       assert.include(
         html,
-        '<h5 id="heading-5"><a aria-hidden="true" tabindex="-1" href="#heading-5"></a>Heading 5</h5>',
+        '<h5 id="heading-5">Heading 5<a aria-hidden="true" tabindex="-1" href="#heading-5"></a></h5>',
       );
       assert.include(
         html,
-        '<h6 id="heading-6"><a aria-hidden="true" tabindex="-1" href="#heading-6"></a>Heading 6</h6>',
+        '<h6 id="heading-6">Heading 6<a aria-hidden="true" tabindex="-1" href="#heading-6"></a></h6>',
       );
     });
 
     it('should preserve authored links and inline code when adding an empty heading self-link', async () => {
       const markdown = '## [Documentation](https://example.com) and `code`';
       const html =
-        '<h2 id="documentation-and-code"><a aria-hidden="true" tabindex="-1" href="#documentation-and-code"></a><a href="https://example.com">Documentation</a> and <code>code</code></h2>';
+        '<h2 id="documentation-and-code"><a href="https://example.com">Documentation</a> and <code>code</code><a aria-hidden="true" tabindex="-1" href="#documentation-and-code"></a></h2>';
 
       assert.strictEqual(await markdownToHtml(markdown, { lang: 'ko' }), html);
     });
@@ -331,7 +331,7 @@ describe('markdown-to-html', () => {
     it('should add unique GitHub-style IDs and self-link anchors to duplicate Markdown headings', async () => {
       const markdown = '# Repeat\n\n# Repeat';
       const html =
-        '<h1 id="repeat"><a aria-hidden="true" tabindex="-1" href="#repeat"></a>Repeat</h1>\n<h1 id="repeat-1"><a aria-hidden="true" tabindex="-1" href="#repeat-1"></a>Repeat</h1>';
+        '<h1 id="repeat">Repeat<a aria-hidden="true" tabindex="-1" href="#repeat"></a></h1>\n<h1 id="repeat-1">Repeat<a aria-hidden="true" tabindex="-1" href="#repeat-1"></a></h1>';
 
       assert.strictEqual(await markdownToHtml(markdown, { lang: 'ko' }), html);
     });
@@ -339,7 +339,7 @@ describe('markdown-to-html', () => {
     it('should add GitHub-style IDs and self-link anchors to raw HTML headings', async () => {
       const markdown = '<h2>Raw HTML Heading</h2>';
       const html =
-        '<h2 id="raw-html-heading"><a aria-hidden="true" tabindex="-1" href="#raw-html-heading"></a>Raw HTML Heading</h2>';
+        '<h2 id="raw-html-heading">Raw HTML Heading<a aria-hidden="true" tabindex="-1" href="#raw-html-heading"></a></h2>';
 
       assert.strictEqual(await markdownToHtml(markdown, { lang: 'ko' }), html);
     });
@@ -347,7 +347,7 @@ describe('markdown-to-html', () => {
     it('should preserve explicit raw HTML heading IDs when adding self-link anchors', async () => {
       const markdown = '<h2 id="custom-heading">Raw HTML Heading</h2>';
       const html =
-        '<h2 id="custom-heading"><a aria-hidden="true" tabindex="-1" href="#custom-heading"></a>Raw HTML Heading</h2>';
+        '<h2 id="custom-heading">Raw HTML Heading<a aria-hidden="true" tabindex="-1" href="#custom-heading"></a></h2>';
 
       assert.strictEqual(await markdownToHtml(markdown, { lang: 'ko' }), html);
     });
@@ -356,9 +356,10 @@ describe('markdown-to-html', () => {
       const markdown = '# Area $A$';
       const html = await markdownToHtml(markdown, { lang: 'ko' });
 
+      assert.include(html, '<h1 id="area-a">Area <span class="katex">');
       assert.include(
         html,
-        '<h1 id="area-a"><a aria-hidden="true" tabindex="-1" href="#area-a"></a>Area <span class="katex">',
+        '<a aria-hidden="true" tabindex="-1" href="#area-a"></a></h1>',
       );
       assert.notInclude(html, 'id="area-aaa"');
     });
@@ -390,7 +391,7 @@ describe('markdown-to-html', () => {
     it('should convert code blocks with syntax highlighting - 1', async () => {
       const markdown = '```js\nconsole.log("Hello, world!");\n```';
       const html =
-        '<pre><code class="language-js"><span class="pl-en">console</span>.<span class="pl-c1">log</span>(<span class="pl-s"><span class="pl-pds">"</span>Hello, world!<span class="pl-pds">"</span></span>);\n</code></pre>';
+        '<pre class="custom-scrollbar"><code class="language-js"><span class="pl-en">console</span>.<span class="pl-c1">log</span>(<span class="pl-s"><span class="pl-pds">"</span>Hello, world!<span class="pl-pds">"</span></span>);\n</code></pre>';
 
       assert.strictEqual(await markdownToHtml(markdown, { lang: 'ko' }), html);
     });
@@ -398,7 +399,7 @@ describe('markdown-to-html', () => {
     it('should convert code blocks with syntax highlighting - 2', async () => {
       const markdown = '```md\n# Heading\n```';
       const html =
-        '<pre><code class="language-md"><span class="pl-mh"># <span class="pl-en">Heading</span></span>\n</code></pre>';
+        '<pre class="custom-scrollbar"><code class="language-md"><span class="pl-mh"># <span class="pl-en">Heading</span></span>\n</code></pre>';
 
       assert.strictEqual(await markdownToHtml(markdown, { lang: 'ko' }), html);
     });
@@ -409,7 +410,10 @@ describe('markdown-to-html', () => {
         { lang: 'ko' },
       );
 
-      assert.include(html, '각주</h2>');
+      assert.include(
+        html,
+        '각주<a aria-hidden="true" tabindex="-1" href="#footnote-label"></a></h2>',
+      );
       assert.include(html, 'aria-describedby="footnote-label"');
       assert.include(html, 'aria-label="각주 참조 1로 돌아가기"');
       assert.include(html, 'aria-label="각주 참조 1-2로 돌아가기"');
@@ -424,7 +428,10 @@ describe('markdown-to-html', () => {
         { lang: 'en' },
       );
 
-      assert.include(html, 'Footnotes</h2>');
+      assert.include(
+        html,
+        'Footnotes<a aria-hidden="true" tabindex="-1" href="#footnote-label"></a></h2>',
+      );
       assert.include(html, 'aria-describedby="footnote-label"');
       assert.include(html, 'aria-label="Back to reference 1"');
       assert.include(html, 'aria-label="Back to reference 1-2"');
@@ -438,7 +445,10 @@ describe('markdown-to-html', () => {
         lang: 'ko',
       });
 
-      assert.include(html, '각주</h2>');
+      assert.include(
+        html,
+        '각주<a aria-hidden="true" tabindex="-1" href="#footnote-label"></a></h2>',
+      );
       assert.include(html, 'aria-label="각주 참조 1로 돌아가기"');
     });
   });

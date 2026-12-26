@@ -7,8 +7,8 @@
     color: var(--color-fg-accent);
 
     &:focus-visible {
-      outline: 2px solid var(--color-focus-outline);
-      outline-offset: -2px;
+      outline: var(--dimension-border-width-md) solid var(--color-fg-accent);
+      outline-offset: var(--spacing-focus-inset);
 
       &:not([class]) {
         outline-offset: 0;
@@ -26,20 +26,22 @@
   }
 
   blockquote {
-    padding: 0 1em;
+    padding: 0 var(--spacing-relative-md);
     margin: 0;
     color: var(--color-fg-muted);
-    border-left: 0.25em solid var(--color-border-default);
+    border-left: var(--dimension-border-width-lg) solid var(--color-border-default);
   }
 
   :is(code, pre) {
     font-family: var(--font-stack-monospace);
+    /* stylelint-disable-next-line declaration-property-value-allowed-list --
+    Scale code relative to the surrounding font size. */
     font-size: 0.875em;
     border-radius: var(--border-radius-md);
   }
 
   code {
-    padding: 0.2em 0.4em;
+    padding: var(--spacing-relative-xs) var(--spacing-relative-sm);
     white-space: break-spaces;
     background-color: var(--color-bg-neutral-muted);
   }
@@ -58,74 +60,72 @@
   }
 
   :is(h1, h2, h3, h4, h5, h6) {
-    margin-top: var(--size-24);
+    margin-top: var(--spacing-static-lg);
     margin-bottom: var(--spacing-static-md);
     line-height: var(--line-height-tight);
     scroll-margin-top: calc(
-      var(--size-header-height) + var(--size-16)
-    ); /* Keep linked headings visible below the sticky header. */
+      var(--dimension-scroll-progress-height) + var(--spacing-static-sm)
+    );
 
     code {
-      padding: 0 0.2em;
+      padding: 0 var(--spacing-relative-xs);
       font-size: inherit;
     }
 
-    > a[aria-hidden='true'][href^='#'] {
-      float: left;
-      padding-right: var(--spacing-static-xs);
-      margin-left: calc(var(--size-24) * -1);
-      color: var(--color-fg-default);
-      text-decoration: none;
+    &:has(> a[aria-hidden='true'][href^='#']) {
+      padding-inline-end: calc(5 * var(--spacing-relative-xs));
+    }
 
-      &:focus {
-        outline: none;
-      }
+    > a[aria-hidden='true'][href^='#'] {
+      position: absolute;
+      padding-inline-start: var(--spacing-relative-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-fg-muted);
+      text-decoration: none;
     }
 
     &:is(:hover, :focus-within) > a[aria-hidden='true'][href^='#']::before {
       display: inline-block;
-      width: var(--size-20);
-      height: var(--size-20);
-      content: '';
-      background-color: currentcolor;
-      mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' version='1.1' aria-hidden='true'><path fill-rule='evenodd' d='M7.775 3.275a.75.75 0 001.06 1.06l1.25-1.25a2 2 0 112.83 2.83l-2.5 2.5a2 2 0 01-2.83 0 .75.75 0 00-1.06 1.06 3.5 3.5 0 004.95 0l2.5-2.5a3.5 3.5 0 00-4.95-4.95l-1.25 1.25zm-4.69 9.64a2 2 0 010-2.83l2.5-2.5a2 2 0 012.83 0 .75.75 0 001.06-1.06 3.5 3.5 0 00-4.95 0l-2.5 2.5a3.5 3.5 0 004.95 4.95l1.25-1.25a.75.75 0 00-1.06-1.06l-1.25 1.25a2 2 0 01-2.83 0z'></path></svg>");
+      content: '#';
+      scale: 1.2;
+      translate: 0 -0.06em;
     }
   }
 
   :is(h1, h2) {
-    padding-bottom: 0.3em;
-    border-bottom: 1px solid var(--color-border-muted);
+    padding-bottom: var(--spacing-relative-xs);
+    border-bottom: var(--border-single);
   }
 
   h1 {
-    margin: 0.67em 0;
+    margin: var(--spacing-relative-md) 0;
     font-size: var(--font-size-3xl);
   }
 
   h2 {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-2xl);
   }
 
   h3 {
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-xl);
   }
 
   h4 {
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-lg);
   }
 
   h5 {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-md);
   }
 
   h6 {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-md);
     color: var(--color-fg-muted);
   }
 
   hr {
-    margin: var(--size-24) 0;
-    border: 1px solid var(--color-border-muted);
+    margin: var(--spacing-static-lg) 0;
+    border: var(--border-single);
   }
 
   img {
@@ -136,14 +136,17 @@
   kbd {
     display: inline-block;
     padding: var(--spacing-static-xs);
-    font: var(--font-size-xs) var(--font-stack-monospace);
-    line-height: 10px;
+    font-family: var(--font-stack-monospace);
+    font-size: var(--font-size-xs);
+    font-style: normal;
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-tighter);
     vertical-align: middle;
     color: var(--color-fg-default);
     background-color: var(--color-bg-muted);
-    border: solid 1px var(--color-border-neutral-muted);
+    border: var(--border-single);
     border-radius: var(--border-radius-md);
-    box-shadow: inset 0 -1px 0 var(--color-border-neutral-muted);
+    box-shadow: inset 0 -1px 0 var(--color-border-default);
   }
 
   li {
@@ -152,7 +155,7 @@
     }
 
     + li {
-      margin-top: 0.25em;
+      margin-top: var(--spacing-relative-xs);
     }
   }
 
@@ -166,13 +169,20 @@
 
     code {
       padding: 0;
-      font-size: 100%;
+      font-size: inherit;
       background-color: transparent;
     }
 
     > code {
       white-space: pre;
     }
+  }
+
+  sub,
+  sup {
+    /* stylelint-disable-next-line declaration-property-value-allowed-list --
+    Scale with the surrounding text while keeping a readable minimum. */
+    font-size: max(var(--font-size-xs), 60%);
   }
 
   table {
@@ -183,8 +193,8 @@
     border-collapse: collapse;
 
     :is(th, td) {
-      padding: 6px 13px;
-      border: var(--border-default);
+      padding: var(--spacing-static-xs) var(--spacing-static-sm);
+      border: var(--border-single);
     }
 
     tr {
@@ -197,7 +207,7 @@
   }
 
   :is(ul, ol) {
-    padding-left: 2em;
+    padding-left: var(--spacing-relative-lg);
 
     ol {
       list-style-type: lower-roman;
@@ -252,11 +262,11 @@
 
         &::before {
           position: absolute;
-          inset: calc(var(--spacing-static-sm) * -1) calc(var(--spacing-static-sm) * -1)
-            calc(var(--spacing-static-sm) * -1) calc(var(--size-24) * -1);
+          inset: calc(-1 * var(--spacing-static-sm));
+          left: calc(-1 * var(--size-24));
           pointer-events: none;
           content: '';
-          border: 2px solid var(--color-border-accent-emphasis);
+          border: var(--dimension-border-width-md) solid var(--color-fg-accent);
           border-radius: var(--border-radius-md);
         }
       }
@@ -276,7 +286,7 @@
   .markdown-alert {
     padding: var(--spacing-static-sm) var(--spacing-static-md);
     margin-bottom: var(--spacing-static-md);
-    border-left: 0.25em solid var(--color-border-default);
+    border-left: var(--dimension-border-width-lg) solid var(--color-border-default);
 
     .markdown-alert-title {
       display: flex;
@@ -286,7 +296,7 @@
     }
 
     &.markdown-alert-note {
-      border-left-color: var(--color-border-accent-emphasis);
+      border-left-color: var(--color-fg-accent);
 
       .markdown-alert-title {
         color: var(--color-fg-accent);
@@ -294,7 +304,7 @@
     }
 
     &.markdown-alert-important {
-      border-left-color: var(--color-border-done-emphasis);
+      border-left-color: var(--color-fg-done);
 
       .markdown-alert-title {
         color: var(--color-fg-done);
@@ -302,7 +312,7 @@
     }
 
     &.markdown-alert-warning {
-      border-left-color: var(--color-border-attention-emphasis);
+      border-left-color: var(--color-fg-attention);
 
       .markdown-alert-title {
         color: var(--color-fg-attention);
@@ -310,7 +320,7 @@
     }
 
     &.markdown-alert-tip {
-      border-left-color: var(--color-border-success-emphasis);
+      border-left-color: var(--color-fg-success);
 
       .markdown-alert-title {
         color: var(--color-fg-success);
@@ -318,7 +328,7 @@
     }
 
     &.markdown-alert-caution {
-      border-left-color: var(--color-border-danger-emphasis);
+      border-left-color: var(--color-fg-danger);
 
       .markdown-alert-title {
         color: var(--color-fg-danger);
@@ -338,7 +348,7 @@
   .rehype-github-color {
     display: inline-block;
     margin-left: var(--spacing-static-xs);
-    border: var(--border-default);
+    border: var(--border-single);
     border-radius: var(--border-radius-circle);
   }
 

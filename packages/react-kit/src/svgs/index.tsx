@@ -334,7 +334,9 @@ export function GrPowerReset(props: SVGProps) {
 export function GrSort(props: SVGProps) {
   return SVGWrapper({
     attrs: {
-      viewBox: '0 0 24 24',
+      viewBox: '-1 -1 26 26',
+      strokeLinecap: 'round',
+      strokeLinejoin: 'round',
     },
     children: (
       <path
@@ -375,6 +377,32 @@ export function IoIosCheckmarkCircleOutline(props: SVGProps) {
   })(props);
 }
 
+export function LmLinkedIn(props: SVGProps) {
+  return SVGWrapper({
+    attrs: {
+      viewBox: '0 0 24 24',
+    },
+    children: (
+      <path
+        fillRule="evenodd"
+        d="M4 1h16q3 0 3 3v16q0 3-3 3H4q-3 0-3-3V4q0-3 3-3ZM5 9v10h3V9Zm-.2-3.2a1.7 1.7 0 1 0 3.4 0 1.7 1.7 0 1 0-3.4 0ZM10 9v10h3v-5.2c0-3 3.5-3.1 3.5 0V19h3v-6c0-5-4.5-5.1-6.5-2.9V9Z"
+      />
+    ),
+  })(props);
+}
+
+export function LmMail(props: SVGProps) {
+  return SVGWrapper({
+    attrs: {
+      viewBox: '0 0 24 24',
+      fill: 'none',
+      strokeWidth: '1.8',
+      strokeLinejoin: 'round',
+    },
+    children: <path d="M2 5h20v14H2ZM2 5l10 8 10-8" />,
+  })(props);
+}
+
 export function LmSearch(props: SVGProps) {
   return SVGWrapper({
     attrs: {
@@ -389,6 +417,20 @@ export function LmSearch(props: SVGProps) {
         fillRule="evenodd"
         strokeLinecap="round"
         strokeLinejoin="round"
+      />
+    ),
+  })(props);
+}
+
+export function LmX(props: SVGProps) {
+  return SVGWrapper({
+    attrs: {
+      viewBox: '0 0 24 24',
+    },
+    children: (
+      <path
+        fillRule="evenodd"
+        d="M18.8 2H22l-7.4 8.5L23.2 22h-6.75l-5.29-6.9L5.1 22H1.9l7.77-8.75L1.36 2h6.92l4.78 6.46ZM17.7 20h1.85L7.1 3.9H5.12Z"
       />
     ),
   })(props);

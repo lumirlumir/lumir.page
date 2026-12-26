@@ -9,17 +9,17 @@
 import type { Metadata } from 'next';
 import type { PropsWithChildren } from 'react';
 
-import { GoogleAnalytics } from '@lumir/react-kit/components';
+import { GoogleAnalytics, GoogleFont } from '@lumir/react-kit/components';
+import { cn } from '@lumir/utils';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-import { AsideToggle } from '@/components/aside-toggle';
-import { Categories } from '@/components/categories';
+import { BackToButtons } from '@/components/back-to-buttons';
 import { CursorSplash } from '@/components/cursor-splash';
+import { Footer } from '@/components/footer';
 import { LangToggle } from '@/components/lang-toggle';
-import { Links } from '@/components/links';
 import { LocalSearch } from '@/components/localsearch';
-import { Profile } from '@/components/profile';
+import { Navigation } from '@/components/navigation';
 import { ScrollProgress } from '@/components/scroll-progress';
 import { ThemeScript } from '@/components/theme-script';
 import { Title } from '@/components/title';
@@ -68,40 +68,45 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
-  nav,
   params,
 }: PropsWithChildren<LayoutProps<'/[lang]'>>) {
   const awaitedParams = await params;
   const lang = awaitedParams.lang as LangKey;
 
   return (
+    // Use `data-scroll-behavior="smooth"` to let Next.js temporarily
+    // disable smooth scrolling during page transitions.
+    // https://nextjs.org/docs/messages/missing-data-scroll-behavior
+    //
     // Use `suppressHydrationWarning` because `ThemeScript` may change the initial `data-theme`.
     // https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors
-    <html className="custom-scrollbar-y-bold" lang={lang} suppressHydrationWarning>
-      <body className={styles.body}>
+    <html
+      className={cn(styles.html, 'custom-scrollbar')}
+      lang={lang}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <body>
         <ThemeScript />
+        <GoogleFont
+          family={['Noto Serif KR:wght@200..900', 'Nanum Gothic Coding:wght@400;700']}
+        />
         <ConfigProvider>
           <ThemeProvider>
             <CursorSplash />
-            <ScrollProgress className={styles['scroll-progress']} />
+            <ScrollProgress />
             <header>
               <Title lang={lang} />
+              <Navigation lang={lang} />
               <div>
                 <LocalSearch lang={lang} />
                 <LangToggle lang={lang} />
                 <ThemeToggle lang={lang} />
               </div>
             </header>
-            <aside className="custom-scrollbar-y-regular">
-              <Profile lang={lang} />
-              <Links lang={lang} />
-              <Categories lang={lang} />
-            </aside>
-            <AsideToggle className={styles['aside-toggle']} lang={lang} />
-            <aside>{nav}</aside>
-            <main>
-              <article>{children}</article>
-            </main>
+            {children}
+            <BackToButtons lang={lang} />
+            <Footer lang={lang} />
 
             <Analytics />
             <SpeedInsights />

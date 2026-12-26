@@ -1,0 +1,37 @@
+.back-to-buttons {
+  position: fixed;
+  right: calc(var(--spacing-fluid-md) + env(safe-area-inset-right));
+  bottom: calc(var(--spacing-fluid-md) + env(safe-area-inset-bottom));
+  z-index: var(--z-index-back-to-buttons);
+  display: grid;
+  gap: var(--spacing-static-sm);
+  transition-duration: var(--duration-fast);
+  transition-property: opacity, visibility;
+
+  &[inert],
+  aside:has([aria-expanded='true']) ~ & {
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  > button {
+    display: grid;
+    place-items: center;
+    width: var(--size-40);
+    aspect-ratio: 1;
+    font-size: var(--font-size-lg);
+    color: inherit;
+    cursor: pointer;
+    background: var(--color-bg-default);
+    border: var(--border-single);
+    border-radius: var(--border-radius-circle);
+    transition-duration: inherit;
+    transition-property: color, border-color;
+
+    &:is(:hover, :focus-visible) {
+      color: var(--color-fg-accent);
+      border-color: var(--color-fg-accent);
+    }
+  }
+}
