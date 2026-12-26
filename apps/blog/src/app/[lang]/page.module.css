@@ -88,12 +88,6 @@
   > footer {
     padding-top: var(--spacing-static-md);
     border-top: var(--border-double);
-
-    @media (width < 1024px) {
-      > span:nth-child(2) {
-        display: none;
-      }
-    }
   }
 
   @media (width >= 1024px) {
