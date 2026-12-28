@@ -120,7 +120,7 @@
 
     h2 {
       margin: 0;
-      font-size: clamp(var(--font-size-3xl), 4vw, var(--font-size-5xl));
+      font-size: clamp(var(--font-size-3xl), 4.5vw, var(--font-size-5xl));
       font-weight: var(--font-weight-medium);
       letter-spacing: var(--letter-spacing-tighter);
     }
