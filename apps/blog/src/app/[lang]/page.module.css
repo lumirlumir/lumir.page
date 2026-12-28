@@ -1,7 +1,8 @@
 .hero {
-  padding: var(--spacing-static-lg) var(--spacing-static-md);
+  padding: var(--spacing-static-lg) var(--spacing-layout-padding-inline);
 
-  > :where(header, footer) {
+  > header,
+  > footer {
     display: flex;
     justify-content: space-between;
     font-size: var(--font-size-xs);
@@ -9,9 +10,8 @@
     letter-spacing: var(--letter-spacing-widest);
   }
 
-  > :where(header) {
+  > header {
     padding-bottom: var(--spacing-static-md);
-    color: var(--color-fg-default);
     border-bottom: var(--dimension-border-width-sm) solid var(--color-fg-muted);
   }
 
@@ -81,8 +81,6 @@
   }
 
   @media (width >= 1024px) {
-    padding: var(--spacing-static-xl) var(--spacing-static-lg) var(--spacing-static-lg);
-
     > div {
       grid-template-columns: 2fr 8fr 3fr;
 

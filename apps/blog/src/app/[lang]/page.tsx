@@ -122,10 +122,6 @@ const dictionary = {
   };
 }>;
 
-function formatPosition(position: number) {
-  return String(position).padStart(2, '0');
-}
-
 function Section({
   id,
   className,
@@ -145,7 +141,7 @@ function Section({
   return (
     <section id={id} className={styles.section}>
       <header>
-        <span>{formatPosition(position)}</span>
+        <span>{String(position).padStart(2, '0')}</span>
         <div>
           <p>{eyebrow}</p>
           <h2>{title}</h2>
@@ -177,8 +173,8 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
     <main>
       <section className={styles.hero}>
         <header>
-          <span>LUMIR'S DEV JOURNAL — ISSUE {formatPosition(monthIndex + 1)}</span>
-          <span>{joinWithMiddleDot(owner.city, currentYear).toUpperCase()}</span>
+          <span>LUMIR'S DEV JOURNAL — ISSUE</span>
+          <span>{joinWithMiddleDot(owner.city, owner.country).toUpperCase()}</span>
         </header>
 
         <div>
@@ -195,8 +191,8 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         </div>
 
         <footer>
+          <span>{joinWithMiddleDot('EDITION', currentYear)}</span>
           <span>VOL. {romanMonths[monthIndex]}</span>
-          <span>PAGE 001</span>
         </footer>
       </section>
 
