@@ -19,7 +19,7 @@
 
   > :where(div) {
     display: grid;
-    grid-template-columns: var(--size-28) 1fr;
+    grid-template: auto auto / var(--size-28) 1fr;
     gap: var(--spacing-static-md) var(--spacing-fluid-md);
     padding-block: var(--spacing-fluid-lg) var(--spacing-static-2xl);
     line-height: var(--line-height-loose);
@@ -27,6 +27,7 @@
     text-wrap: balance;
 
     > p {
+      grid-row: 1 / -1;
       margin: var(--spacing-static-sm) var(--spacing-static-sm) 0;
       font-weight: var(--font-weight-bold);
       color: var(--color-fg-accent);
@@ -36,7 +37,7 @@
 
     > h1 {
       margin: 0;
-      font-size: clamp(var(--font-size-3xl), 11vw, var(--font-size-7xl));
+      font-size: clamp(var(--font-size-4xl), 7vw, var(--font-size-8xl));
       font-weight: var(--font-weight-medium);
       line-height: var(--line-height-tighter);
       letter-spacing: var(--letter-spacing-tightest);
@@ -45,6 +46,7 @@
         display: block;
 
         &:nth-child(2) {
+          padding-left: var(--spacing-fluid-lg);
           color: transparent;
           -webkit-text-stroke: var(--dimension-border-width-sm) var(--color-fg-default);
         }
@@ -52,7 +54,6 @@
     }
 
     > div {
-      grid-column: -2;
       align-self: end;
       padding-block: var(--spacing-static-md);
       border-block: var(--border-single);
@@ -69,15 +70,7 @@
     }
 
     @media (width >= 1024px) {
-      grid-template-columns: 2fr 8fr 3fr;
-
-      > h1 {
-        font-size: clamp(var(--font-size-4xl), 6.2vw, var(--font-size-8xl));
-
-        > span:nth-child(2) {
-          padding-left: var(--spacing-fluid-lg);
-        }
-      }
+      grid-template: auto / 2fr 8fr 3fr;
     }
   }
 }
