@@ -28,7 +28,7 @@
 
     > p {
       grid-row: 1 / -1;
-      margin: var(--spacing-static-sm) var(--spacing-static-sm) 0;
+      margin: var(--spacing-static-sm) 0;
       font-weight: var(--font-weight-bold);
       color: var(--color-fg-accent);
       letter-spacing: var(--letter-spacing-widest);

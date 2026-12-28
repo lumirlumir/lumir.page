@@ -412,8 +412,8 @@ describe('localsearch', () => {
 
       assert.ok(dialog);
       assert.ok(input);
-      screen.container.style.setProperty('--color-bg-default', 'white');
-      screen.container.style.setProperty('--color-bg-neutral-muted', 'silver');
+      screen.container.style.setProperty('--border-single', '1px solid silver');
+      screen.container.style.setProperty('--color-fg-accent', 'red');
       await screen.getByRole('button', { name: 'Search', exact: true }).click();
       assert.isTrue(dialog.open);
       assert.strictEqual(
@@ -450,8 +450,8 @@ describe('localsearch', () => {
       assert.strictEqual(first.getAttribute('data-active'), 'true');
       assert.strictEqual(second.getAttribute('data-active'), 'false');
       assert.isTrue(second.matches(':hover'));
-      assert.strictEqual(getComputedStyle(first).backgroundColor, 'rgb(192, 192, 192)');
-      assert.strictEqual(getComputedStyle(second).backgroundColor, 'rgb(255, 255, 255)');
+      assert.strictEqual(getComputedStyle(first).borderColor, 'rgb(255, 0, 0)');
+      assert.strictEqual(getComputedStyle(second).borderColor, 'rgb(192, 192, 192)');
       assert.strictEqual(document.activeElement, input);
       await userEvent.keyboard('{Enter}');
       assert.strictEqual(firstClick.mock.calls.length, 1);
