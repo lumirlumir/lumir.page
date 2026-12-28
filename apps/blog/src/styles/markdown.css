@@ -283,6 +283,11 @@
     }
   }
 
+  .katex-display {
+    padding-block: var(--spacing-relative-sm);
+    overflow-x: auto;
+  }
+
   .markdown-alert {
     padding: var(--spacing-static-sm) var(--spacing-static-md);
     margin-bottom: var(--spacing-static-md);
