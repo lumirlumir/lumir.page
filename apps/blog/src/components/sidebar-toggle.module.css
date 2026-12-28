@@ -5,7 +5,10 @@
   width: var(--dimension-sidebar-toggle-size);
   height: var(--dimension-sidebar-toggle-size);
   margin: 0 calc(-1 * var(--spacing-sidebar-padding-inline));
-  transition: transform var(--duration-normal);
+  transition:
+    transform var(--duration-normal),
+    opacity var(--duration-fast),
+    visibility var(--duration-fast);
 
   > span {
     z-index: var(--z-index-sidebar-toggle-icon);
@@ -18,6 +21,11 @@
     cursor: pointer;
     background: transparent;
     border: 0;
+  }
+
+  &:where([inert]) {
+    visibility: hidden;
+    opacity: 0;
   }
 
   &:where(:has(> button[aria-expanded='false'])) {
@@ -44,7 +52,9 @@
 
   @container fixed-sidebar (width) {
     display: contents;
+    visibility: visible;
     color: inherit;
+    opacity: 1;
 
     > button {
       display: none;

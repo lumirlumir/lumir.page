@@ -102,4 +102,22 @@ describe('sidebar-toggle', () => {
       assert.strictEqual(target.getAttribute('aria-expanded'), 'false'),
     );
   });
+
+  it('should hide both toggles on scroll down and restore them after scrolling up one pixel on a long page', async () => {
+    const screen = await render(
+      <div style={{ height: '40000px' }}>
+        <SidebarToggle lang="en" title="Categories" />
+        <SidebarToggle lang="en" title="Sort" />
+      </div>,
+      { wrapper: SidebarProvider },
+    );
+
+    window.scrollTo(0, 200);
+    await vi.waitFor(() =>
+      assert.lengthOf(screen.container.querySelectorAll('[inert]'), 2),
+    );
+
+    window.scrollTo(0, 199);
+    await vi.waitFor(() => assert.isNull(screen.container.querySelector('[inert]')));
+  });
 });

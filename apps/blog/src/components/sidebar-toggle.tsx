@@ -18,7 +18,8 @@ import 'client-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import { useEffect, useId, useRef, type PropsWithChildren } from 'react';
+import { useEffect, useId, useRef, useState, type PropsWithChildren } from 'react';
+import { usePreviousDistinct, useScrollProgress } from '@lumir/react-kit/hooks';
 import { useSidebarContext } from '@/contexts/sidebar';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
 import styles from './sidebar-toggle.module.css';
@@ -47,7 +48,11 @@ export function SidebarToggle({
   const buttonRef = useRef<HTMLButtonElement>(null);
   const id = useId();
   const [activeId, setActiveId] = useSidebarContext();
+  const [scrollY, setScrollY] = useState<number>(0);
+  const scrollingDown = scrollY > usePreviousDistinct<number>(scrollY);
   const visible = activeId === id;
+
+  useScrollProgress(() => setScrollY(Math.max(0, window.scrollY)));
 
   useEffect(() => {
     const button = buttonRef.current;
@@ -120,7 +125,7 @@ export function SidebarToggle({
   }, [visible, setActiveId]);
 
   return (
-    <span className={styles['sidebar-toggle']}>
+    <span className={styles['sidebar-toggle']} inert={scrollingDown && !visible}>
       <span aria-hidden="true">{children}</span>
       <button
         ref={buttonRef}
