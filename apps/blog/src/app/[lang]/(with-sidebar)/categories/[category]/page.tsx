@@ -6,6 +6,7 @@
 // Import
 // --------------------------------------------------------------------------------
 
+import type { Metadata } from 'next';
 import { PageHeader } from '@/components/page-header';
 import { PostCard } from '@/components/post-card';
 import { PostList } from '@/components/post-list';
@@ -83,6 +84,21 @@ export async function generateStaticParams(): Promise<
         category,
       })),
   );
+}
+
+/**
+ * @see https://nextjs.org/docs/app/api-reference/functions/generate-metadata
+ */
+export async function generateMetadata({
+  params,
+}: PageProps<'/[lang]/categories/[category]'>): Promise<Metadata> {
+  const awaitedParams = await params;
+  const category = awaitedParams.category as CategoryKey;
+  const lang = awaitedParams.lang as LangKey;
+
+  return {
+    title: categoryMeta[category].name[lang],
+  };
 }
 
 // --------------------------------------------------------------------------------
