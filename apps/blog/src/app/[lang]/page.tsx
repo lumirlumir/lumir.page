@@ -25,8 +25,7 @@ import styles from './page.module.css';
 const markdownCollection = createMarkdownCollection();
 const now = new Date();
 const currentYear = now.getFullYear().toString();
-const monthIndex = now.getMonth();
-const romanMonths = [
+const romanMonth = [
   'I',
   'II',
   'III',
@@ -39,36 +38,36 @@ const romanMonths = [
   'X',
   'XI',
   'XII',
-] as const;
+][now.getMonth()];
 const owner = author[githubRepoOwner];
 const miscKeys = ['projects', 'community', 'about'] as const;
 const dictionary = {
   ko: {
     hero: {
-      title: ['기술을 읽고,', '구조를 그리며,', '경험을 기록합니다.'],
+      title: ['기술을 읽고,', '생각을 엮어', '글로 남깁니다.'],
       description:
-        '코드가 제품이 되는 과정에서 발견한 설계, 성능, 협업의 장면을 오래 읽히는 글로 엮습니다.',
-      tagline: '사유와 실험을 위한 기술 에디토리얼',
+        '소프트웨어를 만들고 오픈소스에 기여하며 배운 것들을 기록하고, 함께 쌓은 경험과 생각을 나눕니다.',
+      tagline: '기술과 사유를 담은 에디토리얼',
     },
     posts: {
       created: {
         title: '최근에 쓴 글',
-        description: '지금 고민하고 실험하는 것들을 가장 먼저 전합니다.',
+        description: '새롭게 알게 된 것들을 글로 담았습니다.',
       },
       updated: {
         title: '최근에 다듬은 글',
-        description: '이전에 쓴 글에 새로 알게 된 내용을 더하고 다듬었습니다.',
+        description: '지난 글에 새로운 생각을 덧붙였습니다.',
       },
-      series: {
-        title: '시리즈로 읽기',
-        description: '하나의 질문을 여러 각도에서 탐색한 연작입니다.',
+      snippets: {
+        title: '짧은 글',
+        description: '잊지 않으려 틈틈이 적어 둔 기록들을 모았습니다.',
       },
     },
     misc: {
       title: '그 밖의 작업들',
       description: '만들어 온 것들, 함께한 사람들, 그리고 나.',
       links: {
-        projects: '작은 불편에서 시작해 직접 만들거나 함께 다듬어 온 것들입니다.',
+        projects: '작은 불편에서 시작해 직접 만들거나 함께 다듬어 온 흔적들입니다.',
         community: '발표와 개발자 커뮤니티를 통해 지식과 경험을 나눈 기록입니다.',
         about: '저에 대한 간단한 이야기입니다.',
       },
@@ -76,23 +75,23 @@ const dictionary = {
   },
   en: {
     hero: {
-      title: ['Reading technology,', 'mapping systems,', 'recording experience.'],
+      title: ['Reading code,', 'linking ideas,', 'telling stories.'],
       description:
-        'We shape the design, performance, and collaboration found where code becomes a product into writing made to last.',
-      tagline: 'A technical editorial for reflection and experiment',
+        'I put into words what we learn building software and contributing to open source.',
+      tagline: 'An Editorial on Tech and Thought',
     },
     posts: {
       created: {
-        title: 'Latest writing',
-        description: 'The questions and experiments currently on the desk.',
+        title: 'Latest Writing',
+        description: "What I've learned of late, in my own words.",
       },
       updated: {
-        title: 'Recently updated',
-        description: "Earlier writing revisited in light of what I've learned.",
+        title: 'Revisited Writing',
+        description: 'New thoughts and experiences woven into earlier writing.',
       },
-      series: {
-        title: 'Read by series',
-        description: 'Sequences that explore one question from several angles.',
+      snippets: {
+        title: 'Short Reads',
+        description: 'Notes gathered along the way, lest I forget.',
       },
     },
     misc: {
@@ -112,7 +111,7 @@ const dictionary = {
     readonly tagline: string;
   };
   readonly posts: Record<
-    'created' | 'updated' | 'series',
+    'created' | 'updated' | 'snippets',
     { readonly title: string; readonly description: string }
   >;
   readonly misc: {
@@ -177,12 +176,12 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
     <main>
       <section className={styles.hero}>
         <header>
-          <span>LUMIR'S DEV JOURNAL — ISSUE</span>
+          <span>LUMIR'S DEV JOURNAL</span>
           <span>{joinWithMiddleDot(owner.city, owner.country).toUpperCase()}</span>
         </header>
 
         <div>
-          <p>CODE, SYSTEMS &amp; THE HUMAN BETWEEN</p>
+          <p>CODE, OPEN SOURCE &amp; THE PEOPLE BEHIND IT</p>
           <h1>
             {dict.hero.title.map(line => (
               <span key={line}>{line}</span>
@@ -196,7 +195,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
 
         <footer>
           <span>{joinWithMiddleDot('EDITION', currentYear)}</span>
-          <span>VOL. {romanMonths[monthIndex]}</span>
+          <span>VOL. {romanMonth}</span>
         </footer>
       </section>
 
@@ -204,7 +203,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         id="created"
         className={styles.posts}
         position={1}
-        eyebrow="RECENT NOTES"
+        eyebrow="FROM THE DESK"
         {...dict.posts.created}
       >
         {postsByCreated.map(post => (
@@ -216,7 +215,7 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         id="updated"
         className={styles.posts}
         position={2}
-        eyebrow="RECENT UPDATES"
+        eyebrow="FROM THE ARCHIVE"
         {...dict.posts.updated}
       >
         {postsByUpdated.map(post => (
@@ -225,11 +224,11 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
       </Section>
 
       <Section
-        id="series"
+        id="snippets"
         className={styles.posts}
         position={3}
-        eyebrow="CURATED SEQUENCES"
-        {...dict.posts.series}
+        eyebrow="SNIPPETS"
+        {...dict.posts.snippets}
       >
         {posts.slice(0, 3).map(post => (
           <PostCard key={post.id} vMarkdownFileMeta={post} />

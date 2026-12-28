@@ -134,7 +134,7 @@
       }
     }
 
-    &:not([id='series']) > div {
+    &:not([id='snippets']) > div {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
