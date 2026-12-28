@@ -13,10 +13,6 @@
     padding-bottom: var(--spacing-static-md);
     color: var(--color-fg-default);
     border-bottom: var(--dimension-border-width-sm) solid var(--color-fg-muted);
-
-    > p {
-      margin: 0;
-    }
   }
 
   > :where(div) {
@@ -112,8 +108,7 @@
   }
 }
 
-.posts,
-.notes {
+.section {
   padding: var(--spacing-static-2xl) var(--spacing-layout-padding-inline);
   border-top: var(--dimension-border-width-sm) solid var(--color-fg-muted);
 
@@ -129,7 +124,6 @@
     margin-bottom: var(--spacing-static-xl);
     line-height: var(--line-height-tighter);
     word-break: keep-all;
-    text-wrap: balance;
     border-bottom: var(--border-double);
 
     > span {
@@ -148,7 +142,7 @@
       color: var(--color-fg-muted);
     }
 
-    > div > p {
+    > :where(div) > p {
       margin: 0 0 var(--spacing-static-sm);
       font-size: var(--font-size-xs);
       color: var(--color-fg-muted);
@@ -164,13 +158,12 @@
   }
 
   @media (width >= 1024px) {
-    padding-inline: var(--spacing-static-lg);
-
     > header {
       grid-template-columns: 1fr 3fr 2fr;
 
       > p {
         grid-column: auto;
+        text-align: right;
       }
     }
 
@@ -180,32 +173,40 @@
   }
 }
 
-.posts > div {
+.posts {
   gap: var(--spacing-static-lg);
 }
 
-.notes > div > a {
+.misc > a {
   display: flex;
   flex-direction: column;
-  min-height: calc(2 * var(--size-128));
   padding: var(--spacing-static-lg);
-  font-size: var(--font-size-xs);
   border: var(--border-single);
+  transition-duration: var(--duration-fast);
+  transition-property: color, background-color;
 
   > h3 {
-    margin: var(--spacing-static-xl) 0 var(--spacing-static-md);
-    font-size: var(--font-size-lg);
+    margin: var(--spacing-static-md) 0;
     letter-spacing: var(--letter-spacing-widest);
+
+    &:lang(ko) {
+      font-size: var(--font-size-xl);
+    }
+
+    &:lang(en) {
+      font-size: var(--font-size-lg);
+    }
   }
 
   > p {
-    margin: 0;
+    margin: 0 0 calc(4 * var(--spacing-static-lg));
     font-size: var(--font-size-sm);
     line-height: var(--line-height-loose);
+    letter-spacing: var(--letter-spacing-tight);
     word-break: keep-all;
   }
 
-  > span:last-child {
+  > span {
     margin: auto 0 0 auto;
     font-size: var(--font-size-lg);
   }

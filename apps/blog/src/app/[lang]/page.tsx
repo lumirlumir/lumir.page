@@ -7,10 +7,11 @@
 // --------------------------------------------------------------------------------
 
 import Link from 'next/link';
+import type { PropsWithChildren } from 'react';
 import { PostCard } from '@/components/post-card';
 import { author } from '@/data/author';
 import type { LangKey, LangRecord } from '@/data/lang';
-import { navKeys, navMeta } from '@/data/nav';
+import { navMeta } from '@/data/nav';
 import { githubRepoOwner } from '@/data/site';
 import { compareMarkdownDocument } from '@/utils/compare';
 import { joinWithMiddleDot } from '@/utils/join';
@@ -21,36 +22,29 @@ import styles from './page.module.css';
 // Typedef
 // --------------------------------------------------------------------------------
 
-type FieldNoteKey = 'contributions' | 'projects' | 'community';
-
 interface LandingDictionary {
   readonly hero: {
     readonly title: readonly [string, string, string];
     readonly description: string;
-    readonly note: string;
-    readonly callToAction: string;
+    readonly tagline: string;
+    readonly linkLabel: string;
   };
-  readonly sections: Record<(typeof postSections)[number]['id'], SectionDictionary>;
-  readonly fieldNotes: SectionDictionary & {
-    readonly descriptions: Record<FieldNoteKey, string>;
+  readonly posts: Record<
+    (typeof postSections)[number]['id'],
+    { readonly title: string; readonly description: string }
+  >;
+  readonly misc: {
+    readonly title: string;
+    readonly description: string;
+    readonly links: Record<(typeof miscKeys)[number], string>;
   };
-}
-
-interface SectionDictionary {
-  readonly title: string;
-  readonly description: string;
-}
-
-interface SectionHeaderProps {
-  readonly position: number;
-  readonly eyebrow: string;
-  readonly section: SectionDictionary;
 }
 
 // --------------------------------------------------------------------------------
 // Helper
 // --------------------------------------------------------------------------------
 
+const markdownCollection = createMarkdownCollection();
 const now = new Date();
 const currentYear = now.getFullYear().toString();
 const monthIndex = now.getMonth();
@@ -69,24 +63,22 @@ const romanMonths = [
   'XII',
 ] as const;
 const owner = author[githubRepoOwner];
-const markdownCollection = createMarkdownCollection();
-
 const postSections = [
   { id: 'series', eyebrow: 'CURATED SEQUENCES' },
   { id: 'popular', eyebrow: 'MOST READ' },
   { id: 'latest', eyebrow: 'RECENT NOTES' },
 ] as const;
-
+const miscKeys = ['projects', 'community', 'about'] as const;
 const dictionary = {
   ko: {
     hero: {
       title: ['기술을 읽고,', '구조를 그리며,', '경험을 기록합니다.'],
       description:
         '코드가 제품이 되는 과정에서 발견한 설계, 성능, 협업의 장면을 오래 읽히는 글로 엮습니다.',
-      note: '사유와 실험을 위한 기술 에디토리얼',
-      callToAction: '오늘의 컬렉션 보기',
+      tagline: '사유와 실험을 위한 기술 에디토리얼',
+      linkLabel: '오늘의 컬렉션 보기',
     },
-    sections: {
+    posts: {
       series: {
         title: '시리즈로 읽기',
         description: '하나의 질문을 여러 각도에서 탐색한 연작입니다.',
@@ -100,13 +92,13 @@ const dictionary = {
         description: '지금 고민하고 실험하는 것들을 가장 먼저 전합니다.',
       },
     },
-    fieldNotes: {
-      title: '저널 밖의 작업',
-      description: '글과 코드 사이에서 이어지는 공개 작업과 작은 모임들.',
-      descriptions: {
-        contributions: '오픈소스에 남긴 작은 개선과 배운 점을 정리합니다.',
-        projects: '문제를 관찰하고 직접 만든 도구의 제작기를 기록합니다.',
-        community: '함께 읽고 쓰며 성장하는 개발자 커뮤니티의 소식입니다.',
+    misc: {
+      title: '그 밖의 작업들',
+      description: '만들어 온 것들, 함께한 사람들, 그리고 나.',
+      links: {
+        projects: '작은 불편에서 시작해 직접 만들거나 함께 다듬어 온 것들입니다.',
+        community: '발표와 개발자 커뮤니티를 통해 지식과 경험을 나눈 기록입니다.',
+        about: '저에 대한 간단한 이야기입니다.',
       },
     },
   },
@@ -115,10 +107,10 @@ const dictionary = {
       title: ['Reading technology,', 'mapping systems,', 'recording experience.'],
       description:
         'We shape the design, performance, and collaboration found where code becomes a product into writing made to last.',
-      note: 'A technical editorial for reflection and experiment',
-      callToAction: "View today's collection",
+      tagline: 'A technical editorial for reflection and experiment',
+      linkLabel: "View today's collection",
     },
-    sections: {
+    posts: {
       series: {
         title: 'Read by series',
         description: 'Sequences that explore one question from several angles.',
@@ -132,14 +124,13 @@ const dictionary = {
         description: 'The questions and experiments currently on the desk.',
       },
     },
-    fieldNotes: {
-      title: 'Work beyond the journal',
-      description: 'Open work and small gatherings continuing between prose and code.',
-      descriptions: {
-        contributions: 'Small open-source improvements and the lessons they left behind.',
-        projects: 'Build logs for tools made by observing a problem first.',
-        community:
-          'News from a developer community growing by reading and writing together.',
+    misc: {
+      title: 'Other Works',
+      description: "What I've made, who I've met, and me.",
+      links: {
+        projects: 'Born of small frustrations, built by me or refined together.',
+        community: 'Lessons and stories shared in talks and dev communities.',
+        about: 'A few words about who I am.',
       },
     },
   },
@@ -149,16 +140,34 @@ function formatPosition(position: number) {
   return String(position).padStart(2, '0');
 }
 
-function SectionHeader({ position, eyebrow, section }: SectionHeaderProps) {
+function Section({
+  id,
+  className,
+  position,
+  eyebrow,
+  title,
+  description,
+  children,
+}: PropsWithChildren<{
+  readonly id?: string;
+  readonly className?: string;
+  readonly position: number;
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly description: string;
+}>) {
   return (
-    <header>
-      <span>{formatPosition(position)}</span>
-      <div>
-        <p>{eyebrow}</p>
-        <h2>{section.title}</h2>
-      </div>
-      <p>{section.description}</p>
-    </header>
+    <section id={id} className={styles.section}>
+      <header>
+        <span>{formatPosition(position)}</span>
+        <div>
+          <p>{eyebrow}</p>
+          <h2>{title}</h2>
+        </div>
+        <p>{description}</p>
+      </header>
+      <div className={className}>{children}</div>
+    </section>
   );
 }
 
@@ -169,37 +178,36 @@ function SectionHeader({ position, eyebrow, section }: SectionHeaderProps) {
 export default async function Page({ params }: PageProps<'/[lang]'>) {
   const awaitedParams = await params;
   const lang = awaitedParams.lang as LangKey;
-  const dict = dictionary[lang];
-  const vMarkdownFileMetas = await Promise.all(
-    markdownCollection.ids
-      .filter(id => id.endsWith(`.${lang}`))
-      .map(id => markdownCollection.loadVMarkdownFileMeta(id)),
-  );
-  const posts = vMarkdownFileMetas.toSorted(
-    compareMarkdownDocument('updated', 'desc', lang),
-  );
+  const { hero, posts, misc } = dictionary[lang];
+  const sortedPosts = (
+    await Promise.all(
+      markdownCollection.ids
+        .filter(id => id.endsWith(`.${lang}`))
+        .map(id => markdownCollection.loadVMarkdownFileMeta(id)),
+    )
+  ).toSorted(compareMarkdownDocument('updated', 'desc', lang));
 
   return (
     <main>
       <section className={styles.hero}>
         <header>
-          <p>LUMIR'S DEV JOURNAL — ISSUE {formatPosition(monthIndex + 1)}</p>
+          <span>LUMIR'S DEV JOURNAL — ISSUE {formatPosition(monthIndex + 1)}</span>
           <span>{joinWithMiddleDot(owner.city, currentYear).toUpperCase()}</span>
         </header>
 
         <div>
           <p>CODE, SYSTEMS &amp; THE HUMAN BETWEEN</p>
           <h1>
-            {dict.hero.title.map(line => (
+            {hero.title.map(line => (
               <span key={line}>{line}</span>
             ))}
           </h1>
           <div>
-            <p>{dict.hero.description}</p>
-            <span>{dict.hero.note}</span>
+            <p>{hero.description}</p>
+            <span>{hero.tagline}</span>
           </div>
           <a href="#series">
-            {dict.hero.callToAction}
+            {hero.linkLabel}
             <span aria-hidden="true">↘</span>
           </a>
         </div>
@@ -211,49 +219,41 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         </footer>
       </section>
 
-      {postSections.map(({ id, eyebrow }, sectionIndex) => {
-        const start = sectionIndex * 3;
-        const sectionPosts = posts.slice(start, start + 3);
+      {postSections.map(({ id, eyebrow }, index) => {
+        const start = index * 3;
 
         return (
-          <section key={id} className={styles.posts} id={id}>
-            <SectionHeader
-              position={sectionIndex + 1}
-              eyebrow={eyebrow}
-              section={dict.sections[id]}
-            />
-            <div>
-              {sectionPosts.map(post => (
-                <PostCard key={post.id} vMarkdownFileMeta={post} />
-              ))}
-            </div>
-          </section>
+          <Section
+            key={id}
+            id={id}
+            className={styles.posts}
+            position={index + 1}
+            eyebrow={eyebrow}
+            title={posts[id].title}
+            description={posts[id].description}
+          >
+            {sortedPosts.slice(start, start + 3).map(post => (
+              <PostCard key={post.id} vMarkdownFileMeta={post} />
+            ))}
+          </Section>
         );
       })}
 
-      <section className={styles.notes}>
-        <SectionHeader
-          position={postSections.length + 1}
-          eyebrow={`FIELD NOTES / ${currentYear}`}
-          section={dict.fieldNotes}
-        />
-        <div>
-          {navKeys
-            .filter((key): key is FieldNoteKey => key in dict.fieldNotes.descriptions)
-            .map((key, index) => {
-              const { name, pathname } = navMeta[key];
-
-              return (
-                <Link href={`/${lang}${pathname}`} key={key}>
-                  <span>{formatPosition(index + 1)}</span>
-                  <h3>{name.en.toUpperCase()}</h3>
-                  <p>{dict.fieldNotes.descriptions[key]}</p>
-                  <span aria-hidden="true">↗</span>
-                </Link>
-              );
-            })}
-        </div>
-      </section>
+      <Section
+        className={styles.misc}
+        position={4}
+        eyebrow="AFTERWORD"
+        title={misc.title}
+        description={misc.description}
+      >
+        {miscKeys.map(miscKey => (
+          <Link key={miscKey} href={`/${lang}${navMeta[miscKey].pathname}`}>
+            <h3>{navMeta[miscKey].name[lang].toUpperCase()}</h3>
+            <p>{misc.links[miscKey]}</p>
+            <span aria-hidden="true">↗</span>
+          </Link>
+        ))}
+      </Section>
     </main>
   );
 }
