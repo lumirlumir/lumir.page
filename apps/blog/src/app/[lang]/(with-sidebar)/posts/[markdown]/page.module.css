@@ -1,0 +1,25 @@
+.lead {
+  margin: 0 0 var(--spacing-static-xl);
+
+  > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-md);
+  }
+
+  > figcaption {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-static-sm) var(--spacing-static-2xs) 0;
+    font-family: var(--font-stack-monospace);
+    font-size: var(--font-size-xs);
+    color: var(--color-fg-muted);
+    letter-spacing: var(--letter-spacing-widest);
+  }
+}
+
+.prose {
+  max-width: var(--dimension-prose-max-width);
+  margin-inline: auto;
+}

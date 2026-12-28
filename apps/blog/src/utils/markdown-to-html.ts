@@ -28,6 +28,7 @@ import 'server-only';
 // --------------------------------------------------------------------------------
 
 import {
+  rehypeAddClasses,
   rehypeCommentRemover,
   rehypeImageLazyLoading,
   rehypeImageUrlReplace,
@@ -174,11 +175,13 @@ export async function markdownToHtml(
     .use(
       rehypeAutolinkHeadings, // Use before `rehype-katex` and after `rehype-slug` to ensure autolink anchors are generated correctly.
       {
+        behavior: 'append',
         content: [],
       },
     )
     .use(rehypeKatex)
     .use(rehypeStarryNight)
+    .use(rehypeAddClasses, { tagName: 'pre', classNames: ['custom-scrollbar'] })
     .use(rehypeImageLazyLoading)
     .use(rehypeImageUrlReplace, {
       searchValue: /^\/apps\/blog\/public/,

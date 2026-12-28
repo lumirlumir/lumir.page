@@ -1,0 +1,108 @@
+.page-header {
+  display: grid;
+  gap: var(--spacing-static-md);
+  padding-bottom: var(--spacing-static-md);
+  margin-bottom: var(--spacing-static-lg);
+  border-bottom: var(--border-double);
+
+  > span {
+    font-family: var(--font-stack-monospace);
+    font-size: var(--font-size-sm);
+    letter-spacing: var(--letter-spacing-widest);
+
+    &:first-child {
+      display: flex;
+      justify-content: space-between;
+      padding-block: var(--spacing-static-xs);
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--line-height-normal);
+      color: var(--color-fg-muted);
+      border-bottom: var(--border-single);
+    }
+
+    &:nth-child(2) {
+      color: var(--color-fg-accent);
+    }
+  }
+
+  > :is(h1, div) {
+    margin: 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  > h1 {
+    font-size: clamp(
+      var(--font-size-3xl),
+      var(--font-size-3xl) + 2.5vw,
+      var(--font-size-6xl)
+    );
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tighter);
+    text-wrap: balance;
+
+    code {
+      box-decoration-break: clone;
+      padding: var(--spacing-static-xs) var(--spacing-relative-xs);
+      /* stylelint-disable-next-line --
+      Font size is intentionally set to 0.8em for code inside h1 */
+      font-size: 0.8em;
+      line-height: var(--line-height-tight);
+      vertical-align: 0.125em;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+
+    > span {
+      display: block;
+      padding-bottom: var(--spacing-fluid-xs);
+      font-weight: var(--font-weight-normal);
+      color: transparent;
+      -webkit-text-stroke: 1px var(--color-fg-default);
+    }
+  }
+
+  > div {
+    font-size: clamp(var(--font-size-md), 1.5vw, var(--font-size-lg));
+    line-height: var(--line-height-normal);
+    color: var(--color-fg-muted);
+  }
+
+  > dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-static-sm);
+    padding-top: var(--spacing-static-md);
+    margin: var(--spacing-static-xs) 0 0;
+    font-family: var(--font-stack-monospace);
+    letter-spacing: var(--letter-spacing-wide);
+    overflow-wrap: anywhere;
+    border-top: var(--border-single);
+
+    > div {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 2;
+
+      &:nth-child(2) {
+        text-align: center;
+      }
+
+      &:last-child {
+        text-align: right;
+      }
+    }
+
+    dt {
+      align-self: end;
+      font-size: var(--font-size-xs);
+      color: var(--color-fg-muted);
+      letter-spacing: var(--letter-spacing-normal);
+    }
+
+    dd {
+      margin: 0;
+      font-size: var(--font-size-sm);
+    }
+  }
+}

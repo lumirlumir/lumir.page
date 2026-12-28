@@ -5,19 +5,19 @@
   pointer-events: none;
   transition: var(--transition);
 
-  & h1 {
+  h1 {
     margin: 0;
     font: inherit;
   }
 
-  & > .mock {
+  > .mock {
     margin-bottom: 15px;
     margin-left: 0;
     transform: rotate(-10deg);
     animation: 2s ease-in-out global(fade-in);
   }
 
-  & > .interview {
+  > .interview {
     margin-left: 30px;
     text-align: center;
     animation: 2s ease-in-out 2s backwards global(fade-in);

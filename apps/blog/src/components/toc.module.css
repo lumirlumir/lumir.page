@@ -1,34 +1,27 @@
 .toc {
   scroll-target-group: auto;
 
-  > li {
-    > a {
-      display: block;
-
-      /* stylelint-disable-next-line selector-pseudo-class-no-unknown -- Native scroll marker for the current heading. */
-      &:target-current {
-        color: var(--color-fg-default);
-      }
-    }
+  > li > a {
+    display: block;
 
     &[data-depth='2'] {
-      margin-inline-start: var(--size-8);
+      margin-inline-start: var(--spacing-static-sm);
     }
 
     &[data-depth='3'] {
-      margin-inline-start: var(--size-16);
+      margin-inline-start: calc(2 * var(--spacing-static-sm));
     }
 
     &[data-depth='4'] {
-      margin-inline-start: var(--size-24);
+      margin-inline-start: calc(3 * var(--spacing-static-sm));
     }
 
     &[data-depth='5'] {
-      margin-inline-start: var(--size-32);
+      margin-inline-start: calc(4 * var(--spacing-static-sm));
     }
 
     &[data-depth='6'] {
-      margin-inline-start: var(--size-40);
+      margin-inline-start: calc(5 * var(--spacing-static-sm));
     }
   }
 }

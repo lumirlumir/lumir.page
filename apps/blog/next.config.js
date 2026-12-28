@@ -52,6 +52,13 @@ export default {
     rules: {
       '*.md': { type: 'text' },
     },
+    // Suppress this warning until Turbopack recognizes the valid `:target-current` pseudo-class.
+    ignoreIssue: [
+      {
+        path: '**/src/components/sidebar.module.css',
+        description: /'target-current' is not recognized as a valid pseudo-class/,
+      },
+    ],
   },
   allowedDevOrigins,
 };

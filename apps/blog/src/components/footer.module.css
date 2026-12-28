@@ -1,0 +1,86 @@
+.footer {
+  padding: var(--spacing-static-sm) var(--spacing-layout-padding-inline);
+  border-top: var(--border-double);
+
+  > nav > ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto repeat(3, 1fr);
+    align-items: center;
+    max-width: var(--dimension-footer-nav-max-width);
+    padding: 0;
+    margin: var(--spacing-fluid-sm) auto;
+    list-style: none;
+
+    > li > a {
+      display: grid;
+      place-items: center;
+
+      > svg {
+        width: clamp(var(--size-16), 5vw, var(--size-28));
+        height: clamp(var(--size-16), 5vw, var(--size-28));
+
+        &:hover {
+          animation: var(--animation-shake);
+        }
+      }
+
+      > img {
+        width: clamp(var(--size-48), 10.5vw, var(--size-64));
+        height: auto;
+        padding: var(--spacing-static-xs);
+        margin: 0 var(--spacing-fluid-sm);
+        border: var(--border-single);
+      }
+    }
+  }
+
+  > span,
+  > div {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-stack-monospace);
+    font-size: var(--font-size-xs);
+    color: var(--color-fg-muted);
+  }
+
+  > span {
+    gap: var(--spacing-static-md);
+    padding-block: var(--spacing-static-xs) var(--spacing-static-2xs);
+    letter-spacing: var(--letter-spacing-widest);
+
+    &::before,
+    &::after {
+      flex: 1;
+      content: '';
+      border-top: var(--border-single);
+    }
+  }
+
+  > div {
+    flex-wrap: wrap;
+    gap: var(--spacing-static-sm);
+    justify-content: space-between;
+    min-height: var(--size-32);
+    font-size-adjust: ch-width 0.5;
+    /* stylelint-disable-next-line declaration-property-value-allowed-list --
+    Interpolate between the existing spacing tokens to keep both labels on one line. */
+    letter-spacing: clamp(
+      var(--letter-spacing-tightest),
+      2vw - 0.6em,
+      var(--letter-spacing-widest)
+    );
+
+    button {
+      padding: 0;
+      color: var(--color-fg-muted);
+      letter-spacing: inherit;
+      cursor: pointer;
+      background: none;
+      border: 0;
+
+      &:is(:hover, :focus-visible) {
+        color: var(--color-fg-accent);
+      }
+    }
+  }
+}

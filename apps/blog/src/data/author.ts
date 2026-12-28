@@ -31,6 +31,11 @@ export interface Author {
   readonly name: string;
 
   /**
+   * The author's public profile email.
+   */
+  readonly email: string;
+
+  /**
    * The author's public profile country.
    */
   readonly country: string;
@@ -64,6 +69,7 @@ export const author = {
     bio: 'PLAY KEYBOARD, STRIKE A CODE',
     htmlUrl: 'https://github.com/lumirlumir',
     name: 'lumir',
+    email: 'yonghyeon0324@gmail.com',
     country: 'Korea',
     city: 'Seoul',
   },

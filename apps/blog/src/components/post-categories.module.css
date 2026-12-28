@@ -1,0 +1,10 @@
+.post-categories {
+  svg {
+    margin-right: var(--spacing-static-xs);
+    vertical-align: middle;
+  }
+
+  > a {
+    white-space: nowrap;
+  }
+}

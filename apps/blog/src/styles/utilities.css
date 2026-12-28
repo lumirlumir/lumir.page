@@ -1,5 +1,7 @@
 .custom-hover-effect {
-  transition: all 0.3s ease-in-out;
+  transition-timing-function: ease-in-out;
+  transition-duration: var(--duration-fast);
+  transition-property: background-color, border-radius, color;
 
   &:hover {
     background-color: var(--color-bg-neutral-muted);
@@ -7,53 +9,24 @@
   }
 }
 
-.custom-scrollbar-x {
-  overflow: scroll hidden;
-
+.custom-scrollbar {
   &::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Fallback for browsers that don't support `::-webkit-scrollbar` (e.g. Firefox). */
-  @supports not selector(::-webkit-scrollbar) {
-    scrollbar-width: none;
-  }
-}
-
-.custom-scrollbar-y-regular {
-  overflow: hidden scroll;
-
-  &::-webkit-scrollbar {
-    width: 0.125rem;
+    width: var(--dimension-border-width-md);
+    height: var(--dimension-border-width-md);
   }
 
   &::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-muted);
+  }
+
+  &::-webkit-scrollbar-thumb:hover,
+  &::-webkit-scrollbar-thumb:active {
     background-color: var(--color-border-default);
-    border-radius: var(--border-radius-md);
   }
 
   /* Fallback for browsers that don't support `::-webkit-scrollbar` (e.g. Firefox). */
   @supports not selector(::-webkit-scrollbar) {
-    scrollbar-color: var(--color-border-default) transparent;
-    scrollbar-width: thin;
-  }
-}
-
-.custom-scrollbar-y-bold {
-  overflow: hidden scroll;
-
-  &::-webkit-scrollbar {
-    width: 0.25rem;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background-color: var(--color-border-default);
-    border-radius: var(--border-radius-md);
-  }
-
-  /* Fallback for browsers that don't support `::-webkit-scrollbar` (e.g. Firefox). */
-  @supports not selector(::-webkit-scrollbar) {
-    scrollbar-color: var(--color-border-default) transparent;
+    scrollbar-color: var(--color-border-muted) transparent;
     scrollbar-width: thin;
   }
 }

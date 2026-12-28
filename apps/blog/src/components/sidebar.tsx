@@ -13,14 +13,16 @@ import 'server-only';
 // --------------------------------------------------------------------------------
 
 import type { JSX, PropsWithChildren } from 'react';
-import { cn } from '@lumir/utils';
+import { SidebarToggle } from '@/components/sidebar-toggle';
+import type { PropsWithLang } from '@/data/lang';
 import styles from './sidebar.module.css';
 
 // --------------------------------------------------------------------------------
 // Typedef
 // --------------------------------------------------------------------------------
 
-interface SidebarProps {
+interface SidebarProps extends PropsWithLang {
+  readonly side: 'left' | 'right';
   readonly title: string;
   readonly icon: JSX.Element;
 }
@@ -29,14 +31,24 @@ interface SidebarProps {
 // Export
 // --------------------------------------------------------------------------------
 
-export function Sidebar({ title, icon, children }: PropsWithChildren<SidebarProps>) {
+export function Sidebar({
+  side,
+  title,
+  icon,
+  lang,
+  children,
+}: PropsWithChildren<SidebarProps>) {
   return (
-    <nav className={cn(styles.sidebar, 'custom-scrollbar-y')} aria-label={title}>
-      <p>
-        {title}
-        <span aria-hidden="true">{icon}</span>
-      </p>
-      {children}
-    </nav>
+    <aside className={styles.sidebar} data-side={side}>
+      <nav aria-label={title}>
+        <p>
+          {title}
+          <SidebarToggle lang={lang} title={title}>
+            {icon}
+          </SidebarToggle>
+        </p>
+        <div className="custom-scrollbar">{children}</div>
+      </nav>
+    </aside>
   );
 }

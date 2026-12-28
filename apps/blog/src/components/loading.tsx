@@ -7,6 +7,7 @@
 // --------------------------------------------------------------------------------
 
 import type { PropsWithChildren } from 'react';
+import { cn } from '@lumir/utils';
 import styles from './loading.module.css';
 
 // --------------------------------------------------------------------------------
@@ -16,9 +17,12 @@ import styles from './loading.module.css';
 /**
  * Displays the provided content below the loading image.
  */
-export function Loading({ children }: PropsWithChildren) {
+export function Loading({
+  children,
+  className,
+}: PropsWithChildren<{ readonly className?: string }>) {
   return (
-    <div className={styles.loading} role="status">
+    <div className={cn(styles.loading, className)} role="status">
       <div>
         <div>
           <img src="/images/loading.gif" width={48} height={48} alt="" />

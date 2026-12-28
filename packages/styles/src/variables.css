@@ -1,5 +1,6 @@
 /**
  * - border-radius: https://tailwindcss.com/docs/border-radius
+ * - motion: https://elements.dev/man/style/tokens/scale#motion
  * - spacing: https://designsystem.porsche.com/v4/tokens/spacing/
  * - font-size: https://tailwindcss.com/docs/font-size
  * - font-weight: https://tailwindcss.com/docs/font-weight
@@ -26,6 +27,8 @@
   --size-64: 4rem;
   --size-80: 5rem;
   --size-96: 6rem;
+  --size-112: 7rem;
+  --size-128: 8rem;
 
   /* border */
   --border-radius-md: var(--size-6);
@@ -33,16 +36,31 @@
   --border-radius-circle: 50%;
   --border-radius-pill: 999px;
 
+  /* motion */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 450ms;
+  --duration-slower: 600ms;
+  --duration-slowest: 750ms;
+
   /* spacing */
   --spacing-fluid-xs: clamp(var(--size-4), calc(0.25vw + var(--size-2)), var(--size-8));
   --spacing-fluid-sm: clamp(var(--size-8), calc(0.5vw + var(--size-4)), var(--size-16));
   --spacing-fluid-md: clamp(var(--size-16), calc(1.25vw + var(--size-8)), var(--size-32));
+  --spacing-fluid-lg: clamp(var(--size-32), calc(2.5vw + var(--size-16)), var(--size-64));
 
+  --spacing-relative-xs: 0.2em;
+  --spacing-relative-sm: 0.4em;
+  --spacing-relative-md: 0.8em;
+  --spacing-relative-lg: 1.6em;
+
+  --spacing-static-2xs: var(--size-2);
   --spacing-static-xs: var(--size-4);
   --spacing-static-sm: var(--size-8);
   --spacing-static-md: var(--size-16);
   --spacing-static-lg: var(--size-32);
   --spacing-static-xl: var(--size-48);
+  --spacing-static-2xl: var(--size-80);
 
   /* typography */
   --font-size-xs: var(--size-12);
@@ -54,21 +72,28 @@
   --font-size-3xl: var(--size-32);
   --font-size-4xl: var(--size-48);
   --font-size-5xl: var(--size-64);
+  --font-size-6xl: var(--size-80);
+  --font-size-7xl: var(--size-96);
+  --font-size-8xl: var(--size-112);
 
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
   --font-weight-extrabold: 800;
 
-  --letter-spacing-widest: 0.075em;
-  --letter-spacing-wider: 0.05em;
-  --letter-spacing-wide: 0.025em;
-  --letter-spacing-normal: 0;
-  --letter-spacing-tight: -0.025em;
-  --letter-spacing-tighter: -0.05em;
   --letter-spacing-tightest: -0.075em;
+  --letter-spacing-tighter: -0.05em;
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.075em;
 
-  --line-height-normal: 1.5;
-  --line-height-tight: 1.25;
   --line-height-tighter: 1;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-loose: 1.75;
+  --line-height-looser: 2;
 }

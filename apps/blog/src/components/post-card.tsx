@@ -13,11 +13,13 @@ import 'server-only';
 // --------------------------------------------------------------------------------
 
 import Link from 'next/link';
-import type { JSX, PropsWithChildren } from 'react';
 import { cn } from '@lumir/utils';
-import { categoryMeta } from '@/data/category';
-import { frontmatterMeta } from '@/data/frontmatter';
+import { PostCategories } from '@/components/post-categories';
+import { author } from '@/data/author';
+import { frontmatterDateKeys, frontmatterMeta } from '@/data/frontmatter';
+import type { LangRecord } from '@/data/lang';
 import type { VMarkdownFileMeta } from '@/data/v-markdown';
+import { joinWithMiddleDot } from '@/utils/join';
 import { markdownToHtmlLite } from '@/utils/markdown-to-html';
 import styles from './post-card.module.css';
 
@@ -25,65 +27,70 @@ import styles from './post-card.module.css';
 // Helper
 // --------------------------------------------------------------------------------
 
-function PostCardContainer({ children }: PropsWithChildren) {
-  return (
-    <div className={cn(styles['post-card-container'], 'custom-scrollbar-x')}>
-      {children}
-    </div>
-  );
-}
-
-function PostCardItem({ icon, text }: { icon: JSX.Element; text: string }) {
-  return (
-    <span className={styles['post-card-item']}>
-      <span className={styles.icons}>{icon}</span>
-      <span>{text}</span>
-    </span>
-  );
-}
+const dictionary = {
+  ko: {
+    readtime: (minutes: number) => `읽는 시간 ${minutes}분`,
+  },
+  en: {
+    readtime: (minutes: number) => `${minutes} min read`,
+  },
+} as const satisfies LangRecord<{ readtime: (minutes: number) => string }>;
 
 // --------------------------------------------------------------------------------
 // Export
 // --------------------------------------------------------------------------------
 
 export async function PostCard({
-  vMarkdownFileMeta: {
-    lang,
-    url,
-    data: { title, description, created, updated, categories },
-  },
+  vMarkdownFileMeta: { lang, url, readtime, data },
 }: {
   readonly vMarkdownFileMeta: VMarkdownFileMeta;
 }) {
+  const [title, description] = await Promise.all([
+    markdownToHtmlLite(data.title),
+    markdownToHtmlLite(data.description),
+  ]);
+  const authors = data.authors.map(authorId => author[authorId].name);
+
   return (
-    <Link href={url}>
-      <div className={cn(styles['post-card'], 'custom-hover-effect')}>
+    <Link className={cn(styles['post-card'], 'custom-hover-effect')} href={url}>
+      <span>
+        <img src="/images/placeholder.webp" width={1536} height={864} alt="" />
+        <span>{dictionary[lang].readtime(readtime)}</span>
+      </span>
+
+      <div>
+        <PostCategories categories={data.categories} lang={lang} />
         <div
-          className={cn(styles.title, 'markdown')}
-          // eslint-disable-next-line react-x/dom-no-dangerously-set-innerhtml -- Safe because the title comes from the local file and is controlled.
-          dangerouslySetInnerHTML={{ __html: await markdownToHtmlLite(title) }}
+          className="markdown"
+          role="heading"
+          aria-level={3}
+          // eslint-disable-next-line react-x/dom-no-dangerously-set-innerhtml -- The title comes from trusted local post frontmatter.
+          dangerouslySetInnerHTML={{ __html: title }}
         />
-
         <div
-          className={cn(styles.description, 'markdown')}
-          // eslint-disable-next-line react-x/dom-no-dangerously-set-innerhtml -- Safe because the description comes from the local file and is controlled.
-          dangerouslySetInnerHTML={{ __html: await markdownToHtmlLite(description) }}
+          className="markdown"
+          // eslint-disable-next-line react-x/dom-no-dangerously-set-innerhtml -- The description comes from trusted local post frontmatter.
+          dangerouslySetInnerHTML={{ __html: description }}
         />
+        <footer>
+          {joinWithMiddleDot(...authors)}
+          <dl>
+            {frontmatterDateKeys.map(dateKey => {
+              const { name, icons } = frontmatterMeta[dateKey];
 
-        <PostCardContainer>
-          <PostCardItem icon={frontmatterMeta.created.icons} text={created} />
-          <PostCardItem icon={frontmatterMeta.updated.icons} text={updated} />
-        </PostCardContainer>
-
-        <PostCardContainer>
-          {categories.map(category => (
-            <PostCardItem
-              key={category}
-              icon={frontmatterMeta.categories.icons}
-              text={categoryMeta[category].name[lang]}
-            />
-          ))}
-        </PostCardContainer>
+              return (
+                <div key={dateKey}>
+                  <dt aria-label={name[lang]}>
+                    <span aria-hidden="true">{icons}</span>
+                  </dt>
+                  <dd>
+                    <time dateTime={data[dateKey]}>{data[dateKey]}</time>
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        </footer>
       </div>
     </Link>
   );
