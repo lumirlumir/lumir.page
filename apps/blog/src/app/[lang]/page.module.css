@@ -6,7 +6,7 @@
     display: flex;
     justify-content: space-between;
     font-size: var(--font-size-xs);
-    color: var(--color-fg-muted);
+    color: var(--color-fg-default);
     letter-spacing: var(--letter-spacing-widest);
   }
 
