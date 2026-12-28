@@ -51,17 +51,17 @@ const dictionary = {
       tagline: '사유와 실험을 위한 기술 에디토리얼',
     },
     posts: {
+      created: {
+        title: '최근에 쓴 글',
+        description: '지금 고민하고 실험하는 것들을 가장 먼저 전합니다.',
+      },
+      updated: {
+        title: '최근에 다듬은 글',
+        description: '이전에 쓴 글에 새로 알게 된 내용을 더하고 다듬었습니다.',
+      },
       series: {
         title: '시리즈로 읽기',
         description: '하나의 질문을 여러 각도에서 탐색한 연작입니다.',
-      },
-      popular: {
-        title: '많이 읽은 글',
-        description: '독자들이 오래 머물고 다시 찾아온 기록입니다.',
-      },
-      latest: {
-        title: '최근에 쓴 글',
-        description: '지금 고민하고 실험하는 것들을 가장 먼저 전합니다.',
       },
     },
     misc: {
@@ -82,17 +82,17 @@ const dictionary = {
       tagline: 'A technical editorial for reflection and experiment',
     },
     posts: {
+      created: {
+        title: 'Latest writing',
+        description: 'The questions and experiments currently on the desk.',
+      },
+      updated: {
+        title: 'Recently updated',
+        description: "Earlier writing revisited in light of what I've learned.",
+      },
       series: {
         title: 'Read by series',
         description: 'Sequences that explore one question from several angles.',
-      },
-      popular: {
-        title: 'Most-read stories',
-        description: 'Notes readers stayed with and returned to.',
-      },
-      latest: {
-        title: 'Latest writing',
-        description: 'The questions and experiments currently on the desk.',
       },
     },
     misc: {
@@ -112,7 +112,7 @@ const dictionary = {
     readonly tagline: string;
   };
   readonly posts: Record<
-    'latest' | 'popular' | 'series',
+    'created' | 'updated' | 'series',
     { readonly title: string; readonly description: string }
   >;
   readonly misc: {
@@ -160,14 +160,18 @@ function Section({
 export default async function Page({ params }: PageProps<'/[lang]'>) {
   const awaitedParams = await params;
   const lang = awaitedParams.lang as LangKey;
-  const { hero, posts, misc } = dictionary[lang];
-  const sortedPosts = (
-    await Promise.all(
-      markdownCollection.ids
-        .filter(id => id.endsWith(`.${lang}`))
-        .map(id => markdownCollection.loadVMarkdownFileMeta(id)),
-    )
-  ).toSorted(compareMarkdownDocument('updated', 'desc', lang));
+  const dict = dictionary[lang];
+  const posts = await Promise.all(
+    markdownCollection.ids
+      .filter(id => id.endsWith(`.${lang}`))
+      .map(id => markdownCollection.loadVMarkdownFileMeta(id)),
+  );
+  const postsByCreated = posts
+    .toSorted(compareMarkdownDocument('created', 'desc', lang))
+    .slice(0, 3);
+  const postsByUpdated = posts
+    .toSorted(compareMarkdownDocument('updated', 'desc', lang))
+    .slice(0, 3);
 
   return (
     <main>
@@ -180,13 +184,13 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         <div>
           <p>CODE, SYSTEMS &amp; THE HUMAN BETWEEN</p>
           <h1>
-            {hero.title.map(line => (
+            {dict.hero.title.map(line => (
               <span key={line}>{line}</span>
             ))}
           </h1>
           <div>
-            <p>{hero.description}</p>
-            <span>{hero.tagline}</span>
+            <p>{dict.hero.description}</p>
+            <span>{dict.hero.tagline}</span>
           </div>
         </div>
 
@@ -197,25 +201,25 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
       </section>
 
       <Section
-        id="latest"
+        id="created"
         className={styles.posts}
         position={1}
         eyebrow="RECENT NOTES"
-        {...posts.latest}
+        {...dict.posts.created}
       >
-        {sortedPosts.slice(0, 3).map(post => (
+        {postsByCreated.map(post => (
           <PostCard key={post.id} vMarkdownFileMeta={post} />
         ))}
       </Section>
 
       <Section
-        id="popular"
+        id="updated"
         className={styles.posts}
         position={2}
-        eyebrow="MOST READ"
-        {...posts.popular}
+        eyebrow="RECENT UPDATES"
+        {...dict.posts.updated}
       >
-        {sortedPosts.slice(3, 6).map(post => (
+        {postsByUpdated.map(post => (
           <PostCard key={post.id} vMarkdownFileMeta={post} />
         ))}
       </Section>
@@ -225,9 +229,9 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         className={styles.posts}
         position={3}
         eyebrow="CURATED SEQUENCES"
-        {...posts.series}
+        {...dict.posts.series}
       >
-        {sortedPosts.slice(6, 9).map(post => (
+        {posts.slice(0, 3).map(post => (
           <PostCard key={post.id} vMarkdownFileMeta={post} />
         ))}
       </Section>
@@ -237,13 +241,13 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
         className={styles.misc}
         position={4}
         eyebrow="AFTERWORD"
-        title={misc.title}
-        description={misc.description}
+        title={dict.misc.title}
+        description={dict.misc.description}
       >
         {miscKeys.map(miscKey => (
           <Link key={miscKey} href={`/${lang}${navMeta[miscKey].pathname}`}>
             <h3>{navMeta[miscKey].name[lang].toUpperCase()}</h3>
-            <p>{misc.links[miscKey]}</p>
+            <p>{dict.misc.links[miscKey]}</p>
             <span aria-hidden="true">↗</span>
           </Link>
         ))}
