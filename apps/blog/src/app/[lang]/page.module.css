@@ -1,32 +1,33 @@
 .hero {
-  padding: var(--spacing-static-lg) var(--spacing-layout-padding-inline);
+  padding: var(--spacing-static-md) var(--spacing-layout-padding-inline);
+  font-size: var(--font-size-xs);
 
-  > header,
-  > footer {
+  > :is(header, footer) {
     display: flex;
     justify-content: space-between;
-    font-size: var(--font-size-xs);
-    color: var(--color-fg-default);
+    padding-block: var(--spacing-static-md);
     letter-spacing: var(--letter-spacing-widest);
   }
 
   > header {
-    padding-bottom: var(--spacing-static-md);
     border-bottom: var(--dimension-border-width-sm) solid var(--color-fg-muted);
+  }
+
+  > footer {
+    border-top: var(--border-double);
   }
 
   > :where(div) {
     display: grid;
     grid-template-columns: var(--size-28) 1fr;
     gap: var(--spacing-static-md) var(--spacing-fluid-md);
-    padding-block: var(--spacing-fluid-lg) var(--spacing-static-lg);
+    padding-block: var(--spacing-fluid-lg) var(--spacing-static-2xl);
     line-height: var(--line-height-loose);
     word-break: keep-all;
     text-wrap: balance;
 
     > p {
       margin: var(--spacing-static-sm) var(--spacing-static-sm) 0;
-      font-size: var(--font-size-xs);
       font-weight: var(--font-weight-bold);
       color: var(--color-fg-accent);
       letter-spacing: var(--letter-spacing-widest);
@@ -58,34 +59,19 @@
 
       > p {
         margin: 0 0 var(--spacing-static-md);
+        font-size: var(--font-size-md);
       }
 
       > span {
-        font-size: var(--font-size-xs);
         font-style: italic;
         color: var(--color-fg-muted);
       }
     }
 
-    &::after {
-      grid-column: -2;
-      height: calc(1lh + var(--dimension-border-width-sm));
-      font-size: var(--font-size-sm);
-      content: '';
-    }
-  }
-
-  > footer {
-    padding-top: var(--spacing-static-md);
-    border-top: var(--border-double);
-  }
-
-  @media (width >= 1024px) {
-    > div {
+    @media (width >= 1024px) {
       grid-template-columns: 2fr 8fr 3fr;
 
       > h1 {
-        grid-row: span 2;
         font-size: clamp(var(--font-size-4xl), 6.2vw, var(--font-size-8xl));
 
         > span:nth-child(2) {
