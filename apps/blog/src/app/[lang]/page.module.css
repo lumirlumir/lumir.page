@@ -50,12 +50,9 @@
       }
     }
 
-    > :is(div, a) {
+    > div {
       grid-column: -2;
       align-self: end;
-    }
-
-    > div {
       padding-block: var(--spacing-static-md);
       border-block: var(--border-single);
 
@@ -70,14 +67,11 @@
       }
     }
 
-    > a {
-      justify-self: start;
+    &::after {
+      grid-column: -2;
+      height: calc(1lh + var(--dimension-border-width-sm));
       font-size: var(--font-size-sm);
-      border-bottom: var(--dimension-border-width-sm) solid var(--color-fg-default);
-
-      > span {
-        margin-left: var(--spacing-static-sm);
-      }
+      content: '';
     }
   }
 
@@ -99,10 +93,6 @@
         > span:nth-child(2) {
           padding-left: var(--spacing-fluid-lg);
         }
-      }
-
-      > a {
-        justify-self: end;
       }
     }
   }
@@ -167,7 +157,7 @@
       }
     }
 
-    &:not([id='latest']) > div {
+    &:not([id='series']) > div {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }

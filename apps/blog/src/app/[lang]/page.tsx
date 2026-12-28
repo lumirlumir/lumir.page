@@ -19,28 +19,6 @@ import createMarkdownCollection from '@/utils/markdown-collection';
 import styles from './page.module.css';
 
 // --------------------------------------------------------------------------------
-// Typedef
-// --------------------------------------------------------------------------------
-
-interface LandingDictionary {
-  readonly hero: {
-    readonly title: readonly [string, string, string];
-    readonly description: string;
-    readonly tagline: string;
-    readonly linkLabel: string;
-  };
-  readonly posts: Record<
-    (typeof postSections)[number]['id'],
-    { readonly title: string; readonly description: string }
-  >;
-  readonly misc: {
-    readonly title: string;
-    readonly description: string;
-    readonly links: Record<(typeof miscKeys)[number], string>;
-  };
-}
-
-// --------------------------------------------------------------------------------
 // Helper
 // --------------------------------------------------------------------------------
 
@@ -63,11 +41,6 @@ const romanMonths = [
   'XII',
 ] as const;
 const owner = author[githubRepoOwner];
-const postSections = [
-  { id: 'series', eyebrow: 'CURATED SEQUENCES' },
-  { id: 'popular', eyebrow: 'MOST READ' },
-  { id: 'latest', eyebrow: 'RECENT NOTES' },
-] as const;
 const miscKeys = ['projects', 'community', 'about'] as const;
 const dictionary = {
   ko: {
@@ -76,7 +49,6 @@ const dictionary = {
       description:
         '코드가 제품이 되는 과정에서 발견한 설계, 성능, 협업의 장면을 오래 읽히는 글로 엮습니다.',
       tagline: '사유와 실험을 위한 기술 에디토리얼',
-      linkLabel: '오늘의 컬렉션 보기',
     },
     posts: {
       series: {
@@ -108,7 +80,6 @@ const dictionary = {
       description:
         'We shape the design, performance, and collaboration found where code becomes a product into writing made to last.',
       tagline: 'A technical editorial for reflection and experiment',
-      linkLabel: "View today's collection",
     },
     posts: {
       series: {
@@ -134,7 +105,22 @@ const dictionary = {
       },
     },
   },
-} as const satisfies LangRecord<LandingDictionary>;
+} as const satisfies LangRecord<{
+  readonly hero: {
+    readonly title: readonly [string, string, string];
+    readonly description: string;
+    readonly tagline: string;
+  };
+  readonly posts: Record<
+    'latest' | 'popular' | 'series',
+    { readonly title: string; readonly description: string }
+  >;
+  readonly misc: {
+    readonly title: string;
+    readonly description: string;
+    readonly links: Record<(typeof miscKeys)[number], string>;
+  };
+}>;
 
 function formatPosition(position: number) {
   return String(position).padStart(2, '0');
@@ -206,40 +192,52 @@ export default async function Page({ params }: PageProps<'/[lang]'>) {
             <p>{hero.description}</p>
             <span>{hero.tagline}</span>
           </div>
-          <a href="#series">
-            {hero.linkLabel}
-            <span aria-hidden="true">↘</span>
-          </a>
         </div>
 
         <footer>
           <span>VOL. {romanMonths[monthIndex]}</span>
-          <span>EDITORIAL NOTES ON SOFTWARE</span>
           <span>PAGE 001</span>
         </footer>
       </section>
 
-      {postSections.map(({ id, eyebrow }, index) => {
-        const start = index * 3;
-
-        return (
-          <Section
-            key={id}
-            id={id}
-            className={styles.posts}
-            position={index + 1}
-            eyebrow={eyebrow}
-            title={posts[id].title}
-            description={posts[id].description}
-          >
-            {sortedPosts.slice(start, start + 3).map(post => (
-              <PostCard key={post.id} vMarkdownFileMeta={post} />
-            ))}
-          </Section>
-        );
-      })}
+      <Section
+        id="latest"
+        className={styles.posts}
+        position={1}
+        eyebrow="RECENT NOTES"
+        {...posts.latest}
+      >
+        {sortedPosts.slice(0, 3).map(post => (
+          <PostCard key={post.id} vMarkdownFileMeta={post} />
+        ))}
+      </Section>
 
       <Section
+        id="popular"
+        className={styles.posts}
+        position={2}
+        eyebrow="MOST READ"
+        {...posts.popular}
+      >
+        {sortedPosts.slice(3, 6).map(post => (
+          <PostCard key={post.id} vMarkdownFileMeta={post} />
+        ))}
+      </Section>
+
+      <Section
+        id="series"
+        className={styles.posts}
+        position={3}
+        eyebrow="CURATED SEQUENCES"
+        {...posts.series}
+      >
+        {sortedPosts.slice(6, 9).map(post => (
+          <PostCard key={post.id} vMarkdownFileMeta={post} />
+        ))}
+      </Section>
+
+      <Section
+        id="afterword"
         className={styles.misc}
         position={4}
         eyebrow="AFTERWORD"
