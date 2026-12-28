@@ -19,9 +19,9 @@
 
   > :where(div) {
     display: grid;
-    grid-template: auto auto / var(--size-28) 1fr;
-    gap: var(--spacing-static-md) var(--spacing-fluid-md);
-    padding-block: var(--spacing-fluid-lg) var(--spacing-static-2xl);
+    grid-template: auto auto / auto 1fr;
+    gap: var(--spacing-fluid-md);
+    padding-block: var(--spacing-fluid-lg);
     line-height: var(--line-height-loose);
     word-break: keep-all;
     text-wrap: balance;
@@ -36,20 +36,18 @@
     }
 
     > h1 {
+      display: grid;
+      align-content: space-between;
       margin: 0;
-      font-size: clamp(var(--font-size-4xl), 7vw, var(--font-size-8xl));
+      font-size: clamp(var(--font-size-5xl), 9vw, var(--font-size-8xl));
       font-weight: var(--font-weight-medium);
       line-height: var(--line-height-tighter);
       letter-spacing: var(--letter-spacing-tightest);
 
-      > span {
-        display: block;
-
-        &:nth-child(2) {
-          padding-left: var(--spacing-fluid-lg);
-          color: transparent;
-          -webkit-text-stroke: var(--dimension-border-width-sm) var(--color-fg-default);
-        }
+      > :nth-child(2) {
+        padding-left: var(--spacing-fluid-lg);
+        color: transparent;
+        -webkit-text-stroke: var(--dimension-border-width-sm) var(--color-fg-default);
       }
     }
 
@@ -71,6 +69,10 @@
 
     @media (width >= 1024px) {
       grid-template: auto / 2fr 8fr 3fr;
+
+      > h1 {
+        padding-left: var(--spacing-fluid-md);
+      }
     }
   }
 }
