@@ -84,6 +84,7 @@ describe('localsearch', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
     localStorage.removeItem(configKey);
   });
 
@@ -137,6 +138,84 @@ describe('localsearch', () => {
       assert.ok(input);
       assert.strictEqual(input.getAttribute('spellcheck'), 'false');
       assert.isFalse(input.spellcheck);
+    });
+  });
+
+  describe('voice search', () => {
+    it('should search for the spoken query and return focus to the input', async () => {
+      const recognition = {
+        lang: '',
+        start: vi.fn(),
+        stop: vi.fn(),
+        abort: vi.fn(),
+        onstart: vi.fn(),
+        onresult: vi.fn(),
+        onend: vi.fn(),
+      };
+
+      function createSpeechRecognition() {
+        return recognition;
+      }
+
+      vi.stubGlobal('SpeechRecognition', createSpeechRecognition);
+      vi.mocked(fetch).mockResolvedValue(Response.json([article]));
+      const screen = await render(<LocalSearch lang="en" />, { wrapper: ConfigProvider });
+
+      await screen.getByRole('button', { name: 'Search', exact: true }).click();
+      const microphone = screen.getByRole('button', { name: 'Voice search' });
+      const input = screen.container.querySelector('input');
+
+      assert.ok(input);
+      await screen.getByRole('searchbox').fill('previous query');
+      await microphone.click();
+      assert.strictEqual(recognition.lang, 'en-US');
+      assert.strictEqual(recognition.start.mock.calls.length, 1);
+      recognition.onstart();
+      await vi.waitFor(() =>
+        assert.strictEqual(microphone.element().getAttribute('aria-pressed'), 'true'),
+      );
+      await microphone.click();
+      assert.strictEqual(recognition.stop.mock.calls.length, 1);
+      recognition.onresult({
+        resultIndex: 0,
+        results: [{ 0: { transcript: 'React' }, isFinal: true }],
+      });
+      recognition.onend();
+
+      await vi.waitFor(() =>
+        assert.strictEqual(screen.container.querySelectorAll('li > a').length, 2),
+      );
+      assert.strictEqual(input.value, 'React');
+      assert.strictEqual(document.activeElement, input);
+      assert.strictEqual(microphone.element().getAttribute('aria-pressed'), 'false');
+    });
+
+    it('should abort pending Korean voice recognition when search closes', async () => {
+      const recognition = { lang: '', start: vi.fn(), abort: vi.fn() };
+
+      function createSpeechRecognition() {
+        return recognition;
+      }
+
+      vi.stubGlobal('SpeechRecognition', createSpeechRecognition);
+      const screen = await render(<LocalSearch lang="ko" />, { wrapper: ConfigProvider });
+
+      await screen.getByRole('button', { name: '검색', exact: true }).click();
+      await screen.getByRole('button', { name: '음성 검색' }).click();
+      assert.strictEqual(recognition.lang, 'ko-KR');
+      await userEvent.keyboard('{Escape}');
+      await vi.waitFor(() => assert.strictEqual(recognition.abort.mock.calls.length, 1));
+    });
+
+    it('should hide the microphone when speech recognition is unavailable', async () => {
+      vi.stubGlobal('SpeechRecognition', undefined);
+      vi.stubGlobal('webkitSpeechRecognition', undefined);
+      const screen = await render(<LocalSearch lang="en" />, { wrapper: ConfigProvider });
+
+      await screen.getByRole('button', { name: 'Search', exact: true }).click();
+      assert.isNull(screen.getByRole('button', { name: 'Voice search' }).query());
+      await screen.getByRole('searchbox').fill('React');
+      assert.strictEqual(screen.container.querySelector('input')?.value, 'React');
     });
   });
 

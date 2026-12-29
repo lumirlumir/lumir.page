@@ -19,11 +19,18 @@ import 'client-only';
 // --------------------------------------------------------------------------------
 
 import { Dialog, type DialogHandle } from '@lumir/react-kit/components';
-import { useOs, useShortcut } from '@lumir/react-kit/hooks';
-import { GrPowerReset, LmSearch } from '@lumir/react-kit/svgs';
+import { useOs, useShortcut, useSpeechRecognition } from '@lumir/react-kit/hooks';
+import { CiMicrophoneOn, GrPowerReset, LmSearch } from '@lumir/react-kit/svgs';
 import { cn, Search, type Match } from '@lumir/utils';
 import Link from 'next/link';
-import { useDeferredValue, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import {
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from 'react';
 import { Spinner } from '@/components/spinner';
 import { useConfigContext } from '@/contexts/config';
 import { categoryMeta } from '@/data/category';
@@ -40,6 +47,7 @@ const icon = <LmSearch aria-hidden="true" size={28} strokeWidth="1.5" />;
 const dictionary = {
   ko: {
     search: '검색',
+    voiceSearch: '음성 검색',
     loading: '검색 데이터를 불러오는 중입니다.',
     error: '검색 데이터를 불러오지 못했습니다.',
     retry: '다시 시도',
@@ -55,6 +63,7 @@ const dictionary = {
   },
   en: {
     search: 'Search',
+    voiceSearch: 'Voice search',
     loading: 'Loading search data.',
     error: 'Failed to load search data.',
     retry: 'Retry',
@@ -71,6 +80,7 @@ const dictionary = {
 } as const satisfies LangRecord<
   Record<
     | 'search'
+    | 'voiceSearch'
     | 'loading'
     | 'error'
     | 'retry'
@@ -109,6 +119,36 @@ function renderHighlight(text: string, range?: Match, excerpt = false) {
   );
 }
 
+function VoiceSearchButton({
+  lang,
+  onResult,
+}: PropsWithLang<{ readonly onResult: (query: string) => void }>) {
+  const { isSupported, listening, transcript, resetTranscript, toggleListening } =
+    useSpeechRecognition({ lang: lang === 'ko' ? 'ko-KR' : 'en-US' });
+
+  useEffect(() => {
+    if (transcript) {
+      onResult(transcript);
+      resetTranscript();
+    }
+  }, [onResult, resetTranscript, transcript]);
+
+  if (!isSupported) return null;
+
+  return (
+    <button
+      type="button"
+      className={cn(styles['icon-button'], 'custom-hover-effect')}
+      onClick={toggleListening}
+      aria-label={dictionary[lang].voiceSearch}
+      aria-pressed={listening}
+      title={dictionary[lang].voiceSearch}
+    >
+      <CiMicrophoneOn aria-hidden="true" size={28} />
+    </button>
+  );
+}
+
 // --------------------------------------------------------------------------------
 // Export
 // --------------------------------------------------------------------------------
@@ -119,6 +159,7 @@ export function LocalSearch({ lang }: PropsWithLang) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const resultsPanelRef = useRef<HTMLDivElement | null>(null);
   const cursorSplashBeforeOpenRef = useRef<boolean>(cursorSplash);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
   const [query, setQuery] = useState<string>('');
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [searchData, setSearchData] = useState<
@@ -233,6 +274,7 @@ export function LocalSearch({ lang }: PropsWithLang) {
         ref={dialogRef}
         initialFocusRef={inputRef}
         onOpenChange={open => {
+          setIsOpen(open);
           if (open) {
             cursorSplashBeforeOpenRef.current = cursorSplash;
             loadSearch();
@@ -275,6 +317,15 @@ export function LocalSearch({ lang }: PropsWithLang) {
                   placeholder={labels.search}
                   aria-label={labels.search}
                 />
+                {isOpen && (
+                  <VoiceSearchButton
+                    lang={lang}
+                    onResult={text => {
+                      updateQuery(text);
+                      inputRef.current?.focus();
+                    }}
+                  />
+                )}
               </div>
               <Dialog.Close aria-label={labels.close}>{labels.close}</Dialog.Close>
             </div>
@@ -288,7 +339,7 @@ export function LocalSearch({ lang }: PropsWithLang) {
                   {failed ? (
                     <button
                       type="button"
-                      className={cn(styles.retry, 'custom-hover-effect')}
+                      className={cn(styles['icon-button'], 'custom-hover-effect')}
                       onClick={loadSearch}
                       aria-label={labels.retry}
                       title={labels.retry}
