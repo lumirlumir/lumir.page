@@ -138,7 +138,7 @@ function VoiceSearchButton({
   return (
     <button
       type="button"
-      className={cn(styles['icon-button'], 'custom-hover-effect')}
+      className={cn(styles.icon, 'custom-hover-effect')}
       onClick={toggleListening}
       aria-label={dictionary[lang].voiceSearch}
       aria-pressed={listening}
@@ -339,7 +339,7 @@ export function LocalSearch({ lang }: PropsWithLang) {
                   {failed ? (
                     <button
                       type="button"
-                      className={cn(styles['icon-button'], 'custom-hover-effect')}
+                      className={cn(styles.icon, 'custom-hover-effect')}
                       onClick={loadSearch}
                       aria-label={labels.retry}
                       title={labels.retry}
