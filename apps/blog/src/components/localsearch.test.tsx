@@ -84,6 +84,7 @@ describe('localsearch', () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
     localStorage.removeItem(configKey);
   });
 
@@ -137,6 +138,39 @@ describe('localsearch', () => {
       assert.ok(input);
       assert.strictEqual(input.getAttribute('spellcheck'), 'false');
       assert.isFalse(input.spellcheck);
+    });
+  });
+
+  describe('voice search', () => {
+    it('should append speech to the current query and abort on close', async () => {
+      const abortRecognition = vi.fn();
+
+      class MockSpeechRecognition {
+        abort = abortRecognition;
+        continuous = false;
+        onresult = vi.fn();
+
+        start() {
+          assert.isTrue(this.continuous);
+          this.onresult({
+            resultIndex: 0,
+            results: [{ 0: { transcript: 'React' }, isFinal: true }],
+          });
+        }
+      }
+
+      vi.stubGlobal('SpeechRecognition', MockSpeechRecognition);
+      const screen = await render(<LocalSearch lang="en" />, { wrapper: ConfigProvider });
+      const input = screen.container.querySelector('input');
+
+      await screen.getByRole('button', { name: 'Search', exact: true }).click();
+      await screen.getByRole('searchbox', { name: 'Search' }).fill('Learn ');
+      await screen.getByRole('button', { name: 'Voice search' }).click();
+      await vi.waitFor(() => assert.strictEqual(input?.value, 'Learn React'));
+      assert.strictEqual(document.activeElement, input);
+
+      await screen.getByRole('button', { name: 'Close' }).click();
+      await vi.waitFor(() => assert.strictEqual(abortRecognition.mock.calls.length, 1));
     });
   });
 
