@@ -23,14 +23,7 @@ import { useOs, useShortcut, useSpeechRecognition } from '@lumir/react-kit/hooks
 import { CiMicrophoneOn, GrPowerReset, LmSearch } from '@lumir/react-kit/svgs';
 import { cn, Search, type Match } from '@lumir/utils';
 import Link from 'next/link';
-import {
-  useDeferredValue,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent,
-} from 'react';
+import { useDeferredValue, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Spinner } from '@/components/spinner';
 import { useConfigContext } from '@/contexts/config';
 import { categoryMeta } from '@/data/category';
@@ -119,36 +112,6 @@ function renderHighlight(text: string, range?: Match, excerpt = false) {
   );
 }
 
-function VoiceSearchButton({
-  lang,
-  onResult,
-}: PropsWithLang<{ readonly onResult: (query: string) => void }>) {
-  const { isSupported, listening, transcript, resetTranscript, toggleListening } =
-    useSpeechRecognition({ lang: lang === 'ko' ? 'ko-KR' : 'en-US' });
-
-  useEffect(() => {
-    if (transcript) {
-      onResult(transcript);
-      resetTranscript();
-    }
-  }, [onResult, resetTranscript, transcript]);
-
-  if (!isSupported) return null;
-
-  return (
-    <button
-      type="button"
-      className={cn(styles.icon, 'custom-hover-effect')}
-      onClick={toggleListening}
-      aria-label={dictionary[lang].voiceSearch}
-      aria-pressed={listening}
-      title={dictionary[lang].voiceSearch}
-    >
-      <CiMicrophoneOn aria-hidden="true" size={28} />
-    </button>
-  );
-}
-
 // --------------------------------------------------------------------------------
 // Export
 // --------------------------------------------------------------------------------
@@ -159,7 +122,6 @@ export function LocalSearch({ lang }: PropsWithLang) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const resultsPanelRef = useRef<HTMLDivElement | null>(null);
   const cursorSplashBeforeOpenRef = useRef<boolean>(cursorSplash);
-  const [isOpen, setIsOpen] = useState<boolean>(false);
   const [query, setQuery] = useState<string>('');
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [searchData, setSearchData] = useState<
@@ -168,6 +130,10 @@ export function LocalSearch({ lang }: PropsWithLang) {
   const [failed, setFailed] = useState<boolean>(false);
   const deferredQuery = useDeferredValue(query);
   const os = useOs();
+  const speech = useSpeechRecognition({
+    continuous: true,
+    lang: lang === 'ko' ? 'ko-KR' : 'en-US',
+  });
   const search = useMemo(
     () =>
       new Search(
@@ -267,6 +233,11 @@ export function LocalSearch({ lang }: PropsWithLang) {
   // Return
   // ------------------------------------------------------------------------------
 
+  if (speech.transcript) {
+    updateQuery(query + speech.transcript);
+    speech.resetTranscript();
+  }
+
   return (
     <>
       <link rel="prefetch" href={`/${lang}/search.json`} as="fetch" />
@@ -274,7 +245,6 @@ export function LocalSearch({ lang }: PropsWithLang) {
         ref={dialogRef}
         initialFocusRef={inputRef}
         onOpenChange={open => {
-          setIsOpen(open);
           if (open) {
             cursorSplashBeforeOpenRef.current = cursorSplash;
             loadSearch();
@@ -283,6 +253,7 @@ export function LocalSearch({ lang }: PropsWithLang) {
               cursorSplash: false,
             }));
           } else {
+            speech.abortListening();
             updateQuery('');
             setConfig(config => ({
               ...config,
@@ -317,14 +288,20 @@ export function LocalSearch({ lang }: PropsWithLang) {
                   placeholder={labels.search}
                   aria-label={labels.search}
                 />
-                {isOpen && (
-                  <VoiceSearchButton
-                    lang={lang}
-                    onResult={text => {
-                      updateQuery(text);
+                {speech.isSupported && (
+                  <button
+                    type="button"
+                    className={cn(styles.icon, 'custom-hover-effect')}
+                    onClick={() => {
+                      speech.toggleListening();
                       inputRef.current?.focus();
                     }}
-                  />
+                    aria-label={labels.voiceSearch}
+                    aria-pressed={speech.listening}
+                    title={labels.voiceSearch}
+                  >
+                    <CiMicrophoneOn aria-hidden="true" size={28} />
+                  </button>
                 )}
               </div>
               <Dialog.Close aria-label={labels.close}>{labels.close}</Dialog.Close>

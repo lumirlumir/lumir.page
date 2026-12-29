@@ -51,6 +51,7 @@ options = { unknown: 'unknown' };
   listening: boolean;
   transcript: string;
   error: SpeechRecognitionErrorEvent | null;
+  abortListening: () => void;
   resetTranscript: () => void;
   toggleListening: () => void;
 };
@@ -69,15 +70,24 @@ function useSpeechRecognitionTypeTest() {
   useSpeechRecognition({ lang: 'en-US' });
   useSpeechRecognition({ continuous: true, lang: 'ko-KR' });
 
-  const { isSupported, listening, transcript, error, resetTranscript, toggleListening } =
-    useSpeechRecognition();
+  const {
+    isSupported,
+    listening,
+    transcript,
+    error,
+    abortListening,
+    resetTranscript,
+    toggleListening,
+  } = useSpeechRecognition();
   isSupported satisfies boolean;
   listening satisfies boolean;
   transcript satisfies string;
   error satisfies SpeechRecognitionErrorEvent | null;
+  abortListening satisfies () => void;
   resetTranscript satisfies () => void;
   toggleListening satisfies () => void;
 
+  abortListening();
   resetTranscript();
   toggleListening();
 

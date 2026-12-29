@@ -142,12 +142,16 @@ describe('localsearch', () => {
   });
 
   describe('voice search', () => {
-    it('should fill the search input with the spoken query', async () => {
+    it('should append speech to the current query and abort on close', async () => {
+      const abortRecognition = vi.fn();
+
       class MockSpeechRecognition {
-        abort = vi.fn();
+        abort = abortRecognition;
+        continuous = false;
         onresult = vi.fn();
 
         start() {
+          assert.isTrue(this.continuous);
           this.onresult({
             resultIndex: 0,
             results: [{ 0: { transcript: 'React' }, isFinal: true }],
@@ -160,9 +164,13 @@ describe('localsearch', () => {
       const input = screen.container.querySelector('input');
 
       await screen.getByRole('button', { name: 'Search', exact: true }).click();
+      await screen.getByRole('searchbox', { name: 'Search' }).fill('Learn ');
       await screen.getByRole('button', { name: 'Voice search' }).click();
-      await vi.waitFor(() => assert.strictEqual(input?.value, 'React'));
+      await vi.waitFor(() => assert.strictEqual(input?.value, 'Learn React'));
       assert.strictEqual(document.activeElement, input);
+
+      await screen.getByRole('button', { name: 'Close' }).click();
+      await vi.waitFor(() => assert.strictEqual(abortRecognition.mock.calls.length, 1));
     });
   });
 
