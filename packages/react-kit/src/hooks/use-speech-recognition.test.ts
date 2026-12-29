@@ -46,6 +46,7 @@ describe('use-speech-recognition', () => {
       listening,
       transcript,
       error,
+      abortListening,
       resetTranscript,
       toggleListening,
     } = result.current;
@@ -54,6 +55,7 @@ describe('use-speech-recognition', () => {
     assert.strictEqual(listening, false);
     assert.strictEqual(transcript, '');
     assert.strictEqual(error, null);
+    assert.strictEqual(typeof abortListening, 'function');
     assert.strictEqual(typeof resetTranscript, 'function');
     assert.strictEqual(typeof toggleListening, 'function');
   });
@@ -243,6 +245,25 @@ describe('use-speech-recognition', () => {
     const { transcript } = result.current;
 
     assert.strictEqual(transcript, 'Hello');
+  });
+
+  it('`abortListening` should cancel active recognition', async () => {
+    const { act, result } = await renderHook(() => useSpeechRecognition());
+
+    await act(async () => {
+      result.current.toggleListening();
+      speechRecognition.onstart();
+    });
+    assert.isTrue(result.current.listening);
+
+    await act(async () => {
+      result.current.abortListening();
+      speechRecognition.onend();
+    });
+
+    assert.strictEqual(speechRecognition.abort.mock.calls.length, 1);
+    assert.strictEqual(speechRecognition.stop.mock.calls.length, 0);
+    assert.isFalse(result.current.listening);
   });
 
   it('`start` should be called only once while the start event is pending', async () => {

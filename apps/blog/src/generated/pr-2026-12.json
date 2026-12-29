@@ -1,6 +1,84 @@
 [
   {
     "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
+    "htmlUrl": "https://github.com/wakujs/waku/pull/2594",
+    "id": 7313390878,
+    "nodeId": "PR_kwDOJE6zy88AAAABaoovzw",
+    "number": 2594,
+    "title": "refactor(waku): replace deprecated property in `keepUseClientProxy`",
+    "createdAt": "2026-12-27T16:43:32Z",
+    "closedAt": "2026-12-28T13:02:00Z",
+    "reactions": {
+      "+1": 1
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/eslint.org",
+    "htmlUrl": "https://github.com/eslint/eslint.org/pull/1266",
+    "id": 7309203488,
+    "nodeId": "PR_kwDOGSAlOM8AAAABalYxAw",
+    "number": 1266,
+    "title": "chore: enable ESLint for TypeScript files",
+    "createdAt": "2026-12-27T11:57:10Z",
+    "closedAt": "2026-12-27T20:28:38Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/codemods",
+    "htmlUrl": "https://github.com/eslint/codemods/pull/76",
+    "id": 7290550676,
+    "nodeId": "PR_kwDOP7jk_88AAAABaW5QyA",
+    "number": 76,
+    "title": "fix: avoid false positives for deprecated Linter methods",
+    "createdAt": "2026-12-26T12:55:13Z",
+    "closedAt": "2026-12-26T15:26:41Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
+    "htmlUrl": "https://github.com/wakujs/waku/pull/2584",
+    "id": 7287273409,
+    "nodeId": "PR_kwDOJE6zy88AAAABaUWlQg",
+    "number": 2584,
+    "title": "fix(cli): return a non-zero exit code for unknown commands",
+    "createdAt": "2026-12-26T08:51:49Z",
+    "closedAt": "2026-12-26T10:28:42Z",
+    "reactions": {
+      "+1": 1
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
+    "htmlUrl": "https://github.com/wakujs/waku/pull/2583",
+    "id": 7286750524,
+    "nodeId": "PR_kwDOJE6zy88AAAABaT8sMQ",
+    "number": 2583,
+    "title": "refactor(cli): avoid unnecessary `createRequire` initialization",
+    "createdAt": "2026-12-26T08:09:53Z",
+    "closedAt": "2026-12-26T08:55:10Z",
+    "reactions": {
+      "+1": 1
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/eslint/eslint.org",
+    "htmlUrl": "https://github.com/eslint/eslint.org/pull/1264",
+    "id": 7286335840,
+    "nodeId": "PR_kwDOGSAlOM8AAAABaToDKg",
+    "number": 1264,
+    "title": "refactor: migrate root package and tools to ESM",
+    "createdAt": "2026-12-26T07:36:34Z",
+    "closedAt": "2026-12-27T20:28:37Z",
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
     "htmlUrl": "https://github.com/wakujs/waku/pull/2546",
     "id": 7137904128,
     "nodeId": "PR_kwDOJE6zy88AAAABYduyPg",

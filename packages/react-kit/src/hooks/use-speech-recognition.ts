@@ -338,7 +338,7 @@ function getServerSpeechRecognitionSupportSnapshot() {
  * @param options Recognition settings (`continuous` and `lang`) applied to the
  * underlying `SpeechRecognition` instance.
  * @returns An object containing `isSupported`, `listening`, `transcript`, `error`,
- * `resetTranscript()`, and `toggleListening()`.
+ * `abortListening()`, `resetTranscript()`, and `toggleListening()`.
  *
  * @example
  * ```tsx
@@ -436,12 +436,16 @@ export function useSpeechRecognition({
       speechRecognition.onend = null;
       speechRecognition.onresult = null;
       speechRecognition.onerror = null;
-      speechRecognitionRef.current?.abort();
+      speechRecognitionRef.current?.abort(); // `abortListening` equivalent during cleanup.
       speechRecognitionRef.current = null;
       speechRecognitionStateRef.current = 'idle';
       setListening(false);
     };
   }, [continuous, lang]);
+
+  const abortListening = useCallback(() => {
+    speechRecognitionRef.current?.abort();
+  }, []);
 
   const resetTranscript = useCallback(() => {
     setTranscript('');
@@ -470,6 +474,7 @@ export function useSpeechRecognition({
     listening,
     transcript,
     error,
+    abortListening,
     resetTranscript,
     toggleListening,
   };

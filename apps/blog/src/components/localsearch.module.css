@@ -33,7 +33,7 @@ button.open {
   }
 }
 
-.retry {
+.icon {
   display: flex;
   padding: var(--spacing-static-sm);
   margin-block: var(--spacing-static-xs);
@@ -41,6 +41,10 @@ button.open {
   cursor: pointer;
   background: transparent;
   border: 0;
+
+  &[aria-pressed='true'] {
+    color: var(--color-fg-accent);
+  }
 }
 
 .content {
@@ -114,7 +118,7 @@ button.open {
       > div {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
-        gap: var(--spacing-static-xs);
+        grid-auto-flow: column;
         align-items: center;
         padding: 0 var(--spacing-static-sm) 0 var(--spacing-static-md);
         border: var(--border-single);

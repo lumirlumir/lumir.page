@@ -19,8 +19,8 @@ import 'client-only';
 // --------------------------------------------------------------------------------
 
 import { Dialog, type DialogHandle } from '@lumir/react-kit/components';
-import { useOs, useShortcut } from '@lumir/react-kit/hooks';
-import { GrPowerReset, LmSearch } from '@lumir/react-kit/svgs';
+import { useOs, useShortcut, useSpeechRecognition } from '@lumir/react-kit/hooks';
+import { CiMicrophoneOn, GrPowerReset, LmSearch } from '@lumir/react-kit/svgs';
 import { cn, Search, type Match } from '@lumir/utils';
 import Link from 'next/link';
 import { useDeferredValue, useMemo, useRef, useState, type KeyboardEvent } from 'react';
@@ -40,6 +40,7 @@ const icon = <LmSearch aria-hidden="true" size={28} strokeWidth="1.5" />;
 const dictionary = {
   ko: {
     search: '검색',
+    voiceSearch: '음성 검색',
     loading: '검색 데이터를 불러오는 중입니다.',
     error: '검색 데이터를 불러오지 못했습니다.',
     retry: '다시 시도',
@@ -55,6 +56,7 @@ const dictionary = {
   },
   en: {
     search: 'Search',
+    voiceSearch: 'Voice search',
     loading: 'Loading search data.',
     error: 'Failed to load search data.',
     retry: 'Retry',
@@ -71,6 +73,7 @@ const dictionary = {
 } as const satisfies LangRecord<
   Record<
     | 'search'
+    | 'voiceSearch'
     | 'loading'
     | 'error'
     | 'retry'
@@ -127,6 +130,10 @@ export function LocalSearch({ lang }: PropsWithLang) {
   const [failed, setFailed] = useState<boolean>(false);
   const deferredQuery = useDeferredValue(query);
   const os = useOs();
+  const speech = useSpeechRecognition({
+    continuous: true,
+    lang: lang === 'ko' ? 'ko-KR' : 'en-US',
+  });
   const search = useMemo(
     () =>
       new Search(
@@ -226,6 +233,11 @@ export function LocalSearch({ lang }: PropsWithLang) {
   // Return
   // ------------------------------------------------------------------------------
 
+  if (speech.transcript) {
+    updateQuery(query + speech.transcript);
+    speech.resetTranscript();
+  }
+
   return (
     <>
       <link rel="prefetch" href={`/${lang}/search.json`} as="fetch" />
@@ -241,6 +253,7 @@ export function LocalSearch({ lang }: PropsWithLang) {
               cursorSplash: false,
             }));
           } else {
+            speech.abortListening();
             updateQuery('');
             setConfig(config => ({
               ...config,
@@ -275,6 +288,21 @@ export function LocalSearch({ lang }: PropsWithLang) {
                   placeholder={labels.search}
                   aria-label={labels.search}
                 />
+                {speech.isSupported && (
+                  <button
+                    type="button"
+                    className={cn(styles.icon, 'custom-hover-effect')}
+                    onClick={() => {
+                      speech.toggleListening();
+                      inputRef.current?.focus();
+                    }}
+                    aria-label={labels.voiceSearch}
+                    aria-pressed={speech.listening}
+                    title={labels.voiceSearch}
+                  >
+                    <CiMicrophoneOn aria-hidden="true" size={28} />
+                  </button>
+                )}
               </div>
               <Dialog.Close aria-label={labels.close}>{labels.close}</Dialog.Close>
             </div>
@@ -288,7 +316,7 @@ export function LocalSearch({ lang }: PropsWithLang) {
                   {failed ? (
                     <button
                       type="button"
-                      className={cn(styles.retry, 'custom-hover-effect')}
+                      className={cn(styles.icon, 'custom-hover-effect')}
                       onClick={loadSearch}
                       aria-label={labels.retry}
                       title={labels.retry}

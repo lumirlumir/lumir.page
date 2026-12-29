@@ -1,5 +1,31 @@
 [
   {
+    "repositoryUrl": "https://api.github.com/repos/eslint/markdown",
+    "htmlUrl": "https://github.com/eslint/markdown/issues/796",
+    "id": 7309879882,
+    "nodeId": "I_kwDOAkm7Hs8AAAABs7PqSg",
+    "number": 796,
+    "title": "Bug: `stripHtmlComments()` removes comment-like text inside quoted HTML attributes",
+    "createdAt": "2026-12-27T12:46:44Z",
+    "closedAt": null,
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
+    "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
+    "htmlUrl": "https://github.com/wakujs/waku/issues/2585",
+    "id": 7287441989,
+    "nodeId": "I_kwDOJE6zy88AAAABsl2KRQ",
+    "number": 2585,
+    "title": "Support `waku.config.mjs` and `waku.config.mts`",
+    "createdAt": "2026-12-26T09:05:08Z",
+    "closedAt": null,
+    "reactions": {
+      "+1": 0
+    }
+  },
+  {
     "repositoryUrl": "https://api.github.com/repos/wakujs/waku",
     "htmlUrl": "https://github.com/wakujs/waku/issues/2535",
     "id": 7100197845,
@@ -20,7 +46,7 @@
     "number": 2534,
     "title": "Windows compatibility issues with build and test scripts",
     "createdAt": "2026-12-18T10:37:50Z",
-    "closedAt": null,
+    "closedAt": "2026-12-26T03:04:08Z",
     "reactions": {
       "+1": 0
     }
@@ -33,7 +59,7 @@
     "number": 2528,
     "title": "Avoid installing `webpack` by default?",
     "createdAt": "2026-12-17T12:33:36Z",
-    "closedAt": null,
+    "closedAt": "2026-12-26T03:03:35Z",
     "reactions": {
       "+1": 0
     }
