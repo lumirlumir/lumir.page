@@ -12,7 +12,7 @@ import 'server-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import Link from 'next/link';
+import { CategoryLink } from '@/components/category-link';
 import { categoryMeta, type CategoryKey } from '@/data/category';
 import type { PropsWithLang } from '@/data/lang';
 import createMarkdownCollection from '@/utils/markdown-collection';
@@ -42,14 +42,14 @@ export function Categories({
 
         return (
           <li key={categoryKey} data-active={activeCategories?.includes(categoryKey)}>
-            <Link
+            <CategoryLink
               className="custom-hover-effect"
               href={`/${lang}/categories/${categoryKey}`}
             >
               {icons}
               {name[lang]}
               <span>{String(count).padStart(2, '0')}</span>
-            </Link>
+            </CategoryLink>
           </li>
         );
       })}
