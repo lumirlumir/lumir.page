@@ -18,7 +18,7 @@ import 'client-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import Link from 'next/link';
+import { Link } from 'waku';
 import { useRef } from 'react';
 import { useShortcut } from '@lumir/react-kit/hooks';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
@@ -71,7 +71,7 @@ export function Navigation({ lang }: PropsWithLang) {
             <li key={key}>
               <Link
                 ref={key === 'home' ? homeRef : null}
-                href={{ pathname: `/${lang}${pathname}` }}
+                to={`/${lang}${pathname}`}
                 onPointerEnter={({ currentTarget, clientX }) => {
                   const { left, width } = currentTarget.getBoundingClientRect();
                   const origin = clientX < left + width / 2 ? '0%' : '100%';

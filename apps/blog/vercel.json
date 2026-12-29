@@ -2,8 +2,9 @@
   "buildCommand": "node -v && node --run count-docs && node --run build",
   "cleanUrls": true,
   "framework": null,
-  "installCommand": "npm install --no-audit --no-fund --prefer-offline --prefix ../..",
-  "outputDirectory": "build",
+  "installCommand": "npm exec --yes --prefix . -- npm@12.2.0 install --no-audit --no-fund --prefer-offline --prefix ../..",
+  "outputDirectory": "build/public",
+  "trailingSlash": false,
   "regions": ["icn1"],
   "redirects": [
     {

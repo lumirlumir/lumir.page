@@ -1,5 +1,5 @@
 /**
- * @fileoverview Defines the helper functions for converting markdown content to HTML.
+ * @fileoverview Converts Markdown post bodies to HTML.
  * @see https://github.com/remarkjs/remark-gfm#readme (`remark-gfm`)
  * @see https://github.com/remarkjs/remark-github#readme (`remark-github`)
  * @see https://github.com/remarkjs/remark-math#readme (`remark-math`)
@@ -187,31 +187,6 @@ export async function markdownToHtml(
       searchValue: /^\/apps\/blog\/public/,
       replaceValue: '',
     })
-    .use(rehypeStringify, { allowDangerousHtml: true })
-    .process(markdown);
-
-  return String(file);
-}
-
-/**
- * Converts markdown content to HTML asynchronously using `unified` with `remark` and `rehype`, without any additional plugins or transformations.
- * @param markdown The markdown content to convert.
- * @example
- * ```ts
- * import { markdownToHtmlLite } from '@/utils/markdown-to-html';
- *
- * const markdown = 'Foo Bar Baz';
- * const html = await markdownToHtmlLite(markdown);
- *
- * console.log(html);
- * // Output:
- * // <p>Foo Bar Baz</p>
- * ```
- */
-export async function markdownToHtmlLite(markdown: string): Promise<string> {
-  const file = await unified()
-    .use(remarkParse)
-    .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeStringify, { allowDangerousHtml: true })
     .process(markdown);
 

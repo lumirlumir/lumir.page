@@ -34,9 +34,14 @@ jobs:
 
       - name: Set up node
         uses: actions/setup-node@v7
+        env:
+          npm_config_global: 'true' # Read the cache path before the required npm version is installed.
         with:
           node-version-file: .nvmrc
           cache: npm # https://github.com/actions/setup-node#caching-global-packages-data
+
+      - name: Use the repository npm version
+        run: npm install --global "$(node -p 'require("./package.json").packageManager')"
 
       - name: Compare bundle sizes with main
         id: bundle

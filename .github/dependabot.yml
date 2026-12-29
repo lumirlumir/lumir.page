@@ -14,14 +14,11 @@ updates:
       babel:
         patterns:
           - '@babel/*'
-      next:
-        patterns:
-          - 'next'
-          - '@next/*'
       react:
         patterns:
           - 'react'
           - 'react-dom'
+          - 'react-server-dom-webpack'
           - '@types/react'
           - '@types/react-dom'
       shikijs:

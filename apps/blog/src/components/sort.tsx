@@ -18,8 +18,8 @@ import 'client-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import { useSearchParams } from 'next/navigation';
-import { Suspense } from 'react';
+import { useDeferredValue } from 'react';
+import { useRouter } from 'waku';
 import {
   sortableFrontmatterKeyDefault,
   sortableFrontmatterKeys,
@@ -45,8 +45,14 @@ const dictionary = {
   },
 } as const satisfies LangRecord<{ sortBy: string; sortDirection: string }>;
 
-function SortOptions({ lang }: PropsWithLang) {
-  const searchParams = useSearchParams();
+// --------------------------------------------------------------------------------
+// Export
+// --------------------------------------------------------------------------------
+
+export function useSort() {
+  const router = useRouter();
+  // Static HTML has no query. Hydrate its default order before applying the URL.
+  const searchParams = new URLSearchParams(useDeferredValue(router.query, ''));
   const fieldParam = searchParams.get('field');
   const sortParam = searchParams.get('sort');
   const selectedField =
@@ -60,11 +66,17 @@ function SortOptions({ lang }: PropsWithLang) {
     params.set('field', field);
     params.set('sort', sort);
 
-    window.history.replaceState(null, '', `?${params}`);
+    return router.replace(`?${params}`);
   }
 
+  return { selectedField, selectedSort, updateSort };
+}
+
+export function Sort({ lang }: PropsWithLang) {
+  const { selectedField, selectedSort, updateSort } = useSort();
+
   return (
-    <>
+    <div className={styles.sort}>
       <ul aria-label={dictionary[lang].sortBy}>
         {sortableFrontmatterKeys.map(field => (
           <li key={field} data-active={field === selectedField}>
@@ -96,23 +108,6 @@ function SortOptions({ lang }: PropsWithLang) {
           </li>
         ))}
       </ul>
-    </>
-  );
-}
-
-// --------------------------------------------------------------------------------
-// Export
-// --------------------------------------------------------------------------------
-
-/**
- * Renders a localized sort menu for the post list.
- */
-export function Sort({ lang }: PropsWithLang) {
-  return (
-    <div className={styles.sort}>
-      <Suspense fallback={null}>
-        <SortOptions lang={lang} />
-      </Suspense>
     </div>
   );
 }

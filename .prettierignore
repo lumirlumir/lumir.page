@@ -4,6 +4,7 @@ node_modules
 # production
 build
 .next
+apps/blog/src/pages.gen.ts
 **/.vitepress/.temp/
 **/.vitepress/cache/
 

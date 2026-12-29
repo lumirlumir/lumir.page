@@ -12,7 +12,7 @@ import 'server-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import Link from 'next/link';
+import { Link } from 'waku';
 import { Fragment } from 'react';
 import { categoryMeta, type CategoryKey } from '@/data/category';
 import { frontmatterMeta } from '@/data/frontmatter';
@@ -48,7 +48,7 @@ export function PostCategories({
         return (
           <Fragment key={category}>
             {index > 0 && joinWithMiddleDot('', '')}
-            {linked ? <Link href={`/${lang}/categories/${category}`}>{name}</Link> : name}
+            {linked ? <Link to={`/${lang}/categories/${category}`}>{name}</Link> : name}
           </Fragment>
         );
       })}

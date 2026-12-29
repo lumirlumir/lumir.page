@@ -34,18 +34,14 @@ jobs:
 
       - name: Set up node
         uses: actions/setup-node@v7
+        env:
+          npm_config_global: 'true' # Read the cache path before the required npm version is installed.
         with:
           node-version-file: .nvmrc
           cache: npm # https://github.com/actions/setup-node#caching-global-packages-data
 
-      - name: Cache Next.js build
-        uses: actions/cache@v6
-        with:
-          # Static export writes to `build/`, but Next.js keeps its build cache in `.next/`.
-          # The comparison action builds both refs in place, preserving this cache.
-          path: apps/blog/.next/cache
-          key: ${{ runner.os }}-blog-nextjs-${{ hashFiles('package-lock.json', '.nvmrc') }}-${{ github.sha }}
-          restore-keys: ${{ runner.os }}-blog-nextjs-${{ hashFiles('package-lock.json', '.nvmrc') }}-
+      - name: Use the repository npm version
+        run: npm install --global "$(node -p 'require("./package.json").packageManager')"
 
       - name: Compare bundle sizes with main
         id: bundle
@@ -54,10 +50,11 @@ jobs:
           base-ref: main
           install-script: npm ci --no-audit --no-fund --prefer-offline
           build-script: build:b
-          pattern: apps/blog/build/_next/static/**/*.{js,css}
+          pattern: apps/blog/build/public/assets/**/*.{js,css}
           compression: gzip
           comment-key: blog
-          # Keep hash-only Turbopack filenames distinct to avoid merging unrelated chunks.
+          # Normalize Vite asset hashes.
+          strip-hash: '[.-][\w-]{8}(?=\.(?:js|css)$)'
 
       - name: Summarize bundle sizes
         run: printf '%s\n' "$BUNDLE_SIZE_REPORT" >> "$GITHUB_STEP_SUMMARY"

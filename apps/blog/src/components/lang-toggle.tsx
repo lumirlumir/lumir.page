@@ -18,7 +18,7 @@ import 'client-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import { usePathname } from 'next/navigation';
+import { useRouter } from 'waku';
 import { useRef } from 'react';
 import { useShortcut } from '@lumir/react-kit/hooks';
 import { langDefault, langKeys, type LangRecord, type PropsWithLang } from '@/data/lang';
@@ -44,7 +44,7 @@ const dictionary = {
 export function LangToggle({ lang }: PropsWithLang) {
   const anchorRef = useRef<HTMLAnchorElement>(null);
   const nextLang = langKeys.find(langkey => langkey !== lang) ?? langDefault;
-  const href = usePathname().replace(new RegExp(`^/${lang}(?=/|$)`), `/${nextLang}`);
+  const href = useRouter().path.replace(new RegExp(`^/${lang}(?=/|$)`), `/${nextLang}`);
 
   useShortcut('l', () => {
     anchorRef.current?.click();

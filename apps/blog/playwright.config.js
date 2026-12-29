@@ -13,7 +13,7 @@ import { defineConfig, devices } from '@playwright/test';
 // --------------------------------------------------------------------------------
 
 const isCI = process.env.CI === 'true';
-const port = isCI ? 3001 : 3000;
+const port = isCI ? 3001 : Number(process.env.PORT ?? 3000);
 const url = `http://localhost:${port}`;
 
 // --------------------------------------------------------------------------------

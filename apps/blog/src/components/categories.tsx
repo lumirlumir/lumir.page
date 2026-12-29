@@ -12,7 +12,7 @@ import 'server-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import Link from 'next/link';
+import { Link } from 'waku';
 import { categoryMeta, type CategoryKey } from '@/data/category';
 import type { PropsWithLang } from '@/data/lang';
 import createMarkdownCollection from '@/utils/markdown-collection';
@@ -44,7 +44,7 @@ export function Categories({
           <li key={categoryKey} data-active={activeCategories?.includes(categoryKey)}>
             <Link
               className="custom-hover-effect"
-              href={`/${lang}/categories/${categoryKey}`}
+              to={`/${lang}/categories/${categoryKey}`}
             >
               {icons}
               {name[lang]}

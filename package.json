@@ -2,7 +2,7 @@
   "private": true,
   "name": "lumir.page",
   "type": "module",
-  "packageManager": "npm@11.16.0",
+  "packageManager": "npm@12.2.0",
   "engines": {
     "node": "^24.18.0"
   },
@@ -14,7 +14,7 @@
     },
     "packageManager": {
       "name": "npm",
-      "version": ">=11.16.0",
+      "version": ">=12.0.0",
       "onFail": "error"
     }
   },
@@ -88,12 +88,19 @@
     "lint:clangformat": "node scripts/clang-format.ts"
   },
   "allowScripts": {
-    "clang-format-node@4.0.7": true,
-    "sharp@0.35.3": true
+    "clang-format-node@4.0.7": true
+  },
+  "packageExtensions": {
+    "react-server-dom-webpack": {
+      "peerDependenciesMeta": {
+        "webpack": {
+          "optional": true
+        }
+      }
+    }
   },
   "devDependencies": {
     "@lumir/typescript7": "npm:typescript@7.1.2",
-    "@next/eslint-plugin-next": "^16.5.3",
     "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5.1.2",
     "clang-format-node": "^4.0.7",
