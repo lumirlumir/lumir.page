@@ -1,7 +1,7 @@
 {
   "buildCommand": "node -v && node --run build",
   "ignoreCommand": "node ../../scripts/vercel-ignore-command.ts",
-  "installCommand": "npm install --no-audit --no-fund --prefer-offline --prefix ../..",
+  "installCommand": "npm exec --yes --prefix . -- npm@12.2.0 install --no-audit --no-fund --prefer-offline --prefix ../..",
   "outputDirectory": "public",
   "regions": ["icn1"]
 }

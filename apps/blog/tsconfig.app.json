@@ -1,17 +1,5 @@
 {
   "extends": "../../tsconfig.base.app.json",
-  "include": [
-    "src/**/*.js",
-    "src/**/*.mjs",
-    "src/**/*.cjs",
-    "src/**/*.jsx",
-    "src/**/*.ts",
-    "src/**/*.mts",
-    "src/**/*.cts",
-    "src/**/*.tsx",
-    "src/**/*.module.css",
-    ".next/types/**/*.ts"
-  ],
   "references": [
     {
       "path": "../../packages/react-kit/tsconfig.build.json"
@@ -32,20 +20,7 @@
       "@/*": ["./src/*"] // Map the '@' alias to the 'src' directory.
     },
     "rootDir": ".",
-    "types": ["@lumir/types/global", "node"],
-
-    /* Editor Support */
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
-
-    /* Language and Environment */
-    "jsx": "preserve",
-
-    /* Interop Constraints */
-    "esModuleInterop": true,
+    "types": ["@lumir/types/global", "node", "vite/client"],
 
     /* Completeness */
     "skipLibCheck": true

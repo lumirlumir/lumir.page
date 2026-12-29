@@ -12,7 +12,7 @@ import 'server-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import Link from 'next/link';
+import { Link } from 'waku';
 import { cn } from '@lumir/utils';
 import { PostCategories } from '@/components/post-categories';
 import { author } from '@/data/author';
@@ -20,7 +20,7 @@ import { frontmatterDateKeys, frontmatterMeta } from '@/data/frontmatter';
 import type { LangRecord } from '@/data/lang';
 import type { VMarkdownFileMeta } from '@/data/v-markdown';
 import { joinWithMiddleDot } from '@/utils/join';
-import { markdownToHtmlLite } from '@/utils/markdown-to-html';
+import { markdownToHtmlLite } from '@/utils/markdown-to-html-lite';
 import styles from './post-card.module.css';
 
 // --------------------------------------------------------------------------------
@@ -52,7 +52,7 @@ export async function PostCard({
   const authors = data.authors.map(authorId => author[authorId].name);
 
   return (
-    <Link className={cn(styles['post-card'], 'custom-hover-effect')} href={url}>
+    <Link className={cn(styles['post-card'], 'custom-hover-effect')} to={url}>
       <span>
         <img src="/images/placeholder.webp" width={1536} height={864} alt="" />
         <span>{dictionary[lang].readtime(readtime)}</span>

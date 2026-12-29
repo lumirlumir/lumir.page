@@ -21,6 +21,7 @@ import 'client-only';
 import {
   createContext,
   use,
+  useMemo,
   useState,
   type Dispatch,
   type PropsWithChildren,
@@ -70,7 +71,7 @@ export function useSidebarContext(): SidebarContextValue {
  */
 export function SidebarProvider({ children }: PropsWithChildren) {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const value = useMemo<SidebarContextValue>(() => [activeId, setActiveId], [activeId]);
 
-  // eslint-disable-next-line react-x/no-unstable-context-value -- React Compiler automatically optimizes context values.
-  return <SidebarContext value={[activeId, setActiveId]}>{children}</SidebarContext>;
+  return <SidebarContext value={value}>{children}</SidebarContext>;
 }

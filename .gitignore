@@ -5,6 +5,7 @@ node_modules
 build
 .next
 next-env.d.ts
+apps/blog/src/pages.gen.ts
 *.tsbuildinfo
 **/.vitepress/.temp/
 **/.vitepress/cache/

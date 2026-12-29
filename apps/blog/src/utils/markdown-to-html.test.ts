@@ -1,5 +1,5 @@
 /**
- * @fileoverview Test for `markdown-to-html.ts`
+ * @fileoverview Tests for the full and lightweight Markdown renderers.
  */
 
 // --------------------------------------------------------------------------------
@@ -7,7 +7,8 @@
 // --------------------------------------------------------------------------------
 
 import { assert, describe, it } from 'vitest';
-import { markdownToHtml, markdownToHtmlLite } from './markdown-to-html.js';
+import { markdownToHtml } from './markdown-to-html.js';
+import { markdownToHtmlLite } from './markdown-to-html-lite.js';
 
 // --------------------------------------------------------------------------------
 // Test

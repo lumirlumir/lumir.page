@@ -18,7 +18,13 @@ import 'client-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import { createContext, use, useSyncExternalStore, type PropsWithChildren } from 'react';
+import {
+  createContext,
+  use,
+  useMemo,
+  useSyncExternalStore,
+  type PropsWithChildren,
+} from 'react';
 import { themeDefault, themeKey, themeKeys, type Theme } from '@/data/theme';
 
 // --------------------------------------------------------------------------------
@@ -138,6 +144,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
     getServerThemeSnapshot,
   );
 
-  // eslint-disable-next-line react-x/no-unstable-context-value -- React Compiler automatically optimizes context values.
-  return <ThemeContext value={[theme, toggleTheme]}>{children}</ThemeContext>;
+  const value = useMemo<ThemeContextValue>(() => [theme, toggleTheme], [theme]);
+
+  return <ThemeContext value={value}>{children}</ThemeContext>;
 }

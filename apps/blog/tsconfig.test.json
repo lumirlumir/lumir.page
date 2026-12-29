@@ -24,7 +24,7 @@
     "paths": {
       "@/*": ["./src/*"] // Map the '@' alias to the 'src' directory.
     },
-    "types": ["node"],
+    "types": ["node", "vite/client"],
 
     /* Language and Environment */
     "jsx": "react-jsx"

@@ -22,7 +22,7 @@ import { Dialog, type DialogHandle } from '@lumir/react-kit/components';
 import { useOs, useShortcut, useSpeechRecognition } from '@lumir/react-kit/hooks';
 import { CiMicrophoneOn, GrPowerReset, LmSearch } from '@lumir/react-kit/svgs';
 import { cn, Search, type Match } from '@lumir/utils';
-import Link from 'next/link';
+import { Link } from 'waku';
 import { useDeferredValue, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Spinner } from '@/components/spinner';
 import { useConfigContext } from '@/contexts/config';
@@ -339,10 +339,19 @@ export function LocalSearch({ lang }: PropsWithLang) {
                   {results.map(({ item: { meta, heading }, matches }, index) => (
                     <li key={meta.id + heading.id}>
                       <Link
-                        href={`${meta.url}#${heading.id}` as const}
+                        to={`${meta.url}#${heading.id}`}
                         data-active={index === activeIndex}
                         onMouseMove={() => setActiveIndex(index)}
-                        onNavigate={() => dialogRef.current?.close()}
+                        onClick={event => {
+                          if (
+                            !event.metaKey &&
+                            !event.ctrlKey &&
+                            !event.shiftKey &&
+                            !event.altKey
+                          ) {
+                            dialogRef.current?.close();
+                          }
+                        }}
                       >
                         <span>
                           <span>

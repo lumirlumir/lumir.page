@@ -12,7 +12,7 @@ import 'server-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import Link from 'next/link';
+import { Link } from 'waku';
 import { author } from '@/data/author';
 import type { PropsWithLang } from '@/data/lang';
 import { navMeta } from '@/data/nav';
@@ -25,10 +25,7 @@ import styles from './title.module.css';
 export function Title({ lang }: PropsWithLang) {
   return (
     <div className={styles.title}>
-      <Link
-        href={`/${lang}${navMeta.home.pathname}`}
-        aria-label={navMeta.home.name[lang]}
-      >
+      <Link to={`/${lang}${navMeta.home.pathname}`} aria-label={navMeta.home.name[lang]}>
         <strong>{author.lumirlumir.name}</strong>
         <span>{author.lumirlumir.bio}</span>
       </Link>

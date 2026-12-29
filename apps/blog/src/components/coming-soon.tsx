@@ -7,7 +7,7 @@
 // --------------------------------------------------------------------------------
 
 import { Loading } from '@/components/loading';
-import type { LangKey, LangRecord } from '@/data/lang';
+import type { LangRecord, PropsWithLang } from '@/data/lang';
 import styles from './coming-soon.module.css';
 
 // --------------------------------------------------------------------------------
@@ -27,9 +27,6 @@ const dictionary = {
 // Export
 // --------------------------------------------------------------------------------
 
-export async function ComingSoon({ params }: PageProps<'/[lang]'>) {
-  const awaitedParams = await params;
-  const lang = awaitedParams.lang as LangKey;
-
+export function ComingSoon({ lang }: PropsWithLang) {
   return <Loading className={styles['coming-soon']}>{dictionary[lang].message}</Loading>;
 }

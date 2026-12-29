@@ -10,7 +10,6 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import jsx from 'eslint-lumir/jsx';
 import tsx from 'eslint-lumir/tsx';
-import next from 'eslint-lumir/next';
 import json from 'eslint-lumir/json';
 import jsonc from 'eslint-lumir/jsonc';
 import json5 from 'eslint-lumir/json5';
@@ -28,6 +27,7 @@ export default defineConfig([
       '**/coverage/',
       '**/.next/',
       '**/next-env.d.ts',
+      'apps/blog/src/pages.gen.ts',
       '**/.tsbuildinfo',
     ],
     'global/ignores',
@@ -53,11 +53,7 @@ export default defineConfig([
   {
     name: 'js/apps/blog',
     files: ['apps/blog/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
-    extends: [next],
     settings: {
-      next: {
-        rootDir: fileURLToPath(new URL('./apps/blog', import.meta.url)),
-      },
       node: {
         resolverConfig: {
           // `eslint-plugin-n` uses webpack's `enhanced-resolve` under the hood.
@@ -66,26 +62,6 @@ export default defineConfig([
           },
         },
       },
-    },
-    languageOptions: {
-      globals: {
-        LayoutProps: false, // Next.js
-        PageProps: false, // Next.js
-        RouteContext: false, // Next.js
-      },
-    },
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          name: 'next/image',
-          importNames: ['default'],
-          message:
-            "Use a plain `<img>` element instead of Next.js' Image component for static exports. Next.js image optimization isn't applied during static export.",
-        },
-      ],
-
-      'next/no-img-element': 'off', // Plain `<img>` is intentional because static export doesn't use Next image optimization.
     },
   },
   {

@@ -9,8 +9,7 @@
 import { afterEach, assert, beforeEach, describe, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
-import type { LinkProps } from 'next/link';
-import type { ComponentProps } from 'react';
+import type { LinkProps } from 'waku/router/client';
 import { ConfigProvider } from '@/contexts/config';
 import { configKey } from '@/data/config';
 
@@ -45,28 +44,21 @@ const article = {
 // Mock
 // --------------------------------------------------------------------------------
 
-vi.mock(
-  'next/link',
-  () =>
-    ({
-      children,
-      href,
-      onNavigate,
-      ...props
-    }: ComponentProps<'a'> & Pick<LinkProps, 'onNavigate'>) => (
-      <a
-        {...props}
-        href={href}
-        onClick={event => {
-          // Simulate client-side navigation without leaving the test page.
-          event.preventDefault();
-          onNavigate?.(event);
-        }}
-      >
-        {children}
-      </a>
-    ),
-);
+vi.mock('waku', () => ({
+  Link: ({ children, to, onClick, ...props }: LinkProps) => (
+    <a
+      {...props}
+      href={to}
+      onClick={event => {
+        // Simulate client-side navigation without leaving the test page.
+        event.preventDefault();
+        onClick?.(event);
+      }}
+    >
+      {children}
+    </a>
+  ),
+}));
 
 // --------------------------------------------------------------------------------
 // Test

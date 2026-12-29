@@ -132,8 +132,10 @@ export function ConfigProvider({ children }: PropsWithChildren) {
     getConfigSnapshot,
     getServerConfigSnapshot,
   );
-  const config = useMemo(() => parseConfig(snapshot), [snapshot]);
+  const value = useMemo<ConfigContextValue>(
+    () => [parseConfig(snapshot), setConfig],
+    [snapshot],
+  );
 
-  // eslint-disable-next-line react-x/no-unstable-context-value -- React Compiler automatically optimizes context values.
-  return <ConfigContext value={[config, setConfig]}>{children}</ConfigContext>;
+  return <ConfigContext value={value}>{children}</ConfigContext>;
 }

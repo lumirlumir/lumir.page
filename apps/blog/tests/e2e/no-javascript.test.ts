@@ -19,6 +19,12 @@ test.use({ javaScriptEnabled: false });
 // --------------------------------------------------------------------------------
 
 test.describe('no-javascript', () => {
+  test('the root page should open the default language', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/ko$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
+  });
+
   test.describe('posts', () => {
     test('Korean post route should render its semantic HTML and heading', async ({
       page,
