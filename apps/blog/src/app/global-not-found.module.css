@@ -1,0 +1,130 @@
+.html {
+  font-family: var(--font-stack-serif);
+  color: var(--color-fg-default);
+  background-color: var(--color-bg-inset);
+
+  :where(:focus-visible) {
+    outline: var(--dimension-border-width-md) solid var(--color-fg-accent);
+    outline-offset: var(--spacing-static-xs);
+  }
+
+  > body {
+    display: flex;
+    flex-direction: column;
+    width: min(
+      100% - 2 * var(--spacing-layout-margin),
+      var(--dimension-layout-max-width)
+    );
+    min-height: calc(
+      100svh - 2 * (var(--spacing-layout-margin) + var(--dimension-border-width-sm))
+    );
+    margin: var(--spacing-layout-margin) auto;
+    border: var(--border-single);
+  }
+
+  header,
+  footer {
+    display: flex;
+    gap: var(--spacing-static-sm);
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--spacing-layout-padding-inline);
+  }
+
+  header {
+    min-height: var(--dimension-header-primary-height);
+    padding-block: var(--spacing-fluid-xs);
+    border-bottom: var(--border-double);
+  }
+
+  footer {
+    flex-wrap: wrap;
+    padding-block: var(--spacing-static-md);
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--letter-spacing-widest);
+    border-top: var(--border-double);
+  }
+
+  main {
+    display: grid;
+    flex: 1;
+    gap: var(--spacing-fluid-md);
+    place-content: center;
+    padding: var(--spacing-static-xl) var(--spacing-layout-padding-inline);
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(var(--font-size-xl), 3vw, var(--font-size-4xl));
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tighter);
+    word-break: keep-all;
+    text-wrap: balance;
+
+    > :lang(en) {
+      display: flex;
+      gap: var(--spacing-static-md);
+      align-items: center;
+      justify-content: center;
+      margin-block: var(--spacing-fluid-lg) var(--spacing-static-md);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-fg-accent);
+      letter-spacing: var(--letter-spacing-widest);
+
+      &::before,
+      &::after {
+        width: var(--size-48);
+        content: '';
+        border-top: var(--dimension-border-width-sm) solid var(--color-fg-accent);
+      }
+    }
+  }
+
+  nav {
+    display: flex;
+    gap: var(--spacing-static-lg);
+    justify-content: center;
+
+    > a {
+      display: inline-flex;
+      gap: var(--spacing-static-xs);
+      align-items: center;
+      min-height: var(--dimension-header-control-height);
+      border-bottom: var(--dimension-border-width-sm) solid var(--color-fg-default);
+
+      &:is(:hover, :focus-visible) {
+        color: var(--color-fg-accent);
+        border-color: var(--color-fg-accent);
+      }
+    }
+  }
+}
+
+.code {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  /* stylelint-disable-next-line declaration-property-value-allowed-list -- The 404 is a display graphic sized to fit both viewport axes. */
+  font-size: clamp(var(--font-size-7xl), min(46vw, 42svh), 22rem);
+  line-height: var(--line-height-tighter);
+  text-box: trim-both cap alphabetic;
+  letter-spacing: var(--letter-spacing-normal);
+
+  > span {
+    color: transparent;
+    -webkit-text-stroke: var(--dimension-border-width-md) var(--color-fg-accent);
+  }
+
+  > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    color: var(--color-fg-accent);
+  }
+}
