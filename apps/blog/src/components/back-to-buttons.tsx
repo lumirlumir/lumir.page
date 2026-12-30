@@ -18,7 +18,8 @@ import 'client-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useShortcut } from '@lumir/react-kit/hooks';
 import { FaAngleDown, FaAngleUp } from '@lumir/react-kit/svgs';
 import { BackTo } from '@/components/back-to';
 import type { PropsWithLang } from '@/data/lang';
@@ -30,6 +31,15 @@ import styles from './back-to-buttons.module.css';
 
 export function BackToButtons({ lang }: PropsWithLang) {
   const [hidden, setHidden] = useState(true);
+  const topRef = useRef<HTMLButtonElement>(null);
+  const bottomRef = useRef<HTMLButtonElement>(null);
+
+  useShortcut('u', () => {
+    topRef.current?.click();
+  });
+  useShortcut('d', () => {
+    bottomRef.current?.click();
+  });
 
   useEffect(() => {
     const footer = document.querySelector('body > footer');
@@ -47,10 +57,10 @@ export function BackToButtons({ lang }: PropsWithLang) {
 
   return (
     <div className={styles['back-to-buttons']} inert={hidden}>
-      <BackTo lang={lang} to="top">
+      <BackTo ref={topRef} lang={lang} to="top">
         <FaAngleUp aria-hidden="true" />
       </BackTo>
-      <BackTo lang={lang} to="bottom">
+      <BackTo ref={bottomRef} lang={lang} to="bottom">
         <FaAngleDown aria-hidden="true" />
       </BackTo>
     </div>
