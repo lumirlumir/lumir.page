@@ -28,7 +28,7 @@
     "@vercel/speed-insights": "^2.1.1",
     "client-only": "^0.0.1",
     "hast-util-to-text": "^4.0.5",
-    "katex": "^0.19.3",
+    "katex": "^0.19.4",
     "mdast-util-to-hast": "^13.2.2",
     "next": "^16.5.3",
     "react": "^19.3.1",
