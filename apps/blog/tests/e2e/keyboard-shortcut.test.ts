@@ -24,6 +24,18 @@ test.describe('keyboard-shortcut', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
   });
 
+  test('Pressing `D` then `U` should scroll to the bottom and back to the top', async ({
+    page,
+  }) => {
+    await page.goto('/ko', { waitUntil: 'networkidle' });
+
+    await page.keyboard.press('d');
+    await expect(page.getByRole('contentinfo')).toBeInViewport();
+
+    await page.keyboard.press('u');
+    await expect(page.locator('html')).toHaveJSProperty('scrollTop', 0);
+  });
+
   test('Pressing `L` should switch the current page to the other language', async ({
     page,
   }) => {

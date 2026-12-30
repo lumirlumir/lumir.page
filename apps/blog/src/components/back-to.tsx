@@ -18,7 +18,7 @@ import 'client-only';
 // Import
 // --------------------------------------------------------------------------------
 
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, Ref } from 'react';
 import { useScroll } from '@lumir/react-kit/hooks';
 import type { LangRecord, PropsWithLang } from '@/data/lang';
 
@@ -27,6 +27,7 @@ import type { LangRecord, PropsWithLang } from '@/data/lang';
 // --------------------------------------------------------------------------------
 
 interface BackToProps extends PropsWithLang {
+  readonly ref?: Ref<HTMLButtonElement>;
   readonly to: 'top' | 'bottom';
 }
 
@@ -43,11 +44,12 @@ const dictionary = {
 // Export
 // --------------------------------------------------------------------------------
 
-export function BackTo({ lang, to, children }: PropsWithChildren<BackToProps>) {
+export function BackTo({ lang, to, ref, children }: PropsWithChildren<BackToProps>) {
   const [, scroll] = useScroll();
 
   return (
     <button
+      ref={ref}
       type="button"
       aria-label={dictionary[lang][to]}
       onClick={() =>
