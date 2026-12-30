@@ -4,7 +4,7 @@ description: '`nvm`은 Node.js 버전 관리 도구로, `.nvmrc` 파일을 사�
 authors:
   - 'lumirlumir'
 created: '2024-07-20'
-updated: '2026-06-29'
+updated: '2026-12-30'
 categories:
   - 'nodejs'
 references:
@@ -34,13 +34,13 @@ Node.js 작업 간, 원활한 협업을 위해 사용하는 `nvm`과 `.nvmrc`에
 1. 해당 `.nvmrc` 파일에 버전을 기재한다.
 
 ```txt
-24.18.0
+24.24.0
 ```
 
 혹은, 맨 앞에 `v`를 붙여 작성한다.
 
 ```txt
-v24.18.0
+v24.24.0
 ```
 
 ### 2-2. 사용 방법 {#2-2-how-to-use-nvmrc}

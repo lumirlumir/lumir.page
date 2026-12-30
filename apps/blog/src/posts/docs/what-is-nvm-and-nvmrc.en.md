@@ -4,7 +4,7 @@ description: '`nvm` is a Node.js version management tool, and it uses a `.nvmrc`
 authors:
   - 'lumirlumir'
 created: '2024-07-20'
-updated: '2026-06-29'
+updated: '2026-12-30'
 categories:
   - 'nodejs'
 references:
@@ -34,13 +34,13 @@ In other words, the role of `nvm` is that it "lets you quickly install and use d
 1. Write the version in that `.nvmrc` file.
 
 ```txt
-24.18.0
+24.24.0
 ```
 
 Or write it with `v` at the front.
 
 ```txt
-v24.18.0
+v24.24.0
 ```
 
 ### 2-2. How to Use {#2-2-how-to-use-nvmrc}

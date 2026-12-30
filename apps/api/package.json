@@ -3,7 +3,7 @@
   "name": "api",
   "type": "module",
   "engines": {
-    "node": "^24.18.0"
+    "node": "^24.24.0"
   },
   "scripts": {
     "build": "tsc -b tsconfig.build.json",
