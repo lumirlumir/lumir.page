@@ -30,10 +30,13 @@ export default {
   reactCompiler: true,
   experimental: {
     agentUpgrade: false, // Prevent next dev from adding upgrade reminders to AGENTS.md.
+    globalNotFound: true, // The redirect and localized routes have separate root layouts.
     turbopackRustReactCompiler: true,
   },
-  // Remove `console.*` output except `console.warn` and `console.error` only in production.
   ...(isProd && {
+    // In dev, export mode throws for unknown dynamic params before the 404 can render.
+    output: 'export',
+    // Remove `console.*` output except `console.warn` and `console.error` only in production.
     compiler: {
       removeConsole: {
         exclude: ['warn', 'error'],
@@ -44,7 +47,6 @@ export default {
   typescript: {
     ignoreBuildErrors: true, // Typecheck will be handled separately.
   },
-  output: 'export', // For static export, we need to set output to 'export'.
   trailingSlash: false, // For static export, we don't want trailing slashes.
   skipTrailingSlashRedirect: true, // For static export, we don't want to redirect to trailing slashes.
   distDir: isTypegen || isAnalyze ? '.next' : 'build', // For static export, use a separate dist directory to prevent type generation conflicts.

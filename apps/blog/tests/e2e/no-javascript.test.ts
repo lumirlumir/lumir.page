@@ -19,6 +19,24 @@ test.use({ javaScriptEnabled: false });
 // --------------------------------------------------------------------------------
 
 test.describe('no-javascript', () => {
+  test('the 404 page should link to both language home pages', async ({ page }) => {
+    // Vite preview serves the exported 404.html at /404 in CI.
+    await page.goto('/404');
+
+    await expect(page).toHaveTitle('404 Page Not Found | lumir');
+    await expect(
+      page.getByRole('heading', { level: 1, name: /404.*페이지를 찾을 수 없습니다/ }),
+    ).toBeVisible();
+
+    const main = page.getByRole('main');
+
+    await expect(main.getByRole('link', { name: '처음으로' })).toHaveAttribute(
+      'href',
+      '/ko',
+    );
+    await expect(main.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/en');
+  });
+
   test.describe('posts', () => {
     test('Korean post route should render its semantic HTML and heading', async ({
       page,
